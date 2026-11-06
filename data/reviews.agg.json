@@ -5869,6 +5869,114 @@
   "n_old": 1,
   "shared_classes": 8
  },
+ "192401": {
+  "n": 1,
+  "exam_hard": null,
+  "exam_hard10": null,
+  "report_words": null,
+  "exam_bring": "不可",
+  "exam_bring_raw": null,
+  "attendance": null,
+  "in_class": null,
+  "out_class": null,
+  "notes": [],
+  "conflicts": [],
+  "n_distinct": 1,
+  "scored": false,
+  "n_old": 0,
+  "v5": {
+   "n": 1,
+   "n_distinct": 1,
+   "burden": 1.182,
+   "items": {
+    "exam": 1.0,
+    "presentation": 0.0,
+    "report": 2.0,
+    "attendance": 2.0,
+    "quiz": 2.0
+   },
+   "zero": {
+    "exam": 0,
+    "presentation": 1,
+    "report": 0,
+    "attendance": 0,
+    "quiz": 0
+   }
+  },
+  "shared_classes": 3
+ },
+ "192403": {
+  "n": 1,
+  "exam_hard": null,
+  "exam_hard10": null,
+  "report_words": null,
+  "exam_bring": "不可",
+  "exam_bring_raw": null,
+  "attendance": null,
+  "in_class": null,
+  "out_class": null,
+  "notes": [],
+  "conflicts": [],
+  "n_distinct": 1,
+  "scored": false,
+  "n_old": 0,
+  "v5": {
+   "n": 1,
+   "n_distinct": 1,
+   "burden": 1.182,
+   "items": {
+    "exam": 1.0,
+    "presentation": 0.0,
+    "report": 2.0,
+    "attendance": 2.0,
+    "quiz": 2.0
+   },
+   "zero": {
+    "exam": 0,
+    "presentation": 1,
+    "report": 0,
+    "attendance": 0,
+    "quiz": 0
+   }
+  },
+  "shared_classes": 3
+ },
+ "192407": {
+  "n": 1,
+  "exam_hard": null,
+  "exam_hard10": null,
+  "report_words": null,
+  "exam_bring": "不可",
+  "exam_bring_raw": null,
+  "attendance": null,
+  "in_class": null,
+  "out_class": null,
+  "notes": [],
+  "conflicts": [],
+  "n_distinct": 1,
+  "scored": false,
+  "n_old": 0,
+  "v5": {
+   "n": 1,
+   "n_distinct": 1,
+   "burden": 1.182,
+   "items": {
+    "exam": 1.0,
+    "presentation": 0.0,
+    "report": 2.0,
+    "attendance": 2.0,
+    "quiz": 2.0
+   },
+   "zero": {
+    "exam": 0,
+    "presentation": 1,
+    "report": 0,
+    "attendance": 0,
+    "quiz": 0
+   }
+  },
+  "shared_classes": 3
+ },
  "192663": {
   "n": 1,
   "exam_hard": 0.889,
