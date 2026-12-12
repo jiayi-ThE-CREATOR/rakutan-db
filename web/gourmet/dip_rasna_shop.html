@@ -285,15 +285,6 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .tk.used .tkPick button:not([aria-pressed="true"]){display:none}
 .tkConfirm:disabled{opacity:.45;cursor:not-allowed}
 
-/* おすすめ（お店のチラシから） */
-.shPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.shPickItem{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-md);overflow:hidden}
-.shPickItem img{width:100%;aspect-ratio:16 / 9;object-fit:cover;display:block;background:var(--dim)}
-.shPickItem div{padding:12px 14px 14px}
-.shPickItem b{display:block;font-size:var(--fs-base);margin-bottom:4px}
-.shPickItem p{margin:0;font-size:var(--fs-sm);color:var(--soft);line-height:1.7}
-.shPickItem .pr{font-family:var(--data);font-weight:800;color:var(--brand-text)}
-
 /* おつまみ（値段ごとの一覧） */
 .shSnack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .shSnack li{background:var(--paper);border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-sm);line-height:1.8}
@@ -377,26 +368,6 @@ footer .who b{color:var(--soft)}
     <h2>クーポン</h2>
     <div class="cpList" id="cpList"></div>
     <p class="shCount">「使う」が押された回数：<b id="cntOpen">0</b> 回 ／ 「使用済み」になった回数：<b id="cnt">0</b> 回<br>（ラクハンで集計し、毎月お店にご報告します）</p>
-  </section>
-
-  <!-- おすすめ（お店のチラシ2枚から。2026-12 受け取り） -->
-  <section class="shCard">
-    <h2>DIP RASNA のおすすめ</h2>
-    <div class="shPick">
-      <div class="shPickItem"><img src="images/party.jpg" alt="食べ飲み放題の料理とお酒">
-        <div><b>飲み会・パーティーに</b>
-        <p>食べ放題（全13種・120分）<span class="pr">2,900円</span><br>食べ飲み放題 満喫コース（全43種・120分）<span class="pr">3,900円</span><br>どちらも1人あたり・2名から。貸切もできます。</p></div></div>
-      <div class="shPickItem"><img src="images/set_nancurry.jpg" alt="ナンとカレーとサラダ">
-        <div><b>お持ち帰り</b>
-        <p>ナンカレーセット <span class="pr">1,080円</span><br>（カレー1種類〈チキン／日替わり〉・プレーンナン・サラダ）<br>チーズナン <span class="pr">600円</span>。単品もお持ち帰りできます。</p></div></div>
-      <div class="shPickItem"><img src="images/tandori_minoh.jpg" alt="タンドリーチキン">
-        <div><b>おつまみとお酒</b>
-        <p>おつまみは <span class="pr">280円</span> と <span class="pr">380円</span> の2つの値段だけ。<br>アルコールは <span class="pr">380円</span> から。<a href="#m-snack">おつまみの一覧へ</a></p></div></div>
-      <div class="shPickItem"><img src="images/set_special.jpg" alt="スペシャルセット">
-        <div><b>デリバリー</b>
-        <p>お店から 3km 以内なら、<span class="pr">2,000円</span> 以上の注文で届けてもらえます。</p></div></div>
-    </div>
-    <p class="shSmall">お店のチラシの内容です。値段・内容は店舗によって違うことがあります。</p>
   </section>
 
   <!-- メニュー（チェーン共通） -->
