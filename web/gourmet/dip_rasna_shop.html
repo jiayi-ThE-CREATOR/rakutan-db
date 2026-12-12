@@ -244,6 +244,9 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
   text-align:left;font-size:var(--fs-sm)}
 .tkMeta dt{color:var(--muted)}
 .tkMeta dd{margin:0}
+.tkConds{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.tkConds li{position:relative;padding-left:14px;line-height:1.5}
+.tkConds li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
 .tkStaff{border:1px solid var(--rule);border-radius:var(--r-md);padding:12px}
 .tkStaff p{margin:0 0 8px;font-size:var(--fs-xs);color:var(--muted)}
 .tkConfirm{width:100%;font:inherit;font-weight:800;background:var(--brand);color:var(--brand-ink);border:0;border-radius:var(--r-pill);padding:12px;cursor:pointer}
@@ -457,9 +460,8 @@ footer .who b{color:var(--soft)}
         <div class="time" id="tTime"></div>
       </div>
       <dl class="tkMeta">
-        <dt>使える条件</dt><dd id="tCond"></dd>
-        <dt>期間</dt><dd id="tTerm"></dd>
-        <dt>使える店舗</dt><dd id="tBranch">箕面船場東店</dd>
+        <dt>使える条件</dt><dd><ul class="tkConds" id="tCond"></ul></dd>
+        <dt>使える店舗</dt><dd>全店舗</dd>
       </dl>
       <div class="tkStaff">
         <p>お店の方へ：内容を確認したら、下のボタンを押してください。</p>
@@ -597,8 +599,7 @@ const COUPONS = [
       { val: "1品無料", when: "ディナータイム（ソフトドリンクかデザート）" }
     ],
     note: "現金のみ・グループで使えます",
-    cond: "現金払いのみ（クレジット・QR 決済は不可）。3つのうち1つだけ。グループで使えます",
-    term: "チラシでは 2026年6月まで"
+    cond: ["現金払いのみ（クレジット・QR 決済は不可）", "3つのうち1つだけ", "グループで使えます"]
   },
   {
     id: "tabenomi",
@@ -607,8 +608,7 @@ const COUPONS = [
     bg: "images/party.jpg",
     valHtml: "<em>100円OFF</em>",
     note: "現金のみ・ほかのサービスと一緒に使えません",
-    cond: "食べ飲み放題コースが対象。現金払いのみ（クレジット・QR 決済は不可）。ほかのサービスと一緒に使えません",
-    term: "チラシでは 2026年6月まで"
+    cond: ["食べ飲み放題コースが対象", "現金払いのみ（クレジット・QR 決済は不可）", "ほかのサービスと一緒に使えません"]
   }
 ];
 const tagsHtml = c => c.tags.map(t => `<span class="cqTag">${t}</span>`).join("");
@@ -820,9 +820,7 @@ function openTicket(c) {
   $("tImg").src = c.bg;
   $("tTags").innerHTML = tagsHtml(c);
   $("tShopName").textContent = activeShop.name;
-  $("tCond").textContent = c.cond;
-  $("tTerm").textContent = c.term;
-  $("tBranch").textContent = activeShop.shortName;
+  $("tCond").innerHTML = c.cond.map(x => `<li>${x}</li>`).join("");
   $("tLbl").textContent = "いまの時刻（この画面はリアルタイム表示です）";
   $("tDone").textContent = "";
   tk.classList.remove("used");
