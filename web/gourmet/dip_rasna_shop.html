@@ -230,7 +230,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .tkHead b{font-size:var(--fs-sm)}
 .tkHead span{font-size:var(--fs-xs);color:var(--on-dark-mid)}
 .tkX{margin-left:auto;background:none;border:0;color:var(--on-dark);font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}
-.tkImg{width:100%;height:auto;display:block;background:var(--dim)}
+.tkImg{width:100%;height:150px;object-fit:cover;display:block;background:var(--dim)}
 .tkBody{position:relative;padding:14px 20px 20px;text-align:center}
 .tkBody .cpTags{justify-content:center}
 .tkVal{font-size:22px;font-weight:800;line-height:1.35;margin:6px 0 2px}
@@ -255,8 +255,32 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .tk.used .tkDone{display:block}
 .tk.used .tkLive::after{display:none}
 
-/* クーポン：チラシの帯は横長なので全幅にする */
-.cp.wide{max-width:none;grid-column:1 / -1}
+/* クーポン（淡い料理写真の上に内容を書く） */
+.cq{position:relative;overflow:hidden;border-radius:var(--r-md);border:1px solid var(--brand-line);background:var(--card);min-height:190px}
+.cqBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2}
+.cqBody{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 18px}
+.cqTags{display:flex;flex-wrap:wrap;gap:6px}
+.cqTag{font-size:11px;font-weight:700;border-radius:var(--r-xs);padding:1px 7px;background:var(--brand);color:var(--brand-ink)}
+.cqTag+.cqTag{background:var(--card);color:var(--brand-text);border:1px solid var(--brand-line)}
+.cqTitle{font-size:var(--fs-lg);font-weight:800;line-height:1.35}
+.cqVal{font-family:var(--data);font-size:36px;font-weight:800;line-height:1.15}
+.cqVal em{font-style:normal;color:var(--brand-text)}
+.cqOpts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.cqOpts li{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:var(--r-sm);padding:8px 10px}
+.cqOpts b{font-family:var(--data);font-size:19px;line-height:1.25;color:var(--brand-text)}
+.cqOpts span{font-size:var(--fs-xs);color:var(--soft);line-height:1.45}
+
+/* 「使う」のあとの画面：3つから1つ選ぶ */
+.tkPick{display:grid;gap:6px;margin:10px 0 0}
+.tkPick[hidden]{display:none}
+.tkPick button{font:inherit;font-size:var(--fs-sm);display:flex;align-items:baseline;gap:10px;text-align:left;color:var(--ink);
+  background:var(--card);border:1px solid var(--rule);border-radius:var(--r-md);padding:9px 12px;cursor:pointer}
+.tkPick button b{font-family:var(--data);color:var(--brand-text);min-width:5.5em}
+.tkPick button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.tkPick button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.tk.used .tkPick button{pointer-events:none}
+.tk.used .tkPick button:not([aria-pressed="true"]){display:none}
+.tkConfirm:disabled{opacity:.45;cursor:not-allowed}
 
 /* おすすめ（お店のチラシから） */
 .shPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
@@ -289,6 +313,9 @@ footer .who b{color:var(--soft)}
 
 @media (max-width:600px){
   .cpList{grid-template-columns:1fr}
+  .cqOpts{grid-template-columns:1fr}
+  .cqOpts li{flex-direction:row;align-items:baseline;gap:10px}
+  .cqOpts b{min-width:5.5em}
   .cpUse{padding:7px 16px;font-size:var(--fs-sm)}
   .shCard{padding:var(--sp-4)}
   .shGallery{height:240px}
@@ -423,6 +450,7 @@ footer .who b{color:var(--soft)}
       <div class="tkStamp" aria-hidden="true">使用済</div>
       <div class="cpTags" id="tTags"></div>
       <div class="tkVal" id="tTitle"></div>
+      <div class="tkPick" id="tPick" role="group" aria-label="使うクーポンを1つ選ぶ" hidden></div>
       <div class="tkShop" id="tShopName">DIP RASNA 箕面船場東店</div>
       <div class="tkLive">
         <div class="lbl" id="tLbl">いまの時刻（この画面はリアルタイム表示です）</div>
@@ -476,13 +504,6 @@ const SHOPS = {
       { src: "images/minoh_2.jpg", alt: "DIP RASNA 箕面船場東店の外観" },
       { src: "images/minoh_3.jpg", alt: "当店自慢のカレー" }
     ],
-    coupon: {
-      img: "images/coupon_band.jpg",
-      valHtml: '学生限定 オールタイム <em>10%OFF</em>',
-      sub: "ほかに、食べ飲み放題コース 100円OFF／ランチタイム 50円OFF／ディナータイムはソフトドリンクかデザートを1つサービス",
-      cond: "現金払いのみ（クレジット・QR 決済は不可）。食べ飲み放題の100円OFFは、ほかのサービスと一緒に使えません。学生10%OFF・ランチ・ディナーのサービスはグループで使えます",
-      term: "チラシでは 2026年6月まで"
-    },
     info: [
       ["住所", "大阪府箕面市船場東2-5-47 COM3号館 1F"],
       ["アクセス", "北大阪急行「箕面船場阪大前」駅 徒歩3分<br>阪大 箕面キャンパスのすぐ近く"],
@@ -517,13 +538,6 @@ const SHOPS = {
       { src: "images/shibahara_1.jpg", alt: "DIP RASNA 柴原店の外観" },
       { src: "images/minoh_2.jpg", alt: "チーズナンとカレー" }
     ],
-    coupon: {
-      img: "images/coupon_band.jpg",
-      valHtml: '学生限定 オールタイム <em>10%OFF</em>',
-      sub: "ほかに、食べ飲み放題コース 100円OFF／ランチタイム 50円OFF／ディナータイムはソフトドリンクかデザートを1つサービス",
-      cond: "現金払いのみ（クレジット・QR 決済は不可）。食べ飲み放題の100円OFFは、ほかのサービスと一緒に使えません。学生10%OFF・ランチ・ディナーのサービスはグループで使えます",
-      term: "チラシでは 2026年6月まで"
-    },
     info: [
       ["住所", "大阪府豊中市柴原町2-3-15 1F"],
       ["アクセス", "大阪モノレール「柴原阪大前」駅 徒歩4分<br>阪大 豊中キャンパス 徒歩約10分"],
@@ -556,13 +570,6 @@ const SHOPS = {
       { src: "images/onohara_1.jpg", alt: "DIP RASNA 箕面小野原店の外観" },
       { src: "images/minoh_2.jpg", alt: "食べ放題コース料理" }
     ],
-    coupon: {
-      img: "images/coupon_band.jpg",
-      valHtml: '学生限定 オールタイム <em>10%OFF</em>',
-      sub: "ほかに、食べ飲み放題コース 100円OFF／ランチタイム 50円OFF／ディナータイムはソフトドリンクかデザートを1つサービス",
-      cond: "現金払いのみ（クレジット・QR 決済は不可）。食べ飲み放題の100円OFFは、ほかのサービスと一緒に使えません。学生10%OFF・ランチ・ディナーのサービスはグループで使えます",
-      term: "チラシでは 2026年6月まで"
-    },
     info: [
       ["住所", "大阪府箕面市小野原東3-13-30 ODAビル 1F"],
       ["アクセス", "大阪モノレール彩都線「豊川」駅 徒歩10分<br>阪大 吹田キャンパス 徒歩約18分"],
@@ -576,6 +583,35 @@ const SHOPS = {
     mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E5%B0%8F%E9%87%8E%E5%8E%9F%E6%9D%B13-13-30&output=embed"
   }
 };
+
+// クーポン（3店舗共通。お店のチラシの内容。学生限定の3つは、使うときに1つだけ選ぶ）
+const COUPONS = [
+  {
+    id: "student",
+    tags: ["学生限定", "3つから1つ選べる"],
+    title: "学生限定クーポン",
+    bg: "images/batterchiki_minoh.jpg",
+    options: [
+      { val: "10%OFF", when: "オールタイム" },
+      { val: "50円OFF", when: "ランチタイム" },
+      { val: "1品無料", when: "ディナータイム（ソフトドリンクかデザート）" }
+    ],
+    note: "現金のみ・グループで使えます",
+    cond: "現金払いのみ（クレジット・QR 決済は不可）。3つのうち1つだけ。グループで使えます",
+    term: "チラシでは 2026年6月まで"
+  },
+  {
+    id: "tabenomi",
+    tags: ["食べ飲み放題"],
+    title: "食べ飲み放題コース",
+    bg: "images/party.jpg",
+    valHtml: "<em>100円OFF</em>",
+    note: "現金のみ・ほかのサービスと一緒に使えません",
+    cond: "食べ飲み放題コースが対象。現金払いのみ（クレジット・QR 決済は不可）。ほかのサービスと一緒に使えません",
+    term: "チラシでは 2026年6月まで"
+  }
+];
+const tagsHtml = c => c.tags.map(t => `<span class="cqTag">${t}</span>`).join("");
 
 // チェーン共通メニュー
 const MENU_CATEGORIES = [
@@ -727,37 +763,21 @@ function selectShop(shopKey) {
   $("shopCatch").textContent = s.catchCopy;
   $("shopTags").innerHTML = s.tags.map(t => `<li>${t}</li>`).join("");
 
-  // クーポン更新
-  $("cpList").innerHTML = `
-    <article class="cp wide" data-tag="reg" data-cond="${s.coupon.cond}" data-term="${s.coupon.term}">
-      <img src="${s.coupon.img}" alt="クーポン画像">
-      <div class="cpBody">
-        <div class="cpTags"><span class="cpTag reg">いつものクーポン</span></div>
-        <div class="cpVal">${s.coupon.valHtml}</div>
-        <div class="cpSub">${s.coupon.sub}</div>
-        <div class="cpFoot"><span class="cpTerm">${s.coupon.term}</span><button class="cpUse" type="button">使う</button></div>
+  // クーポン更新（COUPONS を描く）
+  $("cpList").innerHTML = COUPONS.map(c => `
+    <article class="cq" data-id="${c.id}">
+      <img class="cqBg" src="${c.bg}" alt="">
+      <div class="cqBody">
+        <div class="cqTags">${tagsHtml(c)}</div>
+        <div class="cqTitle">${c.title}</div>
+        ${c.options
+          ? `<ul class="cqOpts">${c.options.map(o => `<li><b>${o.val}</b><span>${o.when}</span></li>`).join("")}</ul>`
+          : `<div class="cqVal">${c.valHtml}</div>`}
+        <div class="cpFoot"><span class="cpTerm">${c.note}</span><button class="cpUse" type="button">使う</button></div>
       </div>
-    </article>
-  `;
-
-  // クーポン「使う」ボタンイベント再設定
-  document.querySelectorAll(".cpUse").forEach(btn => btn.addEventListener("click", () => {
-    const cp = btn.closest(".cp");
-    opened += 1;
-    $("cntOpen").textContent = opened;
-    $("tImg").src = cp.querySelector("img").src;
-    $("tTags").innerHTML = cp.querySelector(".cpTags").innerHTML;
-    $("tTitle").innerHTML = cp.querySelector(".cpVal").innerHTML;
-    $("tShopName").textContent = activeShop.name;
-    $("tCond").textContent = cp.dataset.cond;
-    $("tTerm").textContent = cp.dataset.term;
-    $("tBranch").textContent = activeShop.shortName;
-    $("tLbl").textContent = "いまの時刻（この画面はリアルタイム表示です）";
-    tk.classList.remove("used");
-    const tick = () => { $("tTime").textContent = stamp(new Date()); };
-    tick(); clearInterval(timer); timer = setInterval(tick, 1000);
-    modal.classList.add("on");
-  }));
+    </article>`).join("");
+  document.querySelectorAll(".cq .cpUse").forEach(btn => btn.addEventListener("click", () =>
+    openTicket(COUPONS.find(c => c.id === btn.closest(".cq").dataset.id))));
 
   // 店舗情報更新
   $("shopInfo").innerHTML = s.info
@@ -791,6 +811,46 @@ function selectShop(shopKey) {
   mapEl.title = `${s.name}の地図`;
   mapEl.src = s.mapSrc;
 }
+
+let curCoupon = null;
+function openTicket(c) {
+  curCoupon = c;
+  opened += 1;
+  $("cntOpen").textContent = opened;
+  $("tImg").src = c.bg;
+  $("tTags").innerHTML = tagsHtml(c);
+  $("tShopName").textContent = activeShop.name;
+  $("tCond").textContent = c.cond;
+  $("tTerm").textContent = c.term;
+  $("tBranch").textContent = activeShop.shortName;
+  $("tLbl").textContent = "いまの時刻（この画面はリアルタイム表示です）";
+  $("tDone").textContent = "";
+  tk.classList.remove("used");
+  const pick = $("tPick");
+  if (c.options) {
+    $("tTitle").textContent = "使うものを1つ選んでください";
+    pick.innerHTML = c.options.map((o, i) =>
+      `<button type="button" data-i="${i}" aria-pressed="false"><b>${o.val}</b>${o.when}</button>`).join("");
+    pick.hidden = false;
+    $("confirm").disabled = true;
+  } else {
+    $("tTitle").innerHTML = `${c.title} ${c.valHtml}`;
+    pick.innerHTML = "";
+    pick.hidden = true;
+    $("confirm").disabled = false;
+  }
+  const tick = () => { $("tTime").textContent = stamp(new Date()); };
+  tick(); clearInterval(timer); timer = setInterval(tick, 1000);
+  modal.classList.add("on");
+}
+$("tPick").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || !curCoupon || tk.classList.contains("used")) return;
+  const o = curCoupon.options[b.dataset.i];
+  $("tPick").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("tTitle").innerHTML = `${o.when} <em>${o.val}</em>`;
+  $("confirm").disabled = false;
+});
 
 // 店舗切替ボタンのクリックイベント
 document.querySelectorAll(".shBranchBtn").forEach(btn => {
