@@ -255,6 +255,23 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .tk.used .tkDone{display:block}
 .tk.used .tkLive::after{display:none}
 
+/* クーポン：チラシの帯は横長なので全幅にする */
+.cp.wide{max-width:none;grid-column:1 / -1}
+
+/* おすすめ（お店のチラシから） */
+.shPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.shPickItem{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-md);overflow:hidden}
+.shPickItem img{width:100%;aspect-ratio:16 / 9;object-fit:cover;display:block;background:var(--dim)}
+.shPickItem div{padding:12px 14px 14px}
+.shPickItem b{display:block;font-size:var(--fs-base);margin-bottom:4px}
+.shPickItem p{margin:0;font-size:var(--fs-sm);color:var(--soft);line-height:1.7}
+.shPickItem .pr{font-family:var(--data);font-weight:800;color:var(--brand-text)}
+
+/* おつまみ（値段ごとの一覧） */
+.shSnack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.shSnack li{background:var(--paper);border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-sm);line-height:1.8}
+.shSnack b{display:block;font-family:var(--data);font-size:var(--fs-lg);color:var(--brand-text)}
+
 /* ── フッタ ── */
 footer{font-size:var(--fs-xs);color:var(--muted);line-height:1.65;
   padding:var(--sp-5) var(--pad) var(--sp-6);border-top:1px solid var(--rule);
@@ -332,13 +349,35 @@ footer .who b{color:var(--soft)}
     <p class="shCount">「使う」が押された回数：<b id="cntOpen">0</b> 回 ／ 「使用済み」になった回数：<b id="cnt">0</b> 回<br>（ラクハンで集計し、毎月お店にご報告します）</p>
   </section>
 
+  <!-- おすすめ（お店のチラシ2枚から。2026-12 受け取り） -->
+  <section class="shCard">
+    <h2>DIP RASNA のおすすめ</h2>
+    <div class="shPick">
+      <div class="shPickItem"><img src="images/party.jpg" alt="食べ飲み放題の料理とお酒">
+        <div><b>飲み会・パーティーに</b>
+        <p>食べ放題（全13種・120分）<span class="pr">2,900円</span><br>食べ飲み放題 満喫コース（全43種・120分）<span class="pr">3,900円</span><br>どちらも1人あたり・2名から。貸切もできます。</p></div></div>
+      <div class="shPickItem"><img src="images/set_nancurry.jpg" alt="ナンとカレーとサラダ">
+        <div><b>お持ち帰り</b>
+        <p>ナンカレーセット <span class="pr">1,080円</span><br>（カレー1種類〈チキン／日替わり〉・プレーンナン・サラダ）<br>チーズナン <span class="pr">600円</span>。単品もお持ち帰りできます。</p></div></div>
+      <div class="shPickItem"><img src="images/tandori_minoh.jpg" alt="タンドリーチキン">
+        <div><b>おつまみとお酒</b>
+        <p>おつまみは <span class="pr">280円</span> と <span class="pr">380円</span> の2つの値段だけ。<br>アルコールは <span class="pr">380円</span> から。<a href="#m-snack">おつまみの一覧へ</a></p></div></div>
+      <div class="shPickItem"><img src="images/set_special.jpg" alt="スペシャルセット">
+        <div><b>デリバリー</b>
+        <p>お店から 3km 以内なら、<span class="pr">2,000円</span> 以上の注文で届けてもらえます。</p></div></div>
+    </div>
+    <p class="shSmall">お店のチラシの内容です。値段・内容は店舗によって違うことがあります。</p>
+  </section>
+
   <!-- メニュー（チェーン共通） -->
   <section class="shCard" id="menu">
     <h2>メニュー</h2>
     <ul class="shJump">
       <li><a href="#m-lunch">ランチ</a></li>
+      <li><a href="#m-set">セット</a></li>
       <li><a href="#m-curry">カレー</a></li>
       <li><a href="#m-naan">ナン・サイド</a></li>
+      <li><a href="#m-snack">おつまみ</a></li>
       <li><a href="#m-dinner">ディナー</a></li>
       <li><a href="#m-drink">ドリンク</a></li>
     </ul>
@@ -426,7 +465,7 @@ const SHOPS = {
     catchCopy: "豊富なカレーとナンが自慢のインド料理店。人気 No.1 はバターチキンカレー。辛さは 1〜5 から選べます。",
     tags: [
       "箕面船場阪大前駅 徒歩3分",
-      "ランチ 900円〜",
+      "ランチ 850円〜",
       "ナン・ライスおかわり +100円",
       "PayPay 可",
       "テイクアウト可",
@@ -438,18 +477,18 @@ const SHOPS = {
       { src: "images/minoh_3.jpg", alt: "当店自慢のカレー" }
     ],
     coupon: {
-      img: "images/coupon.jpg",
-      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
-      sub: "今お店で使っているクーポンをそのまま載せます",
-      cond: "対象のおつまみ・ドリンク",
-      term: "お店のクーポンと同じ"
+      img: "images/coupon_band.jpg",
+      valHtml: '学生限定 オールタイム <em>10%OFF</em>',
+      sub: "ほかに、食べ飲み放題コース 100円OFF／ランチタイム 50円OFF／ディナータイムはソフトドリンクかデザートを1つサービス",
+      cond: "現金払いのみ（クレジット・QR 決済は不可）。食べ飲み放題の100円OFFは、ほかのサービスと一緒に使えません。学生10%OFF・ランチ・ディナーのサービスはグループで使えます",
+      term: "チラシでは 2026年6月まで"
     },
     info: [
       ["住所", "大阪府箕面市船場東2-5-47 COM3号館 1F"],
       ["アクセス", "北大阪急行「箕面船場阪大前」駅 徒歩3分<br>阪大 箕面キャンパスのすぐ近く"],
       ["営業時間", "ランチ 11:00〜15:00（L.O. 14:30）<br>ディナー 17:00〜22:00（L.O. 21:30）"],
-      ["定休日", "なし（月曜はランチのみ）"],
-      ["席", "60席・全席禁煙・貸切可"],
+      ["定休日", "年中無休"],
+      ["席", "65席・全席禁煙・貸切可"],
       ["お支払い", "現金・PayPay"],
       ["その他", "テイクアウト・デリバリー可、英語メニューあり"],
       ["電話", '<a href="tel:0727268021">072-726-8021</a>'],
@@ -479,21 +518,21 @@ const SHOPS = {
       { src: "images/minoh_2.jpg", alt: "チーズナンとカレー" }
     ],
     coupon: {
-      img: "images/coupon.jpg",
-      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
-      sub: "今お店で使っているクーポンをそのまま載せます",
-      cond: "対象のおつまみ・ドリンク",
-      term: "お店のクーポンと同じ"
+      img: "images/coupon_band.jpg",
+      valHtml: '学生限定 オールタイム <em>10%OFF</em>',
+      sub: "ほかに、食べ飲み放題コース 100円OFF／ランチタイム 50円OFF／ディナータイムはソフトドリンクかデザートを1つサービス",
+      cond: "現金払いのみ（クレジット・QR 決済は不可）。食べ飲み放題の100円OFFは、ほかのサービスと一緒に使えません。学生10%OFF・ランチ・ディナーのサービスはグループで使えます",
+      term: "チラシでは 2026年6月まで"
     },
     info: [
       ["住所", "大阪府豊中市柴原町2-3-15 1F"],
       ["アクセス", "大阪モノレール「柴原阪大前」駅 徒歩4分<br>阪大 豊中キャンパス 徒歩約10分"],
       ["営業時間", "ランチ 11:00〜15:00（L.O. 14:30）<br>ディナー 17:00〜22:00（L.O. 21:30）"],
-      ["定休日", "なし（月曜はランチのみ）"],
-      ["席", "全席禁煙・お子様メニューあり"],
+      ["定休日", "年中無休"],
+      ["席", "60席・全席禁煙・お子様メニューあり"],
       ["お支払い", "現金・PayPay"],
       ["その他", "テイクアウト可"],
-      ["電話", '<a href="tel:05054921654">050-5492-1654</a>']
+      ["電話", '<a href="tel:0648655333">06-4865-5333</a>']
     ],
     mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E6%9F%B4%E5%8E%9F%E7%94%BA2-3-15&output=embed"
   },
@@ -518,18 +557,18 @@ const SHOPS = {
       { src: "images/minoh_2.jpg", alt: "食べ放題コース料理" }
     ],
     coupon: {
-      img: "images/coupon.jpg",
-      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
-      sub: "今お店で使っているクーポンをそのまま載せます",
-      cond: "対象のおつまみ・ドリンク",
-      term: "お店のクーポンと同じ"
+      img: "images/coupon_band.jpg",
+      valHtml: '学生限定 オールタイム <em>10%OFF</em>',
+      sub: "ほかに、食べ飲み放題コース 100円OFF／ランチタイム 50円OFF／ディナータイムはソフトドリンクかデザートを1つサービス",
+      cond: "現金払いのみ（クレジット・QR 決済は不可）。食べ飲み放題の100円OFFは、ほかのサービスと一緒に使えません。学生10%OFF・ランチ・ディナーのサービスはグループで使えます",
+      term: "チラシでは 2026年6月まで"
     },
     info: [
       ["住所", "大阪府箕面市小野原東3-13-30 ODAビル 1F"],
       ["アクセス", "大阪モノレール彩都線「豊川」駅 徒歩10分<br>阪大 吹田キャンパス 徒歩約18分"],
       ["営業時間", "ランチ 11:00〜15:00（L.O. 14:30）<br>ディナー 17:00〜22:00（L.O. 21:30）"],
-      ["定休日", "不定休"],
-      ["席", "全席禁煙・駐車場あり"],
+      ["定休日", "年中無休"],
+      ["席", "60席・全席禁煙・駐車場あり"],
       ["お支払い", "現金・PayPay"],
       ["その他", "テイクアウト可"],
       ["電話", '<a href="tel:0727296883">072-729-6883</a>']
@@ -549,6 +588,15 @@ const MENU_CATEGORIES = [
       { name: "チーズナンセット", pop: "人気", desc: "とろ〜りチーズナン・選べるカレー・サラダ", price: "1,190円〜", img: mkSvg("チーズナンセット", "1,190円〜", "#fbeade", "#f3d2b3") },
       { name: "バターチキンナンセット", pop: "人気No.1", desc: "人気No.1バターチキンカレーと焼きたてナン", price: "1,400円", img: mkSvg("バターチキンナンセット", "1,400円", "#fbeade", "#f3d2b3") },
       { name: "お子様セット", desc: "甘口カレー・ミニナン・ライス・サラダ・ドリンク", price: "650円", img: mkSvg("お子様セット", "650円", "#fbeade", "#f3d2b3") }
+    ]
+  },
+  {
+    id: "m-set",
+    title: "おすすめセット",
+    items: [
+      { name: "ビリヤニセット", pop: "新メニュー", desc: "サラダ・チキンスープ・ビリヤニ1種類（チキン／ベジタブル／シーフード）・カード（ヨーグルト）・ソフトドリンク", price: "1,250円", img: "images/set_biryani.jpg" },
+      { name: "ディップ・ラスナ スペシャルセット", pop: "新メニュー", desc: "サラダ・スープ・カレー1種類・ビリヤニ1種類（チキン／ベジタブル／シーフード）・ミニプレーンナン・ソフトドリンク", price: "1,990円", img: "images/set_special.jpg" },
+      { name: "ナンカレーセット", pop: "お得", desc: "ナンとカレーのお得なセット", price: "1,280円", img: "images/set_nancurry.jpg" }
     ]
   },
   {
@@ -579,11 +627,21 @@ const MENU_CATEGORIES = [
     ]
   },
   {
+    id: "m-snack",
+    title: "おつまみ（Bar Snacks）",
+    groups: [
+      { price: "ALL 280円", names: ["グリーンサラダ", "枝豆", "フライドポテト"] },
+      { price: "ALL 380円", names: ["シークカバブ", "チキンティッカ", "タンドリーチキン", "砂ずり", "手羽先", "フライドチキン", "マライティッカ", "スパイシーバターポテト", "あんこナン", "チョコナン", "チーズナン"] },
+      { price: "アルコール 380円〜", names: [] }
+    ]
+  },
+  {
     id: "m-dinner",
     title: "ディナー（17:00〜22:00）",
     items: [
       { name: "ディナーセット", desc: "カレー・ナン・タンドリー料理が揃う満足セット", price: "2,150円", img: mkSvg("ディナーセット", "2,150円", "#e2efeb", "#c2dfd7") },
-      { name: "14種食べ放題コース（120分）", desc: "カレー4種・ナン・タンドリーチキンなど全14品", price: "2,900円", img: mkSvg("14種食べ放題コース", "2,900円", "#e2efeb", "#c2dfd7") }
+      { name: "食べ放題コース（120分）", desc: "全13種。ラストオーダーは終わりの10分前。2名から", price: "2,900円", img: mkSvg("食べ放題コース", "2,900円", "#e2efeb", "#c2dfd7") },
+      { name: "食べ飲み放題 満喫コース（120分）", pop: "飲み会に", desc: "全43種。ラストオーダーは終わりの10分前。2名から", price: "3,900円", img: "images/party.jpg" }
     ]
   },
   {
@@ -671,10 +729,10 @@ function selectShop(shopKey) {
 
   // クーポン更新
   $("cpList").innerHTML = `
-    <article class="cp" data-tag="reg" data-cond="${s.coupon.cond}" data-term="${s.coupon.term}">
+    <article class="cp wide" data-tag="reg" data-cond="${s.coupon.cond}" data-term="${s.coupon.term}">
       <img src="${s.coupon.img}" alt="クーポン画像">
       <div class="cpBody">
-        <div class="cpTags"><span class="cpTag reg">いつものクーポン</span><span class="cpEx">例</span></div>
+        <div class="cpTags"><span class="cpTag reg">いつものクーポン</span></div>
         <div class="cpVal">${s.coupon.valHtml}</div>
         <div class="cpSub">${s.coupon.sub}</div>
         <div class="cpFoot"><span class="cpTerm">${s.coupon.term}</span><button class="cpUse" type="button">使う</button></div>
@@ -707,7 +765,12 @@ function selectShop(shopKey) {
     .join("");
 
   // メニュー更新（3店舗共通）
-  $("menuBody").innerHTML = MENU_CATEGORIES.map(cat => `
+  $("menuBody").innerHTML = MENU_CATEGORIES.map(cat => cat.groups ? `
+    <h3 id="${cat.id}">${cat.title}</h3>
+    <ul class="shSnack">
+      ${cat.groups.map(g => `<li><b>${g.price}</b>${g.names.join("・")}</li>`).join("")}
+    </ul>
+  ` : `
     <h3 id="${cat.id}">${cat.title}</h3>
     <ul class="shMenu">
       ${cat.items.map(it => `
