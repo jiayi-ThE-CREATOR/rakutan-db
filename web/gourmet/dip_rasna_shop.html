@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dip RASNA 箕面船場東店 ― ラクハン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="icon" href='data:image/svg+xml,...'>
+<style>
+:root{
+  --ink:#16181d; --soft:#3b4148; --muted:#6b736f;
+  --paper:#f4f6f3; --card:#fff; --dim:#e8ebe6; --rule:#d7dcd6;
+  --on-dark:#fff;
+  --on-dark-strong:rgba(255,255,255,.84);
+  --on-dark-mid:rgba(255,255,255,.78);
+  --on-dark-weak:rgba(255,255,255,.62);
+  --on-dark-faint:rgba(255,255,255,.52);
+  --on-dark-line:rgba(255,255,255,.34);
+  --on-dark-band:rgba(255,255,255,.06);
+  --on-dark-band-line:rgba(255,255,255,.14);
+  --shadow-card:rgba(0,0,0,.16);
+  --shadow-modal:rgba(0,0,0,.2);
+  --scrim:rgba(0,0,0,.45);
+  --brand:#DB6209;
+  --sns-ig-a:#F9CE34; --sns-ig-b:#EE2A7B; --sns-ig-c:#6228D7;
+  --sns-x:#0b0b0b; --sns-line:#06C755;
+  --brand-ink:#1A1A1A;
+  --brand-text:#A84A06;
+  --brand-soft:#fbeade;
+  --brand-line:#f0c9a8;
+  --focus:rgba(219,98,9,.45);
+  --brand-hover:rgba(219,98,9,.08);
+  --brand-ground:#1A1A1A;
+  --body:"Hiragino Sans","ヒラギノ角ゴシック",system-ui,sans-serif;
+  --data:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --fs-xs:11.5px; --fs-sm:13px; --fs-base:15px; --fs-lg:17px;
+  --fs-hdr-sub:14px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  --pad:var(--sp-4);
+  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:16px; --r-pill:999px;
+}
+@media (max-width:1023px){ :root{ --fs-hdr-sub:13px; } }
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#eef1ec; --soft:#c3c9c4; --muted:#8b938d;
+    --paper:#131519; --card:#1b1e23; --dim:#23272d; --rule:#333941;
+    --brand-text:#E8853A; --brand-soft:#3a2312; --brand-line:#5c3a1c;
+  }
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:var(--fs-base);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1560px;margin:0 auto;padding:0 var(--pad) var(--sp-8)}
+
+/* ── ヘッダ ── */
+header{background:var(--brand-ground);padding:13px var(--pad) 12px}
+.hd{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+h1{margin:0;display:flex;align-items:baseline}
+h1 .mark{display:block;height:38px;width:auto;align-self:center;margin-right:.11em;transform:translateY(1px)}
+h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;line-height:1;padding-right:.11em;white-space:nowrap}
+.lockup{display:flex;align-items:center;gap:var(--sp-5);text-decoration:none;flex-wrap:wrap}
+.by{display:flex;flex-direction:column;padding-left:var(--sp-4);border-left:1px solid var(--on-dark-line);line-height:1.35}
+.byMain{font-size:var(--fs-hdr-sub);font-weight:600;color:var(--on-dark-strong)}
+.bySub{font-size:calc(var(--fs-hdr-sub) - 2px);font-weight:400;letter-spacing:.14em;color:var(--on-dark-faint);text-transform:uppercase}
+.nav{display:flex;gap:var(--sp-5);align-items:center}
+.nav a{color:var(--on-dark-mid);text-decoration:none;font-size:var(--fs-hdr-sub);padding:var(--sp-1) 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--on-dark)}
+.nav a[aria-current="page"]{color:var(--on-dark);border-bottom-color:var(--brand)}
+.nav .navCta{background:var(--brand);color:var(--brand-ink);font-weight:700;border-radius:var(--r-pill);padding:var(--sp-1) var(--sp-3);border-bottom-color:transparent}
+.hdMy{display:inline-flex;align-items:center;flex:0 0 auto;color:var(--on-dark);text-decoration:none;
+  font-size:calc(var(--fs-hdr-sub) + 1px);font-weight:600;padding:var(--sp-1) var(--sp-3);
+  border:1px solid var(--on-dark-strong);border-radius:var(--r-pill);white-space:nowrap}
+
+@media (min-width:1024px){
+  .hd{gap:var(--sp-4)}
+  .nav{order:1;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .nav a{white-space:nowrap}
+  .hdMy{order:2}
+}
+@media (max-width:1023px){
+  .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:0;column-gap:var(--sp-3)}
+  .lockup{grid-column:1;grid-row:1;min-width:0;gap:var(--sp-3);flex-wrap:nowrap;align-items:center}
+  .hdMy{grid-column:2;grid-row:1;justify-self:end}
+  h1{min-width:0}
+  .by{flex:0 0 auto}
+  h1 .mark{height:26px}
+  h1 .wm{font-size:28px}
+  .nav{grid-column:1 / -1;grid-row:2;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;
+    margin:11px calc(-1 * var(--pad)) -12px;padding:8px var(--pad) 9px;
+    background:var(--on-dark-band);border-top:1px solid var(--on-dark-band-line)}
+  .nav .navCta{margin-left:auto}
+}
+@media (max-width:519px){
+  h1 .mark{height:clamp(16px,5.2vw,26px)}
+  h1 .wm{font-size:clamp(17px,5.7vw,28px)}
+  .lockup{gap:var(--sp-2)}
+  .by{padding-left:var(--sp-2)}
+  .byMain{font-size:11px}
+  .bySub{font-size:9.5px;letter-spacing:.08em}
+  .hdMy{font-size:13px;padding:3px var(--sp-2)}
+}
+@media (max-width:479px){
+  .nav{column-gap:6px}
+  .nav a{font-size:12px}
+}
+@media (min-width:401px) and (max-width:479px){ .nav{column-gap:10px} }
+
+/* ── 子ナビ・パンくず ── */
+.shSub{display:flex;gap:var(--sp-5);background:var(--card);border-bottom:1px solid var(--rule);padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+.shSub a{flex:none;color:var(--soft);text-decoration:none;font-size:var(--fs-sm);font-weight:700;padding:10px 0 8px;border-bottom:3px solid transparent;white-space:nowrap}
+.shSub a[aria-current="page"]{color:var(--brand-text);border-bottom-color:var(--brand)}
+.shCrumb{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--sp-3)}
+.shCrumb a{color:var(--muted);text-underline-offset:2px}
+
+/* ── 店舗ページ本体 ── */
+.shPage{max-width:880px;margin:0 auto;padding-top:var(--sp-4)}
+
+/* 店舗切替バー（タブ風にシンプル化） */
+.shBranchBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:var(--sp-4)}
+.shBranchBar span{font-size:var(--fs-xs);font-weight:700;color:var(--muted);margin-right:4px}
+.shBranchBtn{border:1px solid var(--rule);background:var(--card);color:var(--soft);
+  border-radius:var(--r-xs);padding:6px 14px;font:inherit;font-size:var(--fs-xs);font-weight:700;cursor:pointer}
+.shBranchBtn:hover{border-color:var(--soft)}
+.shBranchBtn.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+
+/* カードの過度な丸みと枠線を抑え、控えめな面にする */
+.shCard{background:var(--card);border-radius:var(--r-sm);padding:var(--sp-5);margin-bottom:var(--sp-4)}
+.shCard h2{font-size:18px;margin:0 0 var(--sp-4);padding-bottom:8px;border-bottom:2px solid var(--rule)}
+.shCard h3{font-size:var(--fs-base);color:var(--soft);margin:var(--sp-5) 0 var(--sp-3)}
+
+/* 写真のヘッダ（スクショ通り：左大きく1枚、右上下2枚、高さ340px） */
+.shGallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;
+  height:340px;border-radius:var(--r-xs);overflow:hidden;margin-bottom:var(--sp-4)}
+.shGallery img{width:100%;height:100%;object-fit:cover;display:block;background:var(--dim)}
+.shGallery img:first-child{grid-row:1 / 3}
+
+.shPartner{display:inline-block;font-size:var(--fs-xs);font-weight:700;background:var(--brand);color:var(--brand-ink);
+  border-radius:var(--r-xs);padding:2px 8px;margin-bottom:6px}
+.shName{font-size:26px;font-weight:800;margin:0;line-height:1.3;color:var(--ink)}
+.shName small{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--soft);margin-top:2px}
+.shLogo{
+  font-family:"Playfair Display","Times New Roman",Georgia,serif;
+  font-style:italic;
+  font-weight:800;
+  font-size:30px;
+  letter-spacing:.03em;
+  color:#d62b1f;
+  -webkit-text-stroke:1px #b88c28;
+  paint-order:stroke fill;
+  text-shadow:0 1px 0 rgba(0,0,0,.18);
+  margin-right:6px;
+}
+.shCatch{margin:var(--sp-2) 0 var(--sp-3);color:var(--soft)}
+.shTags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.shTags li{font-size:var(--fs-xs);color:var(--soft);background:var(--paper);border-radius:var(--r-xs);padding:3px 9px}
+
+/* ラクハン限定 */
+.shLimited{background:var(--brand-soft);border-color:var(--brand-line)}
+.shTbd{font-size:var(--fs-xs);font-weight:700;color:var(--brand-text);border:1px solid var(--brand-line);
+  background:var(--card);border-radius:var(--r-sm);padding:1px 6px;margin-left:6px;vertical-align:2px}
+.shEmpty{border:2px dashed var(--brand-line);border-radius:var(--r-md);background:var(--card);
+  color:var(--muted);text-align:center;padding:var(--sp-5) var(--sp-4);font-size:var(--fs-sm)}
+
+/* クーポン */
+.cpList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.cp{--hole:var(--card);position:relative;display:flex;flex-direction:column;max-width:480px;
+  background:var(--card);border:1px solid var(--rule);border-radius:var(--r-md);box-shadow:0 1px 4px var(--shadow-card)}
+.cp>img{width:100%;height:auto;display:block;border-radius:var(--r-md) var(--r-md) 0 0;background:var(--dim)}
+.cpBody{position:relative;min-width:0;padding:14px 16px;border-top:2px dashed var(--rule);display:flex;flex-direction:column;gap:3px}
+.cpBody::before,.cpBody::after{content:"";position:absolute;top:-11px;width:18px;height:18px;
+  border-radius:50%;background:var(--hole);border:1px solid var(--rule)}
+.cpBody::before{left:-10px}
+.cpBody::after{right:-10px}
+.cpTags{display:flex;align-items:center;gap:6px}
+.cpTag{font-size:11px;font-weight:700;border-radius:var(--r-xs);padding:1px 6px}
+.cpTag.reg{background:var(--dim);color:var(--soft)}
+.cpEx{font-size:11px;color:var(--muted);border:1px solid var(--rule);border-radius:var(--r-xs);padding:0 4px}
+.cpVal{font-size:19px;font-weight:800;line-height:1.35}
+.cpVal em,.tkVal em{font-style:normal;color:var(--brand-text)}
+.nw{white-space:nowrap}
+.cpSub{font-size:var(--fs-sm);color:var(--soft)}
+.cpFoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.cpTerm{font-size:var(--fs-xs);color:var(--muted)}
+.cpUse{flex:none;font:inherit;font-weight:800;font-size:var(--fs-base);background:var(--brand);color:var(--brand-ink);
+  border:0;border-radius:var(--r-pill);padding:7px 22px;cursor:pointer}
+.cpUse:hover{box-shadow:0 0 0 3px var(--brand-line)}
+.shCount{font-size:var(--fs-sm);color:var(--muted);margin:12px 0 0}
+
+/* メニュー（枠線を外し、写真＋文字のシンプルなグリッドに） */
+.shJump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--sp-3);padding:0;list-style:none}
+.shJump a{display:block;font-size:var(--fs-sm);text-decoration:none;color:var(--brand-text);font-weight:700;
+  border-bottom:1px solid var(--brand-line);padding:2px 4px}
+.shJump a:hover{border-bottom-color:var(--brand)}
+.shMenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px 12px;margin:0;padding:0;list-style:none}
+.shItem{display:flex;flex-direction:column}
+.shItem img{width:100%;aspect-ratio:4 / 3;object-fit:cover;display:block;border-radius:var(--r-xs);background:var(--dim)}
+.shItem .b{padding:8px 2px 0;display:flex;flex-direction:column;gap:2px;flex:1}
+.shItem .n{font-weight:700;font-size:var(--fs-sm);line-height:1.4}
+.shItem .d{font-size:var(--fs-xs);color:var(--muted);line-height:1.5}
+.shItem .p{margin-top:auto;padding-top:4px;font-weight:800;font-family:var(--data)}
+.shPop{font-size:10.5px;font-weight:700;color:var(--brand-text);border:1px solid var(--brand-line);
+  background:var(--brand-soft);border-radius:var(--r-xs);padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+
+/* 店舗情報（スクショ通り：6.5emラベル・通常太さ・Googleマップ埋め込み） */
+.shInfo{display:grid;grid-template-columns:6.5em 1fr;gap:6px 12px;margin:0;font-size:var(--fs-base)}
+.shInfo dt{color:var(--muted);font-weight:400}
+.shInfo dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.shInfo a{color:var(--brand-text);text-underline-offset:2px}
+.shMap{width:100%;height:260px;border:0;border-radius:var(--r-md);margin-top:var(--sp-4);background:var(--dim)}
+.shSmall{font-size:var(--fs-xs);color:var(--muted);margin:var(--sp-3) 0 0;line-height:1.6}
+.shQr{display:flex;align-items:center;gap:14px;margin-top:var(--sp-4);padding-top:var(--sp-3);
+  border-top:1px solid var(--rule)}
+.shQr img{width:96px;height:96px;object-fit:contain;border-radius:var(--r-sm);background:#fff;padding:4px;flex:none}
+.shQrTxt{font-size:var(--fs-sm);line-height:1.5}
+.shQrTxt b{display:block;font-size:var(--fs-base);margin-bottom:2px}
+
+/* 使うを押したあとのモーダル */
+.shModal{position:fixed;inset:0;background:var(--scrim);display:none;place-items:center;padding:var(--pad);z-index:50}
+.shModal.on{display:grid}
+.tk{position:relative;background:var(--card);border-radius:var(--r-lg);max-width:380px;width:100%;
+  max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 12px 40px var(--shadow-modal);animation:tkIn .18s ease-out}
+@keyframes tkIn{from{transform:translateY(12px);opacity:0}}
+.tkHead{display:flex;align-items:center;gap:8px;background:var(--brand-ground);color:var(--on-dark);padding:10px 12px 10px 16px}
+.tkHead svg{width:18px;height:20px;flex:none}
+.tkHead b{font-size:var(--fs-sm)}
+.tkHead span{font-size:var(--fs-xs);color:var(--on-dark-mid)}
+.tkX{margin-left:auto;background:none;border:0;color:var(--on-dark);font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}
+.tkImg{width:100%;height:auto;display:block;background:var(--dim)}
+.tkBody{position:relative;padding:14px 20px 20px;text-align:center}
+.tkBody .cpTags{justify-content:center}
+.tkVal{font-size:22px;font-weight:800;line-height:1.35;margin:6px 0 2px}
+.tkShop{font-size:var(--fs-sm);color:var(--soft)}
+.tkLive{position:relative;overflow:hidden;margin:14px 0 0;background:var(--paper);border-radius:var(--r-md);padding:8px 10px 10px}
+.tkLive .lbl{font-size:var(--fs-xs);color:var(--muted)}
+.tkLive .time{font-family:var(--data);font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tkLive::after{content:"";position:absolute;bottom:0;left:-40%;width:40%;height:3px;background:var(--brand);animation:tkRun 1.6s linear infinite}
+@keyframes tkRun{to{left:100%}}
+.tkMeta{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;margin:14px 0;padding-top:12px;border-top:1px dashed var(--rule);
+  text-align:left;font-size:var(--fs-sm)}
+.tkMeta dt{color:var(--muted)}
+.tkMeta dd{margin:0}
+.tkStaff{border:1px solid var(--rule);border-radius:var(--r-md);padding:12px}
+.tkStaff p{margin:0 0 8px;font-size:var(--fs-xs);color:var(--muted)}
+.tkConfirm{width:100%;font:inherit;font-weight:800;background:var(--brand);color:var(--brand-ink);border:0;border-radius:var(--r-pill);padding:12px;cursor:pointer}
+.tkDone{display:none;font-weight:700;color:var(--brand-text)}
+.tkStamp{display:none;position:absolute;top:-62px;right:18px;width:84px;height:84px;border:3px solid var(--brand-text);border-radius:50%;
+  place-items:center;color:var(--brand-text);font-weight:800;font-size:18px;transform:rotate(-14deg);background:var(--card)}
+.tk.used .tkStamp{display:grid}
+.tk.used .tkConfirm,.tk.used .tkStaff p{display:none}
+.tk.used .tkDone{display:block}
+.tk.used .tkLive::after{display:none}
+
+/* ── フッタ ── */
+footer{font-size:var(--fs-xs);color:var(--muted);line-height:1.65;
+  padding:var(--sp-5) var(--pad) var(--sp-6);border-top:1px solid var(--rule);
+  margin-top:var(--sp-7);max-width:1560px;margin-left:auto;margin-right:auto}
+footer p{margin:0 0 var(--sp-2)}
+footer .who b{color:var(--soft)}
+.footSns{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-4) 0 0;padding:0}
+.footSns li{margin:0}
+.footSns a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--muted);font-size:var(--fs-xs);font-weight:700}
+.footSns a:hover{color:var(--ink)}
+.footSns .snsIcon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px}
+.snsIcon.ig{background:linear-gradient(45deg,var(--sns-ig-a) 4%,var(--sns-ig-b) 48%,var(--sns-ig-c) 96%)}
+.snsIcon.x{background:var(--sns-x)}
+.snsIcon.line{background:var(--sns-line)}
+
+@media (max-width:600px){
+  .cpList{grid-template-columns:1fr}
+  .cpUse{padding:7px 16px;font-size:var(--fs-sm)}
+  .shCard{padding:var(--sp-4)}
+  .shGallery{height:240px}
+  .shMenu{grid-template-columns:1fr 1fr;gap:8px}
+  .shName{font-size:22px}
+  .shInfo{font-size:var(--fs-sm);grid-template-columns:5.5em 1fr;gap:6px 10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <a class="lockup" href="#">
+      <h1 aria-label="ラクハン ― 阪大 全学部の科目"><svg class="mark" viewBox="11 10 41 45" fill="none" aria-hidden="true"><g stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="s1" d="M26 14H48"/><path class="s2" d="M15 29H45c5 0 6.5 4 3 7L30 51"/></g></svg><span class="wm">クハン</span></h1><span class="by"><span class="byMain">Designed by GUILD</span><span class="bySub">AI Community</span></span></a><a class="hdMy" href="#">マイページ</a><nav class="nav" aria-label="メインメニュー"><a href="#">科目をさがす</a><a href="#" aria-current="page" id="navSteps">今後のステップ</a><a href="#">About ラクハン</a><a class="navCta" href="#">口コミを書く</a></nav></div>
+</header>
+
+<nav class="shSub" id="shSub" aria-label="今後のステップの中のページ">
+  <a href="グルメ紹介_一覧_mock.html" aria-current="page">グルメ紹介</a>
+</nav>
+
+<div class="wrap">
+<main class="shPage">
+  <p class="shCrumb">
+    <a href="#">今後のステップ</a> ›
+    <a href="グルメ紹介_一覧_mock.html">グルメ紹介</a> ›
+    <a id="crumbCampus" href="グルメ紹介_一覧_mock.html?campus=minoh">箕面キャンパス周辺</a> › インド料理
+  </p>
+
+  <!-- 店舗切替ボタン -->
+  <div class="shBranchBar" role="group" aria-label="店舗を選択">
+    <span>店舗切り替え：</span>
+    <button type="button" class="shBranchBtn on" data-shop="minoh">箕面船場東店</button>
+    <button type="button" class="shBranchBtn" data-shop="shibahara">柴原店</button>
+    <button type="button" class="shBranchBtn" data-shop="onohara">箕面小野原店</button>
+  </div>
+
+  <!-- 店のヘッダ -->
+  <section class="shCard">
+    <div class="shGallery" id="shopGallery"></div>
+    <span class="shPartner">ラクハン パートナー店</span>
+    <h2 class="shName" style="border:0;padding:0" id="shopName"></h2>
+    <p class="shCatch" id="shopCatch"></p>
+    <ul class="shTags" id="shopTags"></ul>
+  </section>
+
+  <!-- ラクハン限定（空欄のまま） -->
+  <section class="shCard shLimited">
+    <h2>ラクハン限定<span class="shTbd">準備中</span></h2>
+    <p style="margin-top:0">ラクハンを見せた人だけが使えるクーポンです。</p>
+    <div class="shEmpty">内容はお店と相談中です。決まりしだい、ここに載せます。</div>
+  </section>
+
+  <!-- クーポン -->
+  <section class="shCard">
+    <h2>クーポン</h2>
+    <div class="cpList" id="cpList"></div>
+    <p class="shCount">「使う」が押された回数：<b id="cntOpen">0</b> 回 ／ 「使用済み」になった回数：<b id="cnt">0</b> 回<br>（ラクハンで集計し、毎月お店にご報告します）</p>
+  </section>
+
+  <!-- メニュー（チェーン共通） -->
+  <section class="shCard" id="menu">
+    <h2>メニュー</h2>
+    <ul class="shJump">
+      <li><a href="#m-lunch">ランチ</a></li>
+      <li><a href="#m-curry">カレー</a></li>
+      <li><a href="#m-naan">ナン・サイド</a></li>
+      <li><a href="#m-dinner">ディナー</a></li>
+      <li><a href="#m-drink">ドリンク</a></li>
+    </ul>
+    <div id="menuBody"></div>
+    <p class="shSmall">価格は税込。写真はイメージです。掲載前にお店と最終確認を行います。</p>
+  </section>
+
+ <!-- 店舗情報 -->
+  <section class="shCard">
+    <h2>店舗情報</h2>
+    <dl class="shInfo" id="shopInfo"></dl>
+    <div class="shQr">
+      <img src="images/DIP_INSTA.jpg" alt="DIP RASNA 公式Instagram QRコード">
+      <div class="shQrTxt">
+        <b>公式 Instagram</b>
+        最新情報やメニューはこちら：<a href="https://www.instagram.com/diprasna_semba/" target="_blank" rel="noopener">@diprasna_semba</a>
+      </div>
+    </div>
+    <iframe class="shMap" id="shopMap" title="DIP RASNA 箕面船場東店の地図" loading="lazy" src=""></iframe>
+  </section>
+</main>
+</div>
+
+<footer>
+  <p class="who"><b>学生団体 GUILD が運営しています。</b>大阪大学の公式サービスではありません。</p>
+  <ul class="footSns" aria-label="ラクハンの公式アカウント">
+    <li><a href="https://x.com/rakuhanGUILD" target="_blank" rel="noopener noreferrer"><span class="snsIcon x"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span><span class="snsName">X</span></a></li>
+    <li><a href="https://www.instagram.com/handai.rishu.guild/" target="_blank" rel="noopener noreferrer"><span class="snsIcon ig"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="5.1" fill="none" stroke="#fff" stroke-width="2"/><circle cx="18.4" cy="5.6" r="1.45" fill="#fff"/></svg></span><span class="snsName">Instagram</span></a></li>
+    <li><a href="https://line.me/R/ti/p/@733udbnt" target="_blank" rel="noopener noreferrer"><span class="snsIcon line"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M12 2.4c5.72 0 10.37 3.78 10.37 8.42 0 1.86-.72 3.53-2.22 5.18-2.18 2.5-7.05 5.55-8.16 6.02-1.1.47-.96-.29-.9-.55l.15-.89c.03-.27.07-.68-.03-.94-.12-.29-.58-.44-.91-.51C5.31 18.47 1.63 15 1.63 10.82 1.63 6.18 6.28 2.4 12 2.4Zm-2.9 5.7h-.73a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h.73a.2.2 0 0 0 .2-.2V8.3a.2.2 0 0 0-.2-.2Zm5.02 0h-.73a.2.2 0 0 0-.2.2v2.69L11.11 8.2a.2.2 0 0 0-.17-.1h-.76a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h.73a.2.2 0 0 0 .2-.2v-2.69l2.09 2.8c.04.05.1.09.16.09h.76a.2.2 0 0 0 .2-.2V8.3a.2.2 0 0 0-.2-.2Zm-6.6 3.59H5.59V8.3a.2.2 0 0 0-.2-.2h-.73a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h2.86a.2.2 0 0 0 .2-.2v-.73a.2.2 0 0 0-.2-.2Zm11.35-2.46a.2.2 0 0 0 .2-.2V8.3a.2.2 0 0 0-.2-.2H16a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h2.87a.2.2 0 0 0 .2-.2v-.73a.2.2 0 0 0-.2-.2h-1.93v-.75h1.93a.2.2 0 0 0 .2-.2v-.73a.2.2 0 0 0-.2-.2h-1.93v-.75h1.93Z"/></svg></span><span class="snsName">LINE</span></a></li>
+  </ul>
+</footer>
+
+<!-- 「使う」を押したあとの画面 -->
+<div class="shModal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="tk" id="tk">
+    <div class="tkHead">
+      <svg viewBox="11 10 41 45" fill="none" aria-hidden="true"><g stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14H48"/><path d="M15 29H45c5 0 6.5 4 3 7L30 51"/></g></svg>
+      <div><b>ラクハン クーポン</b><br><span>お会計のときに、この画面をお店の方に見せてください</span></div>
+      <button type="button" class="tkX" id="close" aria-label="閉じる">×</button>
+    </div>
+    <img class="tkImg" id="tImg" src="" alt="">
+    <div class="tkBody">
+      <div class="tkStamp" aria-hidden="true">使用済</div>
+      <div class="cpTags" id="tTags"></div>
+      <div class="tkVal" id="tTitle"></div>
+      <div class="tkShop" id="tShopName">DIP RASNA 箕面船場東店</div>
+      <div class="tkLive">
+        <div class="lbl" id="tLbl">いまの時刻（この画面はリアルタイム表示です）</div>
+        <div class="time" id="tTime"></div>
+      </div>
+      <dl class="tkMeta">
+        <dt>使える条件</dt><dd id="tCond"></dd>
+        <dt>期間</dt><dd id="tTerm"></dd>
+        <dt>使える店舗</dt><dd id="tBranch">箕面船場東店</dd>
+      </dl>
+      <div class="tkStaff">
+        <p>お店の方へ：内容を確認したら、下のボタンを押してください。</p>
+        <button type="button" class="tkConfirm" id="confirm">使用済みにする</button>
+        <div class="tkDone" id="tDone"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const mkSvg = (title, sub, bg1, bg2) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+      <rect width="600" height="400" fill="url(#g)"/>
+      <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#2c241d">${title}</text>
+      <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5c4d3c">${sub}</text>
+    </svg>`
+  )}`;
+
+// 3店舗データ（店舗切り替えでここを参照して丸ごと書き換える）
+const SHOPS = {
+  minoh: {
+    key: "minoh",
+    name: "DIP RASNA 箕面船場東店",
+    shortName: "箕面船場東店",
+    kana: "ディップ ラスナ ／ インド料理",
+    campusParam: "minoh",
+    campusLabel: "箕面キャンパス周辺",
+    catchCopy: "豊富なカレーとナンが自慢のインド料理店。人気 No.1 はバターチキンカレー。辛さは 1〜5 から選べます。",
+    tags: [
+      "箕面船場阪大前駅 徒歩3分",
+      "ランチ 900円〜",
+      "ナン・ライスおかわり +100円",
+      "PayPay 可",
+      "テイクアウト可",
+      "英語メニューあり"
+    ],
+    photos: [
+      { src: "images/minoh_1.jpg", alt: "DIP RASNA 箕面船場東店の料理" },
+      { src: "images/minoh_2.jpg", alt: "DIP RASNA 箕面船場東店の外観" },
+      { src: "images/minoh_3.jpg", alt: "当店自慢のカレー" }
+    ],
+    coupon: {
+      img: "images/coupon.jpg",
+      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
+      sub: "今お店で使っているクーポンをそのまま載せます",
+      cond: "対象のおつまみ・ドリンク",
+      term: "お店のクーポンと同じ"
+    },
+    info: [
+      ["住所", "大阪府箕面市船場東2-5-47 COM3号館 1F"],
+      ["アクセス", "北大阪急行「箕面船場阪大前」駅 徒歩3分<br>阪大 箕面キャンパスのすぐ近く"],
+      ["営業時間", "ランチ 11:00〜15:00（L.O. 14:30）<br>ディナー 17:00〜22:00（L.O. 21:30）"],
+      ["定休日", "なし（月曜はランチのみ）"],
+      ["席", "60席・全席禁煙・貸切可"],
+      ["お支払い", "現金・PayPay"],
+      ["その他", "テイクアウト・デリバリー可、英語メニューあり"],
+      ["電話", '<a href="tel:0727268021">072-726-8021</a>'],
+      ["Instagram", '<a href="https://www.instagram.com/diprasna_semba/" target="_blank" rel="noopener">@diprasna_semba</a>']
+    ],
+    mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E8%88%B9%E5%A0%B4%E6%9D%B12-5-47&output=embed"
+  },
+  shibahara: {
+    key: "shibahara",
+    name: "DIP RASNA 柴原店",
+    shortName: "柴原店",
+    kana: "ディップ ラスナ ／ インド料理",
+    campusParam: "toyonaka",
+    campusLabel: "豊中キャンパス周辺",
+    catchCopy: "柴原阪大前駅から徒歩4分！焼きたてナンと本格スパイスカレーが自慢のインド料理店。人気 No.1 はバターチキンカレー。辛さは 1〜5 から選べます。",
+    tags: [
+      "柴原阪大前駅 徒歩4分",
+      "豊中キャンパス 徒歩約10分",
+      "ランチ 850円〜",
+      "PayPay 可",
+      "テイクアウト可",
+      "全席禁煙"
+    ],
+    photos: [
+      { src: "images/minoh_1.jpg", alt: "DIP RASNA 柴原店の料理" },
+      { src: "images/shibahara_1.jpg", alt: "DIP RASNA 柴原店の外観" },
+      { src: "images/minoh_2.jpg", alt: "チーズナンとカレー" }
+    ],
+    coupon: {
+      img: "images/coupon.jpg",
+      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
+      sub: "今お店で使っているクーポンをそのまま載せます",
+      cond: "対象のおつまみ・ドリンク",
+      term: "お店のクーポンと同じ"
+    },
+    info: [
+      ["住所", "大阪府豊中市柴原町2-3-15 1F"],
+      ["アクセス", "大阪モノレール「柴原阪大前」駅 徒歩4分<br>阪大 豊中キャンパス 徒歩約10分"],
+      ["営業時間", "ランチ 11:00〜15:00（L.O. 14:30）<br>ディナー 17:00〜22:00（L.O. 21:30）"],
+      ["定休日", "なし（月曜はランチのみ）"],
+      ["席", "全席禁煙・お子様メニューあり"],
+      ["お支払い", "現金・PayPay"],
+      ["その他", "テイクアウト可"],
+      ["電話", '<a href="tel:05054921654">050-5492-1654</a>']
+    ],
+    mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E6%9F%B4%E5%8E%9F%E7%94%BA2-3-15&output=embed"
+  },
+  onohara: {
+    key: "onohara",
+    name: "DIP RASNA 箕面小野原店",
+    shortName: "箕面小野原店",
+    kana: "ディップ ラスナ ／ インド料理",
+    campusParam: "suita",
+    campusLabel: "吹田キャンパス周辺",
+    catchCopy: "小野原エリアの本格インド料理店。駐車場完備で車やバイクでの来店にも便利。人気 No.1 はバターチキンカレー。辛さは 1〜5 から選べます。",
+    tags: [
+      "吹田キャンパス 徒歩約18分",
+      "駐車場あり",
+      "ランチ 850円〜",
+      "テイクアウト可",
+      "全席禁煙"
+    ],
+    photos: [
+      { src: "images/minoh_1.jpg", alt: "DIP RASNA 箕面小野原店の料理" },
+      { src: "images/onohara_1.jpg", alt: "DIP RASNA 箕面小野原店の外観" },
+      { src: "images/minoh_2.jpg", alt: "食べ放題コース料理" }
+    ],
+    coupon: {
+      img: "images/coupon.jpg",
+      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
+      sub: "今お店で使っているクーポンをそのまま載せます",
+      cond: "対象のおつまみ・ドリンク",
+      term: "お店のクーポンと同じ"
+    },
+    info: [
+      ["住所", "大阪府箕面市小野原東3-13-30 ODAビル 1F"],
+      ["アクセス", "大阪モノレール彩都線「豊川」駅 徒歩10分<br>阪大 吹田キャンパス 徒歩約18分"],
+      ["営業時間", "ランチ 11:00〜15:00（L.O. 14:30）<br>ディナー 17:00〜22:00（L.O. 21:30）"],
+      ["定休日", "不定休"],
+      ["席", "全席禁煙・駐車場あり"],
+      ["お支払い", "現金・PayPay"],
+      ["その他", "テイクアウト可"],
+      ["電話", '<a href="tel:0727296883">072-729-6883</a>']
+    ],
+    mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E5%B0%8F%E9%87%8E%E5%8E%9F%E6%9D%B13-13-30&output=embed"
+  }
+};
+
+// チェーン共通メニュー
+const MENU_CATEGORIES = [
+  {
+    id: "m-lunch",
+    title: "ランチ（11:00〜15:00）",
+    items: [
+      { name: "ランチセット", desc: "日替わりカレー・ナンまたはライス・サラダ", price: "850円〜", img: mkSvg("ランチセット", "850円〜", "#fbeade", "#f3d2b3") },
+      { name: "Aランチセット", desc: "カレー2種・プレーンナン・サラダ", price: "1,250円", img: mkSvg("Aランチセット", "1,250円", "#fbeade", "#f3d2b3") },
+      { name: "チーズナンセット", pop: "人気", desc: "とろ〜りチーズナン・選べるカレー・サラダ", price: "1,190円〜", img: mkSvg("チーズナンセット", "1,190円〜", "#fbeade", "#f3d2b3") },
+      { name: "バターチキンナンセット", pop: "人気No.1", desc: "人気No.1バターチキンカレーと焼きたてナン", price: "1,400円", img: mkSvg("バターチキンナンセット", "1,400円", "#fbeade", "#f3d2b3") },
+      { name: "お子様セット", desc: "甘口カレー・ミニナン・ライス・サラダ・ドリンク", price: "650円", img: mkSvg("お子様セット", "650円", "#fbeade", "#f3d2b3") }
+    ]
+  },
+  {
+    id: "m-curry",
+    title: "カレー（辛さ 1〜5 から選択可）",
+    items: [
+      { name: "チキンカレー", desc: "スパイス香る王道チキンカレー", price: "800円〜", img: "images/chickin_minoh.jpg" },
+      { name: "サグ・チキン", desc: "ほうれん草とトマトのヘルシーカレー", price: "900円", img: "images/chickin_minoh.jpg" },
+      { name: "バターチキンカレー", pop: "人気No.1", desc: "トマトとバターのコクが豊かな定番カレー", price: "900円", img: "images/batterchiki_minoh.jpg" },
+      { name: "ポークカレー", desc: "豚肉をメインに玉ねぎとトマトがまろやかなスパイスカレー。", price: "900円", img: "images/pork_minoh.jpg" },
+      { name: "サグ・ポーク", desc: "豚肉をメインにほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,000円", img: "images/sagupok_minoh.jpg" },
+      { name: "マトンカレー", desc: "羊肉をメインにした玉ねぎとトマトがまろやかなスパイスカレー。", price: "1,000円", img: "images/maton_minoh.jpg" },
+      { name: "サグ・マトン", desc: "羊肉をメインにしたほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,050円", img: "images/sagumaton_minoh.jpg" },
+      { name: "つくねカレー", desc: "つくね入りのスパイスカレー", price: "900円", img: "images/tukune_minoh.jpg" },
+      { name: "ほうれん草キーマカレー", desc: "ひき肉とほうれん草のスパイスカレー", price: "950円", img: "images/hourenso_minoh.jpg" },
+      { name: "チキンドライカレー", desc: "鶏肉と野菜たっぷりのまろやかなドライカレー", price: "1,300円", img: "images/doraikare_minoh.jpg" }
+    ]
+  },
+  {
+    id: "m-naan",
+    title: "ナン・サイド",
+    items: [
+      { name: "プレーンナン", desc: "タンドール窯で焼き上げたもちもちナン", price: "180円〜", img: "images/planenan_minoh.jpg" },
+      { name: "チーズナン", pop: "定番", desc: "たっぷりチーズが入った大人気ナン", price: "450円〜", img: "images/cheese_minoh.jpg" },
+      { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "380円〜", img: mkSvg("ガーリックナン", "380円〜", "#fdf0d5", "#f4dca8") },
+      { name: "タンドリーチキン", desc: "スパイスヨーグルトに漬け込んで焼いた骨付きチキン", price: "550円〜", img: "images/tandori_minoh.jpg" },
+      { name: "チキンティッカ", desc: "食べやすい骨なしタンドリーチキン", price: "860円", img: "images/chickintika_minoh.jpg" }
+    ]
+  },
+  {
+    id: "m-dinner",
+    title: "ディナー（17:00〜22:00）",
+    items: [
+      { name: "ディナーセット", desc: "カレー・ナン・タンドリー料理が揃う満足セット", price: "2,150円", img: mkSvg("ディナーセット", "2,150円", "#e2efeb", "#c2dfd7") },
+      { name: "14種食べ放題コース（120分）", desc: "カレー4種・ナン・タンドリーチキンなど全14品", price: "2,900円", img: mkSvg("14種食べ放題コース", "2,900円", "#e2efeb", "#c2dfd7") }
+    ]
+  },
+  {
+    id: "m-drink",
+    title: "ドリンク",
+    items: [
+      { name: "ラッシー／マンゴーラッシー", desc: "カレーと相性抜群の自家製ヨーグルトドリンク", price: "350円〜", img: mkSvg("ラッシー", "350円〜", "#e8ebe6", "#d2d8cf") },
+      { name: "チャイ（ホット・アイス）", desc: "スパイス香る本場インドのミルクティー", price: "350円〜", img: mkSvg("チャイ", "350円〜", "#e8ebe6", "#d2d8cf") },
+      { name: "インド／ネパールビール", desc: "タンドール料理と一緒に", price: "600円", img: mkSvg("インド／ネパールビール", "600円", "#e8ebe6", "#d2d8cf") }
+    ]
+  }
+];
+
+// 箕面船場東店メニュー（カレー・ナン・サイドを差し替え）
+const MINOH_MENU = MENU_CATEGORIES.map(cat => {
+  if (cat.id === "m-curry") {
+    return {
+      ...cat,
+      items: [
+        { name: "チキンカレー", desc: "スパイス香る王道チキンカレー", price: "800円〜", img: "images/chickin_minoh.jpg" },
+        { name: "サグ・チキン", desc: "ほうれん草とトマトのヘルシーカレー", price: "900円", img: "images/chickin_minoh.jpg" },
+        { name: "バターチキンカレー", pop: "人気No.1", desc: "トマトとバターのコクが豊かな定番カレー", price: "900円", img: "images/batterchiki_minoh.jpg" },
+        { name: "ポークカレー", desc: "豚肉をメインに玉ねぎとトマトがまろやかなスパイスカレー。", price: "900円", img: "images/pork_minoh.jpg" },
+        { name: "サグ・ポーク", desc: "豚肉をメインにほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,000円", img: "images/sagupok_minoh.jpg" },
+        { name: "マトンカレー", desc: "羊肉をメインにした玉ねぎとトマトがまろやかなスパイスカレー。", price: "1,000円", img: "images/maton_minoh.jpg" },
+        { name: "サグ・マトン", desc: "羊肉をメインにしたほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,050円", img: "images/sagumaton_minoh.jpg" },
+        { name: "つくねカレー", desc: "つくね入りのスパイスカレー", price: "900円", img: "images/tukune_minoh.jpg" },
+        { name: "ほうれん草キーマカレー", desc: "ひき肉とほうれん草のスパイスカレー", price: "950円", img: "images/hourenso_minoh.jpg" },
+        { name: "チキンドライカレー", desc: "鶏肉と野菜たっぷりのまろやかなドライカレー", price: "1,300円", img: "images/doraikare_minoh.jpg" }
+      ]
+    };
+  }
+  if (cat.id === "m-naan") {
+    return {
+      ...cat,
+      items: [
+        { name: "プレーンナン", desc: "タンドール窯で焼き上げたもちもちナン", price: "180円〜", img: "images/planenan_minoh.jpg" },
+        { name: "チーズナン", pop: "定番", desc: "たっぷりチーズが入った大人気ナン", price: "450円〜", img: "images/cheese_minoh.jpg" },
+        { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "380円〜", img: mkSvg("ガーリックナン", "380円〜", "#fdf0d5", "#f4dca8") },
+        { name: "タンドリーチキン", desc: "スパイスヨーグルトに漬け込んで焼いた骨付きチキン", price: "550円〜", img: "images/tandori_minoh.jpg" },
+        { name: "チキンティッカ", desc: "食べやすい骨なしタンドリーチキン", price: "860円", img: "images/chickintika_minoh.jpg" }
+      ]
+    };
+  }
+  return cat;
+});
+
+const $ = id => document.getElementById(id);
+let activeShop = SHOPS.minoh;
+let n = 0, opened = 0, timer = null;
+
+const pad = v => String(v).padStart(2, "0");
+const WEEK = "日月火水木金土";
+const stamp = d => `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+function selectShop(shopKey) {
+  const s = SHOPS[shopKey] || SHOPS.minoh;
+  activeShop = s;
+
+  // タイトル更新
+  document.title = `${s.name} ― ラクハン`;
+
+  // ボタンのアクティブ切替
+  document.querySelectorAll(".shBranchBtn").forEach(btn => {
+    const isCurrent = btn.dataset.shop === s.key;
+    btn.classList.toggle("on", isCurrent);
+    btn.setAttribute("aria-pressed", String(isCurrent));
+  });
+
+  // パンくず更新
+  const crumb = $("crumbCampus");
+  crumb.textContent = s.campusLabel;
+  crumb.href = `グルメ紹介_一覧_mock.html?campus=${s.campusParam}`;
+
+  // ギャラリー更新
+  $("shopGallery").innerHTML = s.photos
+    .map(p => `<img src="${p.src}" alt="${p.alt}">`)
+    .join("");
+
+  // 店名・キャッチ・タグ更新
+  // 店名・キャッチ・タグ更新
+  $("shopName").innerHTML = `<span class="shLogo">Dip RASNA</span>${s.shortName}<small>${s.kana}</small>`;
+  $("shopCatch").textContent = s.catchCopy;
+  $("shopTags").innerHTML = s.tags.map(t => `<li>${t}</li>`).join("");
+
+  // クーポン更新
+  $("cpList").innerHTML = `
+    <article class="cp" data-tag="reg" data-cond="${s.coupon.cond}" data-term="${s.coupon.term}">
+      <img src="${s.coupon.img}" alt="クーポン画像">
+      <div class="cpBody">
+        <div class="cpTags"><span class="cpTag reg">いつものクーポン</span><span class="cpEx">例</span></div>
+        <div class="cpVal">${s.coupon.valHtml}</div>
+        <div class="cpSub">${s.coupon.sub}</div>
+        <div class="cpFoot"><span class="cpTerm">${s.coupon.term}</span><button class="cpUse" type="button">使う</button></div>
+      </div>
+    </article>
+  `;
+
+  // クーポン「使う」ボタンイベント再設定
+  document.querySelectorAll(".cpUse").forEach(btn => btn.addEventListener("click", () => {
+    const cp = btn.closest(".cp");
+    opened += 1;
+    $("cntOpen").textContent = opened;
+    $("tImg").src = cp.querySelector("img").src;
+    $("tTags").innerHTML = cp.querySelector(".cpTags").innerHTML;
+    $("tTitle").innerHTML = cp.querySelector(".cpVal").innerHTML;
+    $("tShopName").textContent = activeShop.name;
+    $("tCond").textContent = cp.dataset.cond;
+    $("tTerm").textContent = cp.dataset.term;
+    $("tBranch").textContent = activeShop.shortName;
+    $("tLbl").textContent = "いまの時刻（この画面はリアルタイム表示です）";
+    tk.classList.remove("used");
+    const tick = () => { $("tTime").textContent = stamp(new Date()); };
+    tick(); clearInterval(timer); timer = setInterval(tick, 1000);
+    modal.classList.add("on");
+  }));
+
+  // 店舗情報更新
+  $("shopInfo").innerHTML = s.info
+    .map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`)
+    .join("");
+
+  // メニュー更新（3店舗共通）
+  $("menuBody").innerHTML = MENU_CATEGORIES.map(cat => `
+    <h3 id="${cat.id}">${cat.title}</h3>
+    <ul class="shMenu">
+      ${cat.items.map(it => `
+        <li class="shItem">
+          <img src="${it.img}" alt="${it.name}">
+          <div class="b">
+            <span class="n">${it.name}${it.pop ? `<span class="shPop">${it.pop}</span>` : ""}</span>
+            <span class="d">${it.desc}</span>
+            <span class="p">${it.price}</span>
+          </div>
+        </li>
+      `).join("")}
+    </ul>
+  `).join("");
+
+  // Google マップ更新
+  const mapEl = $("shopMap");
+  mapEl.title = `${s.name}の地図`;
+  mapEl.src = s.mapSrc;
+}
+
+// 店舗切替ボタンのクリックイベント
+document.querySelectorAll(".shBranchBtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const shopKey = btn.dataset.shop;
+    selectShop(shopKey);
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set("shop", shopKey);
+      history.replaceState(null, "", u);
+    } catch (e) {}
+  });
+});
+
+// モーダル制御
+const modal = $("modal"), tk = $("tk");
+$("confirm").addEventListener("click", () => {
+  clearInterval(timer);
+  n += 1;
+  $("cnt").textContent = n;
+  $("tLbl").textContent = "使用した時刻";
+  $("tDone").textContent = "使用済みになりました";
+  tk.classList.add("used");
+});
+
+const close = () => { modal.classList.remove("on"); clearInterval(timer); };
+$("close").addEventListener("click", close);
+modal.addEventListener("click", e => { if (e.target === modal) close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+// 子ナビの左端をヘッダの「今後のステップ」と揃える
+(() => {
+  const sub = $("shSub");
+  const parent = $("navSteps");
+  if (!sub || !parent) return;
+  const align = () => { sub.style.paddingLeft = `${parent.getBoundingClientRect().left}px`; };
+  align();
+  addEventListener("resize", align);
+  if (document.fonts) document.fonts.ready.then(align);
+})();
+
+// 初期表示（URLパラメータ ?shop=minoh / shibahara / onohara に対応）
+const initialShop = new URLSearchParams(location.search).get("shop") || "minoh";
+selectShop(initialShop);
+</script>
+</body>
+</html>
