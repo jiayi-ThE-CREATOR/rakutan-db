@@ -290,15 +290,15 @@ footer .who b{color:var(--soft)}
 </header>
 
 <nav class="shSub" id="shSub" aria-label="今後のステップの中のページ">
-  <a href="グルメ紹介_一覧_mock.html" aria-current="page">グルメ紹介</a>
+  <a href="index.html" aria-current="page">グルメ紹介</a>
 </nav>
 
 <div class="wrap">
 <main class="shPage">
   <p class="shCrumb">
     <a href="#">今後のステップ</a> ›
-    <a href="グルメ紹介_一覧_mock.html">グルメ紹介</a> ›
-    <a id="crumbCampus" href="グルメ紹介_一覧_mock.html?campus=minoh">箕面キャンパス周辺</a> › インド料理
+    <a href="index.html">グルメ紹介</a> ›
+    <a id="crumbCampus" href="index.html?campus=minoh">箕面キャンパス周辺</a> › インド料理
   </p>
 
   <!-- 店舗切替ボタン -->
@@ -558,7 +558,7 @@ const MENU_CATEGORIES = [
       { name: "チキンカレー", desc: "スパイス香る王道チキンカレー", price: "800円〜", img: "images/chickin_minoh.jpg" },
       { name: "サグ・チキン", desc: "ほうれん草とトマトのヘルシーカレー", price: "900円", img: "images/chickin_minoh.jpg" },
       { name: "バターチキンカレー", pop: "人気No.1", desc: "トマトとバターのコクが豊かな定番カレー", price: "900円", img: "images/batterchiki_minoh.jpg" },
-      { name: "ポークカレー", desc: "豚肉をメインに玉ねぎとトマトがまろやかなスパイスカレー。", price: "900円", img: "images/pork_minoh.jpg" },
+      { name: "ポークカレー", desc: "豚肉をメインに玉ねぎとトマトがまろやかなスパイスカレー。", price: "900円", img: "images/pork_minoh_jpg.jpg" },
       { name: "サグ・ポーク", desc: "豚肉をメインにほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,000円", img: "images/sagupok_minoh.jpg" },
       { name: "マトンカレー", desc: "羊肉をメインにした玉ねぎとトマトがまろやかなスパイスカレー。", price: "1,000円", img: "images/maton_minoh.jpg" },
       { name: "サグ・マトン", desc: "羊肉をメインにしたほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,050円", img: "images/sagumaton_minoh.jpg" },
@@ -606,7 +606,7 @@ const MINOH_MENU = MENU_CATEGORIES.map(cat => {
         { name: "チキンカレー", desc: "スパイス香る王道チキンカレー", price: "800円〜", img: "images/chickin_minoh.jpg" },
         { name: "サグ・チキン", desc: "ほうれん草とトマトのヘルシーカレー", price: "900円", img: "images/chickin_minoh.jpg" },
         { name: "バターチキンカレー", pop: "人気No.1", desc: "トマトとバターのコクが豊かな定番カレー", price: "900円", img: "images/batterchiki_minoh.jpg" },
-        { name: "ポークカレー", desc: "豚肉をメインに玉ねぎとトマトがまろやかなスパイスカレー。", price: "900円", img: "images/pork_minoh.jpg" },
+        { name: "ポークカレー", desc: "豚肉をメインに玉ねぎとトマトがまろやかなスパイスカレー。", price: "900円", img: "images/pork_minoh_jpg.jpg" },
         { name: "サグ・ポーク", desc: "豚肉をメインにほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,000円", img: "images/sagupok_minoh.jpg" },
         { name: "マトンカレー", desc: "羊肉をメインにした玉ねぎとトマトがまろやかなスパイスカレー。", price: "1,000円", img: "images/maton_minoh.jpg" },
         { name: "サグ・マトン", desc: "羊肉をメインにしたほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,050円", img: "images/sagumaton_minoh.jpg" },
@@ -656,7 +656,7 @@ function selectShop(shopKey) {
   // パンくず更新
   const crumb = $("crumbCampus");
   crumb.textContent = s.campusLabel;
-  crumb.href = `グルメ紹介_一覧_mock.html?campus=${s.campusParam}`;
+  crumb.href = `index.html?campus=${s.campusParam}`;
 
   // ギャラリー更新
   $("shopGallery").innerHTML = s.photos
