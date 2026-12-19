@@ -11,8 +11,8 @@
 <link rel="icon" href='data:image/svg+xml,...'>
 <style>
 :root{
-  --ink:#16181d; --soft:#3b4148; --muted:#6b736f;
-  --paper:#f4f6f3; --card:#fff; --dim:#e8ebe6; --rule:#d7dcd6;
+  --ink:#1b1917; --soft:#45413c; --muted:#6b655d;
+  --paper:#f5f4f0; --card:#fff; --dim:#e9e6e0; --rule:#d8d4cc; --rule-soft:#ece9e3;
   --on-dark:#fff;
   --on-dark-strong:rgba(255,255,255,.84);
   --on-dark-mid:rgba(255,255,255,.78);
@@ -21,49 +21,46 @@
   --on-dark-line:rgba(255,255,255,.34);
   --on-dark-band:rgba(255,255,255,.06);
   --on-dark-band-line:rgba(255,255,255,.14);
-  --shadow-card:rgba(0,0,0,.16);
-  --shadow-modal:rgba(0,0,0,.2);
-  --scrim:rgba(0,0,0,.45);
+  --shadow-modal:rgba(0,0,0,.22);
+  --scrim:rgba(0,0,0,.52);
   --brand:#DB6209;
+  --brand-hov:#e86f14;
   --sns-ig-a:#F9CE34; --sns-ig-b:#EE2A7B; --sns-ig-c:#6228D7;
   --sns-x:#0b0b0b; --sns-line:#06C755;
   --brand-ink:#1A1A1A;
-  --brand-text:#A84A06;
-  --brand-soft:#fbeade;
-  --brand-line:#f0c9a8;
+  --brand-text:#a34706;
+  --brand-soft:#f7ede4;
+  --brand-line:#e5c8b0;
+  --stamp:#b33818;
   --focus:rgba(219,98,9,.45);
-  --brand-hover:rgba(219,98,9,.08);
   --brand-ground:#1A1A1A;
-  --body:"Hiragino Sans","ヒラギノ角ゴシック",system-ui,sans-serif;
+  --body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
   --data:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --fs-xs:11.5px; --fs-sm:13px; --fs-base:15px; --fs-lg:17px;
+  --fs-xs:12px; --fs-sm:13px; --fs-base:15px; --fs-lg:17px;
   --fs-hdr-sub:14px;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
   --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
   --pad:var(--sp-4);
-  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:16px; --r-pill:999px;
-  --btn-shadow-base:0 3px 0 rgba(0,0,0,.09), 0 4px 10px rgba(0,0,0,.06);
-  --btn-shadow-hover:0 7px 0 var(--brand-line), 0 14px 24px rgba(219,98,9,.22);
-  --btn-shadow-active:0 1px 0 var(--brand-line), 0 2px 6px rgba(219,98,9,.16);
+  --r-xs:2px; --r-sm:4px; --r-md:6px; --r-pill:999px;
 }
 @media (max-width:1023px){ :root{ --fs-hdr-sub:13px; } }
 @media (prefers-color-scheme: dark){
   :root{
-    --ink:#eef1ec; --soft:#c3c9c4; --muted:#8b938d;
-    --paper:#131519; --card:#1b1e23; --dim:#23272d; --rule:#333941;
-    --brand-text:#E8853A; --brand-soft:#3a2312; --brand-line:#5c3a1c;
-    --btn-shadow-base:0 3px 0 rgba(0,0,0,.45), 0 4px 12px rgba(0,0,0,.35);
-    --btn-shadow-hover:0 7px 0 var(--brand-line), 0 14px 26px rgba(0,0,0,.5);
-    --btn-shadow-active:0 1px 0 var(--brand-line), 0 2px 6px rgba(0,0,0,.4);
+    --ink:#efede9; --soft:#c8c4bc; --muted:#9a948b;
+    --paper:#121211; --card:#1b1a18; --dim:#242320; --rule:#34322e; --rule-soft:#292724;
+    --brand-text:#ec924a; --brand-soft:#2e2015; --brand-line:#5c3b21;
+    --stamp:#e57050;
   }
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
-  font-size:var(--fs-base);line-height:1.6;-webkit-font-smoothing:antialiased}
+  font-size:var(--fs-base);line-height:1.65;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1560px;margin:0 auto;padding:0 var(--pad) var(--sp-8)}
+section[id],h3[id]{scroll-margin-top:16px}
 
-/* ── ヘッダ ── */
+/* ── ヘッダ（ラクハン共通） ── */
 header{background:var(--brand-ground);padding:13px var(--pad) 12px}
 .hd{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
 h1{margin:0;display:flex;align-items:baseline}
@@ -120,202 +117,227 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shSub{display:flex;gap:var(--sp-5);background:var(--card);border-bottom:1px solid var(--rule);padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
 .shSub a{flex:none;color:var(--soft);text-decoration:none;font-size:var(--fs-sm);font-weight:700;padding:10px 0 8px;border-bottom:3px solid transparent;white-space:nowrap}
 .shSub a[aria-current="page"]{color:var(--brand-text);border-bottom-color:var(--brand)}
-.shCrumb{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--sp-3)}
-.shCrumb a{color:var(--muted);text-underline-offset:2px}
+.shCrumb{font-size:var(--fs-xs);color:var(--muted);margin:0 0 var(--sp-3);line-height:1.5}
+.shCrumb a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.shCrumb a:hover{color:var(--ink)}
 
 /* ── 店舗ページ本体 ── */
-.shPage{max-width:880px;margin:0 auto;padding-top:var(--sp-4)}
+.shPage{max-width:860px;margin:0 auto;padding-top:var(--sp-4)}
 
-/* 店舗切替バー（タブ風にシンプル化） */
-.shBranchBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:var(--sp-4)}
-.shBranchBar span{font-size:var(--fs-xs);font-weight:700;color:var(--muted);margin-right:4px}
-.shBranchBtn{border:1px solid var(--rule);background:var(--card);color:var(--soft);
-  border-radius:var(--r-xs);padding:6px 14px;font:inherit;font-size:var(--fs-xs);font-weight:700;cursor:pointer}
-.shBranchBtn:hover{border-color:var(--soft)}
-.shBranchBtn.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+/* 店舗切替（見出し直上の水平タブ） */
+.shBranchBar{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;margin-bottom:0}
+.shBranchBtn{flex:none;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);
+  padding:10px 18px 9px;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:color .15s ease,border-color .15s ease}
+.shBranchBtn:hover{color:var(--ink)}
+.shBranchBtn.on{color:var(--ink);border-bottom-color:var(--ink)}
+.shBranchBtn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 
-/* カードの過度な丸みと枠線を抑え、控えめな面にする */
-.shCard{background:var(--card);border-radius:var(--r-sm);padding:var(--sp-5);margin-bottom:var(--sp-4)}
-.shCard h2{font-size:18px;margin:0 0 var(--sp-4);padding-bottom:8px;border-bottom:2px solid var(--rule)}
-.shCard h3{font-size:var(--fs-base);color:var(--soft);margin:var(--sp-5) 0 var(--sp-3)}
+/* 単一シート＋罫線区切り */
+.shSheet{background:var(--card);border:1px solid var(--rule);border-top:0;border-radius:0 0 var(--r-xs) var(--r-xs)}
+.shSec{padding:28px 32px;border-top:1px solid var(--rule)}
+.shSec:first-child{border-top:0;padding-top:24px}
+.shSecHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:20px;border-bottom:1px solid var(--ink)}
+.shSecHead h2,.shSec>h2{margin:0;font-size:18px;font-weight:800;letter-spacing:.01em;
+  font-feature-settings:"palt" 1;line-height:1.35;color:var(--ink)}
+.shSec>h2{padding-bottom:10px;margin-bottom:20px;border-bottom:1px solid var(--ink)}
+.shSecHeadNote{font-size:var(--fs-xs);color:var(--muted)}
+.shSec h3{font-size:var(--fs-sm);font-weight:700;color:var(--ink);margin:28px 0 12px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);font-feature-settings:"palt" 1}
+.shSec h3:first-child{margin-top:4px}
 
-/* ランチセット特集（サイト上部のフック） */
-.shLunchHook{border-left:4px solid var(--brand)}
-.shLunchHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:var(--sp-3)}
-.shLunchHead h2{margin:0;padding:0;border:0;font-size:18px}
-.shLunchHead span{font-size:var(--fs-xs);color:var(--muted)}
-.shLunchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-
-/* 押せるカードの立体ボタン表現（ランチバナー・メニュー共通） */
-.shLunchBtn,.shItemBtn{
-  position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;
-  border:1.5px solid var(--rule);border-radius:var(--r-sm);background:var(--card);
-  color:inherit;font:inherit;text-align:left;overflow:hidden;cursor:pointer;
-  box-shadow:var(--btn-shadow-base);
-  transition:transform .16s cubic-bezier(.22,.61,.36,1),box-shadow .16s cubic-bezier(.22,.61,.36,1),border-color .16s ease;
-}
-.shLunchBtn:hover,.shLunchBtn:focus-visible,
-.shItemBtn:hover,.shItemBtn:focus-visible{
-  border-color:var(--brand);transform:translateY(-4px);box-shadow:var(--btn-shadow-hover);outline:none;
-}
-.shLunchBtn:focus-visible,.shItemBtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.shLunchBtn:active,.shItemBtn:active{
-  border-color:var(--brand);transform:translateY(2px);box-shadow:var(--btn-shadow-active);
-}
-
-/* 横長バナーを見切れさせず全体表示するメディア枠 */
-.shLunchMedia{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;background:var(--paper)}
-.shLunchMedia img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;border-radius:var(--r-xs)}
-.shLunchMeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;
-  border-top:1px solid var(--rule);background:var(--card);font-size:var(--fs-xs);font-weight:700;color:var(--soft)}
-.shLunchZoom{flex:none;color:var(--brand-text);background:var(--brand-soft);border:1px solid var(--brand-line);
-  border-radius:var(--r-pill);padding:1px 8px;font-size:10.5px;font-weight:700;white-space:nowrap}
-.shLunchBtn:hover .shLunchMeta,.shLunchBtn:focus-visible .shLunchMeta{color:var(--ink)}
-.shLunchBtn:hover .shLunchZoom,.shLunchBtn:focus-visible .shLunchZoom{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-
-@media (max-width:600px){
-  .shLunchGrid{grid-template-columns:1fr;gap:12px}
-  .shLunchMedia{padding:6px}
-  .shLunchMedia img{max-height:none}
-}
-
-/* 画像拡大モーダル */
-.lbModal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;place-items:center;padding:var(--pad);z-index:60}
-.lbModal.on{display:grid}
-.lbBox{position:relative;max-width:920px;width:100%;background:var(--card);border-radius:var(--r-md);padding:12px;box-shadow:0 16px 44px rgba(0,0,0,.4)}
-.lbBox img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;border-radius:var(--r-xs);background:#111}
-.lbBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:var(--fs-sm);color:var(--soft)}
-.lbInfo{min-width:0;display:flex;flex-direction:column;gap:2px}
-.lbTitle{font-weight:800;color:var(--ink);font-size:var(--fs-base);line-height:1.35}
-.lbDesc{font-size:var(--fs-xs);color:var(--muted);line-height:1.45}
-.lbPrice{font-weight:800;color:var(--brand-text);font-family:var(--data);font-size:var(--fs-sm)}
-.lbClose{flex:none;border:0;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;padding:6px 14px;border-radius:var(--r-pill);cursor:pointer}
-
-/* 写真のヘッダ（スクショ通り：左大きく1枚、右上下2枚、高さ340px） */
-.shGallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;
-  height:340px;border-radius:var(--r-xs);overflow:hidden;margin-bottom:var(--sp-4)}
-.shGallery img{width:100%;height:100%;object-fit:cover;display:block;background:var(--dim)}
+/* ── 店舗ヘッダ ── */
+.shGallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;
+  height:340px;border-radius:var(--r-xs);overflow:hidden;margin-bottom:20px;background:var(--dim)}
+.shGallery img{width:100%;height:100%;object-fit:cover;display:block}
 .shGallery img:first-child{grid-row:1 / 3}
 
-.shPartner{display:inline-block;font-size:var(--fs-xs);font-weight:700;background:var(--brand);color:var(--brand-ink);
-  border-radius:var(--r-xs);padding:2px 8px;margin-bottom:6px}
-.shName{font-size:26px;font-weight:800;margin:0;line-height:1.3;color:var(--ink)}
-.shName small{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--soft);margin-top:2px}
+.shPartner{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+  color:var(--brand-text);border:1px solid var(--brand-line);border-radius:var(--r-xs);
+  padding:1px 7px;margin-bottom:8px}
+.shName{font-size:24px;font-weight:800;margin:0;line-height:1.3;color:var(--ink);font-feature-settings:"palt" 1}
+.shName small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--muted);margin-top:3px;letter-spacing:.02em}
 .shLogo{
   font-family:"Playfair Display","Times New Roman",Georgia,serif;
   font-style:italic;
   font-weight:800;
-  font-size:30px;
+  font-size:28px;
   letter-spacing:.03em;
   color:#d62b1f;
   -webkit-text-stroke:1px #b88c28;
   paint-order:stroke fill;
-  text-shadow:0 1px 0 rgba(0,0,0,.18);
-  margin-right:6px;
+  text-shadow:0 1px 0 rgba(0,0,0,.15);
+  margin-right:7px;
 }
-.shCatch{margin:var(--sp-2) 0 var(--sp-3);color:var(--soft)}
-.shTags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.shTags li{font-size:var(--fs-xs);color:var(--soft);background:var(--paper);border-radius:var(--r-xs);padding:3px 9px}
+.shCatch{margin:10px 0 12px;color:var(--soft);font-size:var(--fs-base);line-height:1.7}
+.shTags{display:flex;flex-wrap:wrap;gap:2px 0;margin:0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--muted);line-height:1.8}
+.shTags li:not(:last-child)::after{content:"／";margin:0 7px;color:var(--rule)}
 
-/* ラクハン限定 */
-.shLimited{background:var(--brand-soft);border-color:var(--brand-line)}
-.shTbd{font-size:var(--fs-xs);font-weight:700;color:var(--brand-text);border:1px solid var(--brand-line);
-  background:var(--card);border-radius:var(--r-sm);padding:1px 6px;margin-left:6px;vertical-align:2px}
-.shEmpty{border:2px dashed var(--brand-line);border-radius:var(--r-md);background:var(--card);
-  color:var(--muted);text-align:center;padding:var(--sp-5) var(--sp-4);font-size:var(--fs-sm)}
+/* ページ内ジャンプ */
+.shQuickNav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--rule-soft);list-style:none}
+.shQuickNav a{font-size:var(--fs-sm);font-weight:700;color:var(--ink);text-decoration:none;
+  padding:2px 0;border-bottom:1px solid transparent}
+.shQuickNav a:hover{color:var(--brand-text);border-bottom-color:var(--brand)}
 
-/* クーポン */
-.cpList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
-.cp{--hole:var(--card);position:relative;display:flex;flex-direction:column;max-width:480px;
-  background:var(--card);border:1px solid var(--rule);border-radius:var(--r-md);box-shadow:0 1px 4px var(--shadow-card)}
-.cp>img{width:100%;height:auto;display:block;border-radius:var(--r-md) var(--r-md) 0 0;background:var(--dim)}
-.cpBody{position:relative;min-width:0;padding:14px 16px;border-top:2px dashed var(--rule);display:flex;flex-direction:column;gap:3px}
-.cpBody::before,.cpBody::after{content:"";position:absolute;top:-11px;width:18px;height:18px;
-  border-radius:50%;background:var(--hole);border:1px solid var(--rule)}
-.cpBody::before{left:-10px}
-.cpBody::after{right:-10px}
-.cpTags{display:flex;align-items:center;gap:6px}
-.cpTag{font-size:11px;font-weight:700;border-radius:var(--r-xs);padding:1px 6px}
-.cpTag.reg{background:var(--dim);color:var(--soft)}
-.cpEx{font-size:11px;color:var(--muted);border:1px solid var(--rule);border-radius:var(--r-xs);padding:0 4px}
-.cpVal{font-size:19px;font-weight:800;line-height:1.35}
-.cpVal em,.tkVal em{font-style:normal;color:var(--brand-text)}
-.nw{white-space:nowrap}
-.cpSub{font-size:var(--fs-sm);color:var(--soft)}
-.cpFoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
-.cpTerm{font-size:var(--fs-xs);color:var(--muted)}
-.cpUse{flex:none;font:inherit;font-weight:800;font-size:var(--fs-base);background:var(--brand);color:var(--brand-ink);
-  border:0;border-radius:var(--r-pill);padding:7px 22px;cursor:pointer}
-.cpUse:hover{box-shadow:0 0 0 3px var(--brand-line)}
-.shCount{font-size:var(--fs-sm);color:var(--muted);margin:12px 0 0}
+/* ── 時間帯別おすすめセット ── */
+.shRecMeta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:3px;font-size:var(--fs-xs);color:var(--muted)}
+.shRecHours{font-variant-numeric:tabular-nums}
+.shRecStatus{font-weight:700;color:var(--muted)}
+.shRecStatus.open{color:var(--brand-text)}
+.shPeriodSwitch{display:inline-flex;align-items:center;gap:14px;flex:none;align-self:flex-end}
+.shPeriodBtn{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);
+  font:inherit;font-size:var(--fs-sm);font-weight:700;padding:2px 2px 4px;cursor:pointer;white-space:nowrap}
+.shPeriodBtn:hover{color:var(--ink)}
+.shPeriodBtn.on{color:var(--ink);border-bottom-color:var(--brand)}
+.shPeriodBtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
-/* メニュー（枠線を外し、写真＋文字のシンプルなグリッドに） */
-.shJump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--sp-3);padding:0;list-style:none}
-.shJump a{display:block;font-size:var(--fs-sm);text-decoration:none;color:var(--brand-text);font-weight:700;
-  border-bottom:1px solid var(--brand-line);padding:2px 4px}
-.shJump a:hover{border-bottom-color:var(--brand)}
-.shMenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px;margin:0;padding:2px 0 6px;list-style:none}
+.shRecGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+.shRecBtn{display:flex;flex-direction:column;width:100%;padding:0;border:0;background:transparent;
+  color:inherit;font:inherit;text-align:left;cursor:pointer}
+.shRecMedia{width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:var(--r-xs);background:var(--dim)}
+.shRecMedia img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+.shRecNameBar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;
+  padding:8px 0 6px;border-bottom:1px solid var(--rule-soft)}
+.shRecName{font-size:var(--fs-base);font-weight:700;line-height:1.4;color:var(--ink);font-feature-settings:"palt" 1}
+.shRecArrow{flex:none;font-size:15px;color:var(--muted);line-height:1}
+.shRecBtn:hover .shRecMedia img,.shRecBtn:focus-visible .shRecMedia img{transform:scale(1.03)}
+.shRecBtn:hover .shRecName,.shRecBtn:focus-visible .shRecName{color:var(--brand-text);text-decoration:underline;text-underline-offset:3px}
+.shRecBtn:hover .shRecArrow,.shRecBtn:focus-visible .shRecArrow{color:var(--brand-text)}
+.shRecBtn:active{opacity:.78}
+.shRecBtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* ── ラクハン限定（準備中の控えめな1行） ── */
+.shLimitedRow{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;
+  padding:14px 16px;background:var(--paper);border-left:2px solid var(--rule);font-size:var(--fs-sm)}
+.shLimitedRow strong{color:var(--ink);font-size:var(--fs-sm);white-space:nowrap}
+.shLimitedState{font-size:var(--fs-xs);color:var(--brand-text);font-weight:700;margin-left:6px}
+.shLimitedRow span.msg{color:var(--muted);font-size:var(--fs-xs)}
+
+/* ── クーポン（4枚グリッド・余計な説明なし） ── */
+.cpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cp{display:flex;flex-direction:column;height:100%;background:var(--card);
+  border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;
+  transition:border-color .15s ease}
+.cp:hover,.cp:focus-within{border-color:var(--ink)}
+.cpImgBtn{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:0;
+  border:0;background:var(--paper);cursor:pointer}
+.cpImgBtn img{display:block;width:100%;height:auto}
+.cpImgBtn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cpUse{flex:none;width:100%;min-height:46px;padding:11px 12px;border:0;border-top:1px solid rgba(0,0,0,.08);
+  background:var(--brand);color:var(--brand-ink);font:inherit;font-size:var(--fs-sm);font-weight:800;
+  letter-spacing:.02em;cursor:pointer;transition:background .15s ease}
+.cpUse:hover{background:var(--brand-hov)}
+.cpUse:active{opacity:.88}
+.cpUse:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.shCount{font-size:var(--fs-xs);color:var(--muted);margin:14px 0 0;line-height:1.6;font-variant-numeric:tabular-nums}
+.shCount b{color:var(--soft);font-weight:700}
+
+/* ── メニュー（枠線なしの写真＋文字グリッド） ── */
+.shJump{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:0;list-style:none}
+.shJump a{display:block;font-size:var(--fs-sm);text-decoration:none;color:var(--soft);font-weight:700;
+  padding:2px 0;border-bottom:1px solid var(--rule)}
+.shJump a:hover{color:var(--brand-text);border-bottom-color:var(--brand)}
+.shMenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 16px;margin:0;padding:0;list-style:none}
 .shItem{display:flex}
-.shItemMedia{width:100%;overflow:hidden;background:var(--dim);flex:none}
-.shItemBtn img{width:100%;aspect-ratio:4 / 3;object-fit:cover;display:block;background:var(--dim);transition:transform .22s ease}
-.shItemBtn:hover img,.shItemBtn:focus-visible img{transform:scale(1.04)}
-.shItemBtn .b{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1;width:100%}
-.shItemBtn .n{font-weight:700;font-size:var(--fs-sm);line-height:1.4;color:var(--ink)}
-.shItemBtn .d{font-size:var(--fs-xs);color:var(--muted);line-height:1.5}
-.shItemBtn .p{margin-top:auto;padding-top:6px;font-weight:800;font-family:var(--data);color:var(--brand-text);font-size:var(--fs-sm)}
-.shPop{font-size:10.5px;font-weight:700;color:var(--brand-text);border:1px solid var(--brand-line);
-  background:var(--brand-soft);border-radius:var(--r-xs);padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.shItemBtn{display:flex;flex-direction:column;width:100%;padding:0;border:0;background:transparent;
+  color:inherit;font:inherit;text-align:left;cursor:pointer}
+.shItemMedia{width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:var(--r-xs);background:var(--dim);flex:none}
+.shItemBtn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
+.shItemBtn .b{padding:8px 0 0;display:flex;flex-direction:column;gap:2px;flex:1;width:100%}
+.shItemBtn .n{font-weight:700;font-size:var(--fs-sm);line-height:1.45;color:var(--ink)}
+.shItemBtn .d{font-size:var(--fs-xs);color:var(--muted);line-height:1.5;margin-top:2px}
+.shItemBtn .p{margin-top:auto;padding-top:5px;font-weight:700;font-family:var(--data);
+  color:var(--ink);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.shPop{font-size:10.5px;font-weight:700;color:var(--brand-text);margin-left:5px;white-space:nowrap}
+.shItemBtn:hover img,.shItemBtn:focus-visible img{transform:scale(1.03)}
+.shItemBtn:hover .n,.shItemBtn:focus-visible .n{color:var(--brand-text);text-decoration:underline;text-underline-offset:2px}
+.shItemBtn:active{opacity:.78}
+.shItemBtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
-/* 店舗情報 */
-.shInfo{display:grid;grid-template-columns:6.5em 1fr;gap:6px 12px;margin:0;font-size:var(--fs-base)}
-.shInfo dt{color:var(--muted);font-weight:400}
-.shInfo dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
-.shInfo a{color:var(--brand-text);text-underline-offset:2px}
-.shMap{width:100%;height:260px;border:0;border-radius:var(--r-md);margin-top:var(--sp-4);background:var(--dim)}
-.shSmall{font-size:var(--fs-xs);color:var(--muted);margin:var(--sp-3) 0 0;line-height:1.6}
-.shQr{display:flex;align-items:center;gap:14px;margin-top:var(--sp-4);padding-top:var(--sp-3);
-  border-top:1px solid var(--rule)}
-.shQr img{width:96px;height:96px;object-fit:contain;border-radius:var(--r-sm);background:#fff;padding:4px;flex:none}
-.shQrTxt{font-size:var(--fs-sm);line-height:1.5}
-.shQrTxt b{display:block;font-size:var(--fs-base);margin-bottom:2px}
+/* ── 店舗情報 ── */
+.shInfo{display:grid;grid-template-columns:6.5em 1fr;gap:0;margin:0;font-size:var(--fs-sm);border-top:1px solid var(--rule)}
+.shInfo dt,.shInfo dd{margin:0;padding:11px 0;border-bottom:1px solid var(--rule)}
+.shInfo dt{color:var(--muted);font-weight:400;padding-right:12px}
+.shInfo dd{color:var(--ink);overflow-wrap:anywhere;line-height:1.6}
+.shInfo a{color:var(--brand-text);text-underline-offset:3px}
+.shQr{display:flex;align-items:center;gap:14px;margin-top:20px}
+.shQr img{width:88px;height:88px;object-fit:contain;border:1px solid var(--rule);border-radius:var(--r-xs);background:#fff;padding:4px;flex:none}
+.shQrTxt{font-size:var(--fs-sm);line-height:1.55;color:var(--soft)}
+.shQrTxt b{display:block;color:var(--ink);font-size:var(--fs-sm);margin-bottom:2px}
+.shQrTxt a{color:var(--brand-text);text-underline-offset:3px}
+.shMap{width:100%;height:260px;border:1px solid var(--rule);border-radius:var(--r-xs);margin-top:20px;background:var(--dim);display:block}
+.shSmall{font-size:var(--fs-xs);color:var(--muted);margin:18px 0 0;line-height:1.6}
 
-/* 使うを押したあとのモーダル */
+/* ── クーポン提示モーダル ── */
 .shModal{position:fixed;inset:0;background:var(--scrim);display:none;place-items:center;padding:var(--pad);z-index:50}
 .shModal.on{display:grid}
-.tk{position:relative;background:var(--card);border-radius:var(--r-lg);max-width:380px;width:100%;
-  max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 12px 40px var(--shadow-modal);animation:tkIn .18s ease-out}
-@keyframes tkIn{from{transform:translateY(12px);opacity:0}}
-.tkHead{display:flex;align-items:center;gap:8px;background:var(--brand-ground);color:var(--on-dark);padding:10px 12px 10px 16px}
-.tkHead svg{width:18px;height:20px;flex:none}
-.tkHead b{font-size:var(--fs-sm)}
-.tkHead span{font-size:var(--fs-xs);color:var(--on-dark-mid)}
-.tkX{margin-left:auto;background:none;border:0;color:var(--on-dark);font-size:22px;line-height:1;padding:2px 6px;cursor:pointer}
-.tkImg{width:100%;height:auto;display:block;background:var(--dim)}
-.tkBody{position:relative;padding:14px 20px 20px;text-align:center}
-.tkBody .cpTags{justify-content:center}
-.tkVal{font-size:22px;font-weight:800;line-height:1.35;margin:6px 0 2px}
-.tkShop{font-size:var(--fs-sm);color:var(--soft)}
-.tkLive{position:relative;overflow:hidden;margin:14px 0 0;background:var(--paper);border-radius:var(--r-md);padding:8px 10px 10px}
-.tkLive .lbl{font-size:var(--fs-xs);color:var(--muted)}
-.tkLive .time{font-family:var(--data);font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.tkLive::after{content:"";position:absolute;bottom:0;left:-40%;width:40%;height:3px;background:var(--brand);animation:tkRun 1.6s linear infinite}
+.tk{position:relative;background:var(--card);border-radius:var(--r-sm);max-width:420px;width:100%;
+  max-height:calc(100vh - 28px);overflow-y:auto;box-shadow:0 12px 36px var(--shadow-modal)}
+.tkHead{display:flex;align-items:center;gap:10px;background:var(--brand-ground);color:var(--on-dark);padding:8px 8px 8px 14px}
+.tkHead svg{width:16px;height:18px;flex:none}
+.tkHead b{font-size:var(--fs-sm);letter-spacing:.02em}
+.tkX{margin-left:auto;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;
+  color:var(--on-dark);font-size:24px;line-height:1;cursor:pointer}
+.tkImgWrap{position:relative;background:var(--paper);border-bottom:1px solid var(--rule)}
+.tkImg{width:100%;height:auto;max-height:52vh;object-fit:contain;display:block}
+.tkStamp{display:none;position:absolute;top:12px;right:12px;width:78px;height:78px;
+  border:3px solid var(--stamp);border-radius:50%;place-items:center;
+  color:var(--stamp);font-weight:800;font-size:17px;letter-spacing:.04em;
+  transform:rotate(-12deg);background:rgba(255,255,255,.92)}
+.tkBody{padding:14px 18px 18px;text-align:center}
+.tkShop{font-size:var(--fs-sm);font-weight:700;color:var(--ink)}
+.tkHint{margin:2px 0 0;font-size:var(--fs-xs);color:var(--muted)}
+.tkLive{position:relative;overflow:hidden;margin:12px 0 14px;padding:8px 0 10px;
+  border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.tkLive .lbl{font-size:11px;color:var(--muted)}
+.tkLive .time{font-family:var(--data);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;color:var(--ink);margin-top:2px}
+.tkLive::after{content:"";position:absolute;bottom:0;left:-35%;width:35%;height:2px;background:var(--brand);animation:tkRun 1.8s linear infinite}
 @keyframes tkRun{to{left:100%}}
-.tkMeta{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;margin:14px 0;padding-top:12px;border-top:1px dashed var(--rule);
-  text-align:left;font-size:var(--fs-sm)}
-.tkMeta dt{color:var(--muted)}
-.tkMeta dd{margin:0}
-.tkStaff{border:1px solid var(--rule);border-radius:var(--r-md);padding:12px}
 .tkStaff p{margin:0 0 8px;font-size:var(--fs-xs);color:var(--muted)}
-.tkConfirm{width:100%;font:inherit;font-weight:800;background:var(--brand);color:var(--brand-ink);border:0;border-radius:var(--r-pill);padding:12px;cursor:pointer}
-.tkDone{display:none;font-weight:700;color:var(--brand-text)}
-.tkStamp{display:none;position:absolute;top:-62px;right:18px;width:84px;height:84px;border:3px solid var(--brand-text);border-radius:50%;
-  place-items:center;color:var(--brand-text);font-weight:800;font-size:18px;transform:rotate(-14deg);background:var(--card)}
+.tkConfirm{width:100%;min-height:48px;font:inherit;font-size:var(--fs-base);font-weight:800;
+  background:var(--brand);color:var(--brand-ink);border:0;border-radius:var(--r-sm);padding:12px;cursor:pointer;
+  transition:background .15s ease}
+.tkConfirm:hover{background:var(--brand-hov)}
+.tkConfirm:active{opacity:.88}
+.tkDone{display:none;font-size:var(--fs-base);font-weight:800;color:var(--stamp);padding:8px 0}
 .tk.used .tkStamp{display:grid}
 .tk.used .tkConfirm,.tk.used .tkStaff p{display:none}
 .tk.used .tkDone{display:block}
 .tk.used .tkLive::after{display:none}
 
-/* ── フッタ ── */
+/* ── セット・メニュー詳細モーダル ── */
+.lbModal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;padding:var(--pad);z-index:60}
+.lbModal.on{display:grid}
+.lbBox{position:relative;max-width:860px;width:100%;max-height:calc(100vh - 28px);overflow-y:auto;
+  background:var(--card);border-radius:var(--r-sm);padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.38)}
+.lbTabs{display:flex;gap:16px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.lbTab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:inherit;
+  font-size:var(--fs-sm);font-weight:700;padding:4px 2px 8px;cursor:pointer}
+.lbTab:hover{color:var(--ink)}
+.lbTab.on{color:var(--ink);border-bottom-color:var(--brand)}
+.lbTab:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lbImgWrap{background:var(--paper);border:1px solid var(--rule-soft);border-radius:var(--r-xs);overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+.lbImgWrap img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain}
+.lbBody{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.lbTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lbInfo{min-width:0;display:flex;flex-direction:column;gap:2px}
+.lbTitle{font-weight:800;color:var(--ink);font-size:var(--fs-lg);line-height:1.35;font-feature-settings:"palt" 1}
+.lbPrice{font-weight:700;color:var(--brand-text);font-family:var(--data);font-size:var(--fs-base);font-variant-numeric:tabular-nums}
+.lbDesc{margin:0;font-size:var(--fs-sm);color:var(--soft);line-height:1.6}
+.lbDetailBox{border-top:1px solid var(--rule);padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.lbDetailGrp{display:flex;flex-direction:column;gap:3px}
+.lbDetailLabel{font-size:var(--fs-xs);font-weight:700;color:var(--muted)}
+.lbDetailList{margin:0;padding-left:1.25em;font-size:var(--fs-sm);color:var(--ink);line-height:1.65}
+.lbDetailText{margin:0;font-size:var(--fs-sm);color:var(--ink);line-height:1.6}
+.lbNote{margin:0;font-size:var(--fs-xs);color:var(--muted);line-height:1.55}
+.lbClose{flex:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;
+  font-size:var(--fs-sm);font-weight:700;padding:6px 14px;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap}
+.lbClose:hover{border-color:var(--ink)}
+
+/* ── フッタ（ラクハン共通） ── */
 footer{font-size:var(--fs-xs);color:var(--muted);line-height:1.65;
   padding:var(--sp-5) var(--pad) var(--sp-6);border-top:1px solid var(--rule);
   margin-top:var(--sp-7);max-width:1560px;margin-left:auto;margin-right:auto}
@@ -330,14 +352,23 @@ footer .who b{color:var(--soft)}
 .snsIcon.x{background:var(--sns-x)}
 .snsIcon.line{background:var(--sns-line)}
 
-@media (max-width:600px){
-  .cpList{grid-template-columns:1fr}
-  .cpUse{padding:7px 16px;font-size:var(--fs-sm)}
-  .shCard{padding:var(--sp-4)}
-  .shGallery{height:240px}
-  .shMenu{grid-template-columns:1fr 1fr;gap:14px 10px}
-  .shName{font-size:22px}
-  .shInfo{font-size:var(--fs-sm);grid-template-columns:5.5em 1fr;gap:6px 10px}
+/* ── レスポンシブ ── */
+@media (max-width:640px){
+  .wrap{padding:0 0 var(--sp-7)}
+  .shCrumb{padding:0 var(--pad)}
+  .shBranchBar{padding:0 var(--pad)}
+  .shSheet{border-left:0;border-right:0;border-radius:0}
+  .shSec{padding:22px var(--pad)}
+  .shSec:first-child{padding-top:16px}
+  .shGallery{height:230px;margin-bottom:16px}
+  .shName{font-size:21px}
+  .shLogo{font-size:24px}
+  .shRecGrid{gap:16px 12px}
+  .shRecName{font-size:var(--fs-sm)}
+  .cpGrid{grid-template-columns:1fr;gap:18px}
+  .shMenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .shInfo{grid-template-columns:5.5em 1fr}
+  .shInfo dt,.shInfo dd{padding:9px 0}
 }
 </style>
 </head>
@@ -361,73 +392,93 @@ footer .who b{color:var(--soft)}
     <a id="crumbCampus" href="グルメ紹介_一覧_mock.html?campus=minoh">箕面キャンパス周辺</a> › インド料理
   </p>
 
-  <!-- 店舗切替ボタン -->
-  <div class="shBranchBar" role="group" aria-label="店舗を選択">
-    <span>店舗切り替え：</span>
-    <button type="button" class="shBranchBtn on" data-shop="minoh">箕面船場東店</button>
-    <button type="button" class="shBranchBtn" data-shop="shibahara">柴原店</button>
-    <button type="button" class="shBranchBtn" data-shop="onohara">箕面小野原店</button>
+  <!-- 店舗切替タブ -->
+  <div class="shBranchBar" role="tablist" aria-label="店舗を選択">
+    <button type="button" class="shBranchBtn on" role="tab" data-shop="minoh">箕面船場東店</button>
+    <button type="button" class="shBranchBtn" role="tab" data-shop="shibahara">柴原店</button>
+    <button type="button" class="shBranchBtn" role="tab" data-shop="onohara">箕面小野原店</button>
   </div>
 
-  <!-- 店のヘッダ -->
-  <section class="shCard">
-    <div class="shGallery" id="shopGallery"></div>
-    <span class="shPartner">ラクハン パートナー店</span>
-    <h2 class="shName" style="border:0;padding:0" id="shopName"></h2>
-    <p class="shCatch" id="shopCatch"></p>
-    <ul class="shTags" id="shopTags"></ul>
-  </section>
+  <div class="shSheet">
+    <!-- 店舗ヘッダ -->
+    <section class="shSec">
+      <div class="shGallery" id="shopGallery"></div>
+      <span class="shPartner">ラクハン パートナー店</span>
+      <h2 class="shName" id="shopName"></h2>
+      <p class="shCatch" id="shopCatch"></p>
+      <ul class="shTags" id="shopTags"></ul>
+      <ul class="shQuickNav" aria-label="ページ内移動">
+        <li><a href="#m-recommend">おすすめ</a></li>
+        <li><a href="#m-coupons">クーポン</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#shop-info">店舗情報</a></li>
+      </ul>
+    </section>
 
-  <!-- ランチセット特集（画像内に価格・説明入り） -->
-  <section class="shCard shLunchHook" aria-label="ランチセットメニュー" id="m-lunch">
-    <div class="shLunchHead">
-      <h2>ランチセット（11:00〜15:00）</h2>
-      <span>タップで拡大表示・詳細は画像をご確認ください</span>
-    </div>
-    <div class="shLunchGrid" id="lunchGrid"></div>
-  </section>
-
-  <!-- ラクハン限定（空欄のまま） -->
-  <section class="shCard shLimited">
-    <h2>ラクハン限定<span class="shTbd">準備中</span></h2>
-    <p style="margin-top:0">ラクハンを見せた人だけが使えるクーポンです。</p>
-    <div class="shEmpty">内容はお店と相談中です。決まりしだい、ここに載せます。</div>
-  </section>
-
-  <!-- クーポン -->
-  <section class="shCard">
-    <h2>クーポン</h2>
-    <div class="cpList" id="cpList"></div>
-    <p class="shCount">「使う」が押された回数：<b id="cntOpen">0</b> 回 ／ 「使用済み」になった回数：<b id="cnt">0</b> 回<br>（ラクハンで集計し、毎月お店にご報告します）</p>
-  </section>
-
-  <!-- メニュー（チェーン共通） -->
-  <section class="shCard" id="menu">
-    <h2>メニュー</h2>
-    <ul class="shJump">
-      <li><a href="#m-lunch-menu">ランチ</a></li>
-      <li><a href="#m-curry">カレー</a></li>
-      <li><a href="#m-naan">ナン・サイド</a></li>
-      <li><a href="#m-dinner">ディナー</a></li>
-      <li><a href="#m-drink">ドリンク</a></li>
-    </ul>
-    <div id="menuBody"></div>
-    <p class="shSmall">価格は税込。写真はイメージです。掲載前にお店と最終確認を行います。</p>
-  </section>
-
- <!-- 店舗情報 -->
-  <section class="shCard">
-    <h2>店舗情報</h2>
-    <dl class="shInfo" id="shopInfo"></dl>
-    <div class="shQr">
-      <img src="images/DIP_INSTA.jpg" alt="DIP RASNA 公式Instagram QRコード">
-      <div class="shQrTxt">
-        <b>公式 Instagram</b>
-        最新情報やメニューはこちら：<a href="https://www.instagram.com/diprasna_semba/" target="_blank" rel="noopener">@diprasna_semba</a>
+    <!-- 時間帯別おすすめセット -->
+    <section class="shSec" aria-label="時間帯別おすすめセット" id="m-recommend">
+      <div class="shSecHead">
+        <div>
+          <h2 id="recHeading">ランチセット</h2>
+          <div class="shRecMeta">
+            <span class="shRecHours" id="recHours"></span>
+            <span class="shRecStatus" id="recStatus"></span>
+          </div>
+        </div>
+        <div class="shPeriodSwitch" role="group" aria-label="時間帯切替">
+          <button type="button" class="shPeriodBtn" data-period="lunch" aria-pressed="false">ランチ</button>
+          <button type="button" class="shPeriodBtn" data-period="dinner" aria-pressed="false">ディナー</button>
+        </div>
       </div>
-    </div>
-    <iframe class="shMap" id="shopMap" title="DIP RASNA 箕面船場東店の地図" loading="lazy" src=""></iframe>
-  </section>
+      <div class="shRecGrid" id="recGrid"></div>
+    </section>
+
+    <!-- ラクハン限定（準備中） -->
+    <section class="shSec" style="padding-top:18px;padding-bottom:18px">
+      <div class="shLimitedRow">
+        <strong>ラクハン限定<span class="shLimitedState">準備中</span></strong>
+        <span class="msg">内容はお店と相談中です。決まりしだい掲載します。</span>
+      </div>
+    </section>
+
+    <!-- クーポン（4枚） -->
+    <section class="shSec" id="m-coupons">
+      <div class="shSecHead">
+        <h2>クーポン</h2>
+        <span class="shSecHeadNote">押すと提示画面が開きます</span>
+      </div>
+      <div class="cpGrid" id="cpList"></div>
+      <p class="shCount">「使う」が押された回数：<b id="cntOpen">0</b> 回 ／ 「使用済み」になった回数：<b id="cnt">0</b> 回（ラクハンで集計し、毎月お店へご報告します）</p>
+    </section>
+
+    <!-- メニュー（チェーン共通） -->
+    <section class="shSec" id="menu">
+      <h2>メニュー</h2>
+      <ul class="shJump">
+        <li><a href="#m-lunch-menu">ランチ</a></li>
+        <li><a href="#m-curry">カレー</a></li>
+        <li><a href="#m-naan">ナン・サイド</a></li>
+        <li><a href="#m-dinner">ディナー</a></li>
+        <li><a href="#m-drink">ドリンク</a></li>
+      </ul>
+      <div id="menuBody"></div>
+      <p class="shSmall">価格は税込。写真はイメージです。掲載前にお店と最終確認を行います。</p>
+    </section>
+
+    <!-- 店舗情報 -->
+    <section class="shSec" id="shop-info">
+      <h2>店舗情報</h2>
+      <dl class="shInfo" id="shopInfo"></dl>
+      <div class="shQr">
+        <img src="images/DIP_INSTA.jpg" alt="DIP RASNA 公式Instagram QRコード">
+        <div class="shQrTxt">
+          <b>公式 Instagram</b>
+          <a href="https://www.instagram.com/diprasna_semba/" target="_blank" rel="noopener">@diprasna_semba</a>
+        </div>
+      </div>
+      <iframe class="shMap" id="shopMap" title="DIP RASNA 箕面船場東店の地図" loading="lazy" src=""></iframe>
+    </section>
+  </div>
 </main>
 </div>
 
@@ -440,31 +491,27 @@ footer .who b{color:var(--soft)}
   </ul>
 </footer>
 
-<!-- 「使う」を押したあとの画面 -->
-<div class="shModal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+<!-- クーポン提示モーダル -->
+<div class="shModal" id="modal" role="dialog" aria-modal="true" aria-label="クーポン提示画面">
   <div class="tk" id="tk">
     <div class="tkHead">
       <svg viewBox="11 10 41 45" fill="none" aria-hidden="true"><g stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14H48"/><path d="M15 29H45c5 0 6.5 4 3 7L30 51"/></g></svg>
-      <div><b>ラクハン クーポン</b><br><span>お会計のときに、この画面をお店の方に見せてください</span></div>
+      <b>ラクハン クーポン</b>
       <button type="button" class="tkX" id="close" aria-label="閉じる">×</button>
     </div>
-    <img class="tkImg" id="tImg" src="" alt="">
-    <div class="tkBody">
+    <div class="tkImgWrap">
+      <img class="tkImg" id="tImg" src="" alt="">
       <div class="tkStamp" aria-hidden="true">使用済</div>
-      <div class="cpTags" id="tTags"></div>
-      <div class="tkVal" id="tTitle"></div>
-      <div class="tkShop" id="tShopName">DIP RASNA 箕面船場東店</div>
+    </div>
+    <div class="tkBody">
+      <div class="tkShop" id="tShopName"></div>
+      <p class="tkHint">お会計のときに、この画面をお店の方に見せてください</p>
       <div class="tkLive">
-        <div class="lbl" id="tLbl">いまの時刻（この画面はリアルタイム表示です）</div>
+        <div class="lbl" id="tLbl">現在時刻</div>
         <div class="time" id="tTime"></div>
       </div>
-      <dl class="tkMeta">
-        <dt>使える条件</dt><dd id="tCond"></dd>
-        <dt>期間</dt><dd id="tTerm"></dd>
-        <dt>使える店舗</dt><dd id="tBranch">箕面船場東店</dd>
-      </dl>
       <div class="tkStaff">
-        <p>お店の方へ：内容を確認したら、下のボタンを押してください。</p>
+        <p>お店の方へ：確認後、下のボタンを押してください</p>
         <button type="button" class="tkConfirm" id="confirm">使用済みにする</button>
         <div class="tkDone" id="tDone"></div>
       </div>
@@ -472,33 +519,63 @@ footer .who b{color:var(--soft)}
   </div>
 </div>
 
-<!-- 画像拡大モーダル（ランチバナー・各メニュー共通） -->
+<!-- セット・メニュー詳細モーダル -->
 <div class="lbModal" id="lbModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
   <div class="lbBox">
-    <img id="lbImg" src="" alt="">
-    <div class="lbBar">
-      <div class="lbInfo">
-        <span class="lbTitle" id="lbTitle"></span>
-        <span class="lbDesc" id="lbDesc"></span>
-        <span class="lbPrice" id="lbPrice"></span>
+    <div class="lbTabs" id="lbTabs" role="group" aria-label="表示切替" style="display:none">
+      <button type="button" class="lbTab on" data-view="detail" aria-pressed="true">メニュー表</button>
+      <button type="button" class="lbTab" data-view="food" aria-pressed="false">写真</button>
+    </div>
+    <div class="lbImgWrap">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lbBody">
+      <div class="lbTop">
+        <div class="lbInfo">
+          <span class="lbTitle" id="lbTitle"></span>
+          <span class="lbPrice" id="lbPrice"></span>
+        </div>
+        <button type="button" class="lbClose" id="lbClose">閉じる</button>
       </div>
-      <button type="button" class="lbClose" id="lbClose">閉じる</button>
+      <p class="lbDesc" id="lbDesc"></p>
+      <div class="lbDetailBox" id="lbDetailBox">
+        <div class="lbDetailGrp" id="lbItemsGrp">
+          <span class="lbDetailLabel">セット内容</span>
+          <ul class="lbDetailList" id="lbDetailList"></ul>
+        </div>
+        <div class="lbDetailGrp" id="lbToppingsGrp">
+          <span class="lbDetailLabel">トッピング・オプション</span>
+          <p class="lbDetailText" id="lbToppings"></p>
+        </div>
+      </div>
+      <p class="lbNote" id="lbNote"></p>
     </div>
   </div>
 </div>
 
 <script>
-const mkSvg = (title, sub, bg1, bg2) =>
+const $ = id => document.getElementById(id);
+const escAttr = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// 写真未登録メニュー用の控えめな仮画像
+const mkPlaceholder = title =>
   `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
-      <rect width="600" height="400" fill="url(#g)"/>
-      <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#2c241d">${title}</text>
-      <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5c4d3c">${sub}</text>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+      <rect width="600" height="450" fill="#efede8"/>
+      <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#5e5951">${title}</text>
+      <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#8b857b">写真準備中</text>
     </svg>`
   )}`;
 
-// 3店舗データ（店舗切り替えでここを参照して丸ごと書き換える）
+// クーポン（内容は画像内にあるため説明文は足さない）
+const COUPONS = [
+  { id: "oneservice", img: "images/coupon_oneservice.jpg", alt: "クーポン 1" },
+  { id: "50off", img: "images/coupon_50off.jpg", alt: "クーポン 2" },
+  { id: "10off", img: "images/coupon_10off.jpg", alt: "クーポン 3" },
+  { id: "100off", img: "images/coupon_100off.jpg", alt: "クーポン 4" }
+];
+
+// 3店舗データ
 const SHOPS = {
   minoh: {
     key: "minoh",
@@ -512,7 +589,7 @@ const SHOPS = {
       "箕面船場阪大前駅 徒歩3分",
       "ランチ 900円〜",
       "ナン・ライスおかわり +100円",
-      "PayPay 可",
+      "PayPay可",
       "テイクアウト可",
       "英語メニューあり"
     ],
@@ -521,13 +598,6 @@ const SHOPS = {
       { src: "images/minoh_2.jpg", alt: "DIP RASNA 箕面船場東店の外観" },
       { src: "images/minoh_3.jpg", alt: "当店自慢のカレー" }
     ],
-    coupon: {
-      img: "images/coupon.jpg",
-      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
-      sub: "今お店で使っているクーポンをそのまま載せます",
-      cond: "対象のおつまみ・ドリンク",
-      term: "お店のクーポンと同じ"
-    },
     info: [
       ["住所", "大阪府箕面市船場東2-5-47 COM3号館 1F"],
       ["アクセス", "北大阪急行「箕面船場阪大前」駅 徒歩3分<br>阪大 箕面キャンパスのすぐ近く"],
@@ -548,12 +618,12 @@ const SHOPS = {
     kana: "ディップ ラスナ ／ インド料理",
     campusParam: "toyonaka",
     campusLabel: "豊中キャンパス周辺",
-    catchCopy: "柴原阪大前駅から徒歩4分！焼きたてナンと本格スパイスカレーが自慢のインド料理店。人気 No.1 はバターチキンカレー。辛さは 1〜5 から選べます。",
+    catchCopy: "柴原阪大前駅から徒歩4分。焼きたてナンと本格スパイスカレーが自慢のインド料理店。人気 No.1 はバターチキンカレー。辛さは 1〜5 から選べます。",
     tags: [
       "柴原阪大前駅 徒歩4分",
       "豊中キャンパス 徒歩約10分",
       "ランチ 850円〜",
-      "PayPay 可",
+      "PayPay可",
       "テイクアウト可",
       "全席禁煙"
     ],
@@ -562,13 +632,6 @@ const SHOPS = {
       { src: "images/shibahara_1.jpg", alt: "DIP RASNA 柴原店の外観" },
       { src: "images/minoh_2.jpg", alt: "チーズナンとカレー" }
     ],
-    coupon: {
-      img: "images/coupon.jpg",
-      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
-      sub: "今お店で使っているクーポンをそのまま載せます",
-      cond: "対象のおつまみ・ドリンク",
-      term: "お店のクーポンと同じ"
-    },
     info: [
       ["住所", "大阪府豊中市柴原町2-3-15 1F"],
       ["アクセス", "大阪モノレール「柴原阪大前」駅 徒歩4分<br>阪大 豊中キャンパス 徒歩約10分"],
@@ -601,13 +664,6 @@ const SHOPS = {
       { src: "images/onohara_1.jpg", alt: "DIP RASNA 箕面小野原店の外観" },
       { src: "images/minoh_2.jpg", alt: "食べ放題コース料理" }
     ],
-    coupon: {
-      img: "images/coupon.jpg",
-      valHtml: 'おつまみ・ドリンク <span class="nw">All <em>380円</em></span>',
-      sub: "今お店で使っているクーポンをそのまま載せます",
-      cond: "対象のおつまみ・ドリンク",
-      term: "お店のクーポンと同じ"
-    },
     info: [
       ["住所", "大阪府箕面市小野原東3-13-30 ODAビル 1F"],
       ["アクセス", "大阪モノレール彩都線「豊川」駅 徒歩10分<br>阪大 吹田キャンパス 徒歩約18分"],
@@ -622,27 +678,94 @@ const SHOPS = {
   }
 };
 
-// ランチセット画像（価格・説明が画像内に含まれるバナー）
-const LUNCH_BANNERS = [
-  { src: "images/lunch.jpg", label: "ランチセット", alt: "ランチセット（価格・内容案内）" },
-  { src: "images/Alunch.jpg", label: "Aランチセット", alt: "Aランチセット（価格・内容案内）" },
-  { src: "images/Blunch.jpg", label: "Bランチセット", alt: "Bランチセット（価格・内容案内）" },
-  { src: "images/Clunch.jpg", label: "Cランチセット", alt: "Cランチセット（価格・内容案内）" }
+// ランチセット（カバーは写真と名称のみ、開くとメニュー表画像 detailImg と内容を切替表示）
+const LUNCH_SETS = [
+  {
+    id: "lunch-basic",
+    name: "ランチセット",
+    img: "images/lunch_food.jpg",
+    detailImg: "images/lunch.jpg",
+    price: "850円〜",
+    desc: "日替わりカレー・ナンまたはライス・サラダ",
+    details: ["日替わりカレー", "ナンまたはライス", "サラダ"],
+    toppings: "",
+    note: ""
+  },
+  {
+    id: "lunch-a",
+    name: "Aランチセット",
+    img: "images/Alunch_food.jpg",
+    detailImg: "images/Alunch.jpg",
+    price: "1,250円",
+    desc: "カレー2種・プレーンナン・サラダ",
+    details: ["カレー2種", "プレーンナン", "サラダ"],
+    toppings: "",
+    note: ""
+  },
+  {
+    id: "lunch-b",
+    name: "Bランチセット",
+    img: "images/Blunch_food.jpg",
+    detailImg: "images/Blunch.jpg",
+    price: "",
+    menuPrice: "メニュー表を見る",
+    desc: "",
+    details: [],
+    toppings: "",
+    note: ""
+  },
+  {
+    id: "lunch-c",
+    name: "Cランチセット",
+    img: "images/Clunch_food.jpg",
+    detailImg: "images/Clunch.jpg",
+    price: "",
+    menuPrice: "メニュー表を見る",
+    desc: "",
+    details: [],
+    toppings: "",
+    note: ""
+  }
 ];
 
-const $ = id => document.getElementById(id);
+// ディナーセット（実写真・詳細画像ができたら img / detailImg を差し替えてください）
+const DINNER_SETS = [
+  {
+    id: "dinner-set",
+    name: "ディナーセット",
+    img: mkPlaceholder("ディナーセット"),
+    detailImg: "",
+    price: "2,150円",
+    desc: "カレー・ナン・タンドリー料理が揃う満足セット",
+    details: ["カレー", "ナン", "タンドリー料理"],
+    toppings: "",
+    note: ""
+  },
+  {
+    id: "dinner-course",
+    name: "14種食べ放題コース（120分）",
+    img: mkPlaceholder("14種食べ放題コース"),
+    detailImg: "",
+    price: "2,900円",
+    desc: "カレー4種・ナン・タンドリーチキンなど全14品",
+    details: ["カレー4種", "ナン", "タンドリーチキン ほか全14品（120分）"],
+    toppings: "",
+    note: ""
+  }
+];
 
-$("lunchGrid").innerHTML = LUNCH_BANNERS.map(b => `
-  <button type="button" class="shLunchBtn" data-src="${b.src}" data-title="${b.label}" data-desc="価格・内容は画像をご確認ください" data-alt="${b.alt}">
-    <span class="shLunchMedia">
-      <img src="${b.src}" alt="${b.alt}" loading="lazy">
-    </span>
-    <span class="shLunchMeta">
-      <span>${b.label}</span>
-      <span class="shLunchZoom">拡大して見る</span>
-    </span>
-  </button>
-`).join("");
+const RECOMMEND_SETS = {
+  lunch: {
+    heading: "ランチセット",
+    hours: "11:00〜15:00（L.O. 14:30）",
+    items: LUNCH_SETS
+  },
+  dinner: {
+    heading: "ディナーセット",
+    hours: "17:00〜22:00（L.O. 21:30）",
+    items: DINNER_SETS
+  }
+};
 
 // チェーン共通メニュー
 const MENU_CATEGORIES = [
@@ -650,13 +773,10 @@ const MENU_CATEGORIES = [
     id: "m-lunch-menu",
     title: "ランチ（11:00〜15:00）",
     items: [
-      { name: "ランチセット", desc: "日替わりカレー・ナンまたはライス・サラダ", price: "850円〜", img: "images/lunch_food.jpg" },
-      { name: "Aランチセット", desc: "カレー2種・プレーンナン・サラダ", price: "1,250円", img: "images/Alunch_food.jpg" },
-      { name: "Bランチセット", desc: "詳細は上部のBランチセット画像をご確認ください", price: "画像をご確認ください", img: "images/Blunch_food.jpg" },
-      { name: "Cランチセット", desc: "詳細は上部のCランチセット画像をご確認ください", price: "画像をご確認ください", img: "images/Clunch_food.jpg" },
-      { name: "チーズナンセット", pop: "人気", desc: "とろ〜りチーズナン・選べるカレー・サラダ", price: "1,190円〜", img: mkSvg("チーズナンセット", "1,190円〜", "#fbeade", "#f3d2b3") },
-      { name: "バターチキンナンセット", pop: "人気No.1", desc: "人気No.1バターチキンカレーと焼きたてナン", price: "1,400円", img: mkSvg("バターチキンナンセット", "1,400円", "#fbeade", "#f3d2b3") },
-      { name: "お子様セット", desc: "甘口カレー・ミニナン・ライス・サラダ・ドリンク", price: "650円", img: mkSvg("お子様セット", "650円", "#fbeade", "#f3d2b3") }
+      ...LUNCH_SETS,
+      { name: "チーズナンセット", pop: "人気", desc: "とろ〜りチーズナン・選べるカレー・サラダ", price: "1,190円〜", img: mkPlaceholder("チーズナンセット") },
+      { name: "バターチキンナンセット", pop: "人気No.1", desc: "人気No.1バターチキンカレーと焼きたてナン", price: "1,400円", img: mkPlaceholder("バターチキンナンセット") },
+      { name: "お子様セット", desc: "甘口カレー・ミニナン・ライス・サラダ・ドリンク", price: "650円", img: mkPlaceholder("お子様セット") }
     ]
   },
   {
@@ -681,7 +801,7 @@ const MENU_CATEGORIES = [
     items: [
       { name: "プレーンナン", desc: "タンドール窯で焼き上げたもちもちナン", price: "180円〜", img: "images/planenan_minoh.jpg" },
       { name: "チーズナン", pop: "定番", desc: "たっぷりチーズが入った大人気ナン", price: "450円〜", img: "images/cheese_minoh.jpg" },
-      { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "380円〜", img: mkSvg("ガーリックナン", "380円〜", "#fdf0d5", "#f4dca8") },
+      { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "380円〜", img: mkPlaceholder("ガーリックナン") },
       { name: "タンドリーチキン", desc: "スパイスヨーグルトに漬け込んで焼いた骨付きチキン", price: "550円〜", img: "images/tandori_minoh.jpg" },
       { name: "チキンティッカ", desc: "食べやすい骨なしタンドリーチキン", price: "860円", img: "images/chickintika_minoh.jpg" }
     ]
@@ -689,18 +809,15 @@ const MENU_CATEGORIES = [
   {
     id: "m-dinner",
     title: "ディナー（17:00〜22:00）",
-    items: [
-      { name: "ディナーセット", desc: "カレー・ナン・タンドリー料理が揃う満足セット", price: "2,150円", img: mkSvg("ディナーセット", "2,150円", "#e2efeb", "#c2dfd7") },
-      { name: "14種食べ放題コース（120分）", desc: "カレー4種・ナン・タンドリーチキンなど全14品", price: "2,900円", img: mkSvg("14種食べ放題コース", "2,900円", "#e2efeb", "#c2dfd7") }
-    ]
+    items: DINNER_SETS
   },
   {
     id: "m-drink",
     title: "ドリンク",
     items: [
-      { name: "ラッシー／マンゴーラッシー", desc: "カレーと相性抜群の自家製ヨーグルトドリンク", price: "350円〜", img: mkSvg("ラッシー", "350円〜", "#e8ebe6", "#d2d8cf") },
-      { name: "チャイ（ホット・アイス）", desc: "スパイス香る本場インドのミルクティー", price: "350円〜", img: mkSvg("チャイ", "350円〜", "#e8ebe6", "#d2d8cf") },
-      { name: "インド／ネパールビール", desc: "タンドール料理と一緒に", price: "600円", img: mkSvg("インド／ネパールビール", "600円", "#e8ebe6", "#d2d8cf") }
+      { name: "ラッシー／マンゴーラッシー", desc: "カレーと相性抜群の自家製ヨーグルトドリンク", price: "350円〜", img: mkPlaceholder("ラッシー") },
+      { name: "チャイ（ホット・アイス）", desc: "スパイス香る本場インドのミルクティー", price: "350円〜", img: mkPlaceholder("チャイ") },
+      { name: "インド／ネパールビール", desc: "タンドール料理と一緒に", price: "600円", img: mkPlaceholder("ビール") }
     ]
   }
 ];
@@ -712,6 +829,16 @@ const pad = v => String(v).padStart(2, "0");
 const WEEK = "日月火水木金土";
 const stamp = d => `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
+// クーポン描画（4枚）
+$("cpList").innerHTML = COUPONS.map((c, idx) => `
+  <article class="cp" data-coupon="${c.id}">
+    <button type="button" class="cpImgBtn" data-idx="${idx}" aria-label="${c.alt}を使う">
+      <img src="${c.img}" alt="${c.alt}" loading="lazy">
+    </button>
+    <button type="button" class="cpUse" data-idx="${idx}">このクーポンを使う</button>
+  </article>
+`).join("");
+
 function selectShop(shopKey) {
   const s = SHOPS[shopKey] || SHOPS.minoh;
   activeShop = s;
@@ -721,7 +848,7 @@ function selectShop(shopKey) {
   document.querySelectorAll(".shBranchBtn").forEach(btn => {
     const isCurrent = btn.dataset.shop === s.key;
     btn.classList.toggle("on", isCurrent);
-    btn.setAttribute("aria-pressed", String(isCurrent));
+    btn.setAttribute("aria-selected", String(isCurrent));
   });
 
   const crumb = $("crumbCampus");
@@ -729,65 +856,36 @@ function selectShop(shopKey) {
   crumb.href = `グルメ紹介_一覧_mock.html?campus=${s.campusParam}`;
 
   $("shopGallery").innerHTML = s.photos
-    .map(p => `<img src="${p.src}" alt="${p.alt}">`)
+    .map(p => `<img src="${p.src}" alt="${escAttr(p.alt)}">`)
     .join("");
 
   $("shopName").innerHTML = `<span class="shLogo">Dip RASNA</span>${s.shortName}<small>${s.kana}</small>`;
   $("shopCatch").textContent = s.catchCopy;
   $("shopTags").innerHTML = s.tags.map(t => `<li>${t}</li>`).join("");
 
-  $("cpList").innerHTML = `
-    <article class="cp" data-tag="reg" data-cond="${s.coupon.cond}" data-term="${s.coupon.term}">
-      <img src="${s.coupon.img}" alt="クーポン画像">
-      <div class="cpBody">
-        <div class="cpTags"><span class="cpTag reg">いつものクーポン</span><span class="cpEx">例</span></div>
-        <div class="cpVal">${s.coupon.valHtml}</div>
-        <div class="cpSub">${s.coupon.sub}</div>
-        <div class="cpFoot"><span class="cpTerm">${s.coupon.term}</span><button class="cpUse" type="button">使う</button></div>
-      </div>
-    </article>
-  `;
-
-  document.querySelectorAll(".cpUse").forEach(btn => btn.addEventListener("click", () => {
-    const cp = btn.closest(".cp");
-    opened += 1;
-    $("cntOpen").textContent = opened;
-    $("tImg").src = cp.querySelector("img").src;
-    $("tTags").innerHTML = cp.querySelector(".cpTags").innerHTML;
-    $("tTitle").innerHTML = cp.querySelector(".cpVal").innerHTML;
-    $("tShopName").textContent = activeShop.name;
-    $("tCond").textContent = cp.dataset.cond;
-    $("tTerm").textContent = cp.dataset.term;
-    $("tBranch").textContent = activeShop.shortName;
-    $("tLbl").textContent = "いまの時刻（この画面はリアルタイム表示です）";
-    tk.classList.remove("used");
-    const tick = () => { $("tTime").textContent = stamp(new Date()); };
-    tick(); clearInterval(timer); timer = setInterval(tick, 1000);
-    modal.classList.add("on");
-  }));
-
   $("shopInfo").innerHTML = s.info
     .map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`)
     .join("");
 
-  const escAttr = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  $("menuBody").innerHTML = MENU_CATEGORIES.map(cat => `
+  $("menuBody").innerHTML = MENU_CATEGORIES.map((cat, ci) => `
     <h3 id="${cat.id}">${cat.title}</h3>
     <ul class="shMenu">
-      ${cat.items.map(it => `
+      ${cat.items.map((it, ii) => `
         <li class="shItem">
-          <button type="button" class="shItemBtn" data-src="${escAttr(it.img)}" data-title="${escAttr(it.name)}" data-desc="${escAttr(it.desc)}" data-price="${escAttr(it.price)}" data-alt="${escAttr(it.name)}">
+          <button type="button" class="shItemBtn" data-cat="${ci}" data-idx="${ii}">
             <span class="shItemMedia"><img src="${it.img}" alt="${escAttr(it.name)}" loading="lazy"></span>
             <span class="b">
               <span class="n">${it.name}${it.pop ? `<span class="shPop">${it.pop}</span>` : ""}</span>
-              <span class="d">${it.desc}</span>
-              <span class="p">${it.price}</span>
+              ${it.desc ? `<span class="d">${it.desc}</span>` : ""}
+              ${(it.price || it.menuPrice) ? `<span class="p">${it.price || it.menuPrice}</span>` : ""}
             </span>
           </button>
         </li>
       `).join("")}
     </ul>
   `).join("");
+
+  renderRecommend();
 
   const mapEl = $("shopMap");
   mapEl.title = `${s.name}の地図`;
@@ -806,12 +904,33 @@ document.querySelectorAll(".shBranchBtn").forEach(btn => {
   });
 });
 
+// クーポンモーダル
 const modal = $("modal"), tk = $("tk");
+$("cpList").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-idx]");
+  if (!btn) return;
+  const c = COUPONS[Number(btn.dataset.idx)];
+  if (!c) return;
+  opened += 1;
+  $("cntOpen").textContent = opened;
+  $("tImg").src = c.img;
+  $("tImg").alt = c.alt;
+  $("tShopName").textContent = activeShop.name;
+  $("tLbl").textContent = "現在時刻";
+  $("tDone").textContent = "";
+  tk.classList.remove("used");
+  const tick = () => { $("tTime").textContent = stamp(new Date()); };
+  tick();
+  clearInterval(timer);
+  timer = setInterval(tick, 1000);
+  modal.classList.add("on");
+});
+
 $("confirm").addEventListener("click", () => {
   clearInterval(timer);
   n += 1;
   $("cnt").textContent = n;
-  $("tLbl").textContent = "使用した時刻";
+  $("tLbl").textContent = "使用時刻";
   $("tDone").textContent = "使用済みになりました";
   tk.classList.add("used");
 });
@@ -820,26 +939,152 @@ const close = () => { modal.classList.remove("on"); clearInterval(timer); };
 $("close").addEventListener("click", close);
 modal.addEventListener("click", e => { if (e.target === modal) close(); });
 
-// 画像拡大モーダル制御（ランチバナー・各メニュー共通）
-const lbModal = $("lbModal"), lbImg = $("lbImg"), lbTitle = $("lbTitle"), lbDesc = $("lbDesc"), lbPrice = $("lbPrice");
-const openLb = ({ src, alt, title, desc, price }) => {
-  lbImg.src = src;
-  lbImg.alt = alt || title || "";
-  lbTitle.textContent = title || alt || "";
-  lbDesc.textContent = desc || "";
-  lbDesc.style.display = desc ? "" : "none";
-  lbPrice.textContent = price || "";
-  lbPrice.style.display = price ? "" : "none";
+// 時間帯別おすすめセット（?mode=lunch / ?mode=dinner で初期表示指定可）
+const initialModeParam = new URLSearchParams(location.search).get("mode");
+let manualPeriod = (initialModeParam === "lunch" || initialModeParam === "dinner") ? initialModeParam : null;
+let renderedPeriod = null;
+
+function getTimeSlot(date = new Date()) {
+  const mins = date.getHours() * 60 + date.getMinutes();
+  const isMon = date.getDay() === 1;
+  const isMonLunchOnly = isMon && (activeShop.key === "minoh" || activeShop.key === "shibahara");
+
+  if (mins >= 11 * 60 && mins < 15 * 60) {
+    return { period: "lunch", isOpen: true, status: "営業中" };
+  }
+  if (mins >= 15 * 60 && mins < 17 * 60) {
+    return {
+      period: "dinner",
+      isOpen: false,
+      status: isMonLunchOnly ? "月曜はランチのみ" : "17:00から"
+    };
+  }
+  if (mins >= 17 * 60 && mins < 22 * 60) {
+    return {
+      period: "dinner",
+      isOpen: !isMonLunchOnly,
+      status: isMonLunchOnly ? "月曜はランチのみ" : "営業中"
+    };
+  }
+  if (mins >= 22 * 60) {
+    return { period: "dinner", isOpen: false, status: "営業時間外" };
+  }
+  return { period: "lunch", isOpen: false, status: "11:00から" };
+}
+
+function renderRecommend() {
+  const slot = getTimeSlot(new Date());
+  const period = manualPeriod || slot.period;
+  const conf = RECOMMEND_SETS[period];
+
+  $("recHeading").textContent = conf.heading;
+  $("recHours").textContent = conf.hours;
+
+  const statusEl = $("recStatus");
+  statusEl.textContent = manualPeriod ? "" : slot.status;
+  statusEl.classList.toggle("open", !manualPeriod && slot.isOpen);
+
+  document.querySelectorAll(".shPeriodBtn").forEach(btn => {
+    const isCurrent = btn.dataset.period === period;
+    btn.classList.toggle("on", isCurrent);
+    btn.setAttribute("aria-pressed", String(isCurrent));
+  });
+
+  if (renderedPeriod !== period) {
+    $("recGrid").innerHTML = conf.items.map((it, idx) => `
+      <button type="button" class="shRecBtn" data-period="${period}" data-idx="${idx}">
+        <span class="shRecMedia">
+          <img src="${it.img}" alt="${escAttr(it.name)}" loading="lazy">
+        </span>
+        <span class="shRecNameBar">
+          <span class="shRecName">${it.name}</span>
+          <span class="shRecArrow" aria-hidden="true">›</span>
+        </span>
+      </button>
+    `).join("");
+    renderedPeriod = period;
+  }
+}
+
+document.querySelectorAll(".shPeriodBtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    manualPeriod = btn.dataset.period;
+    renderRecommend();
+  });
+});
+
+setInterval(() => {
+  if (manualPeriod === null) renderRecommend();
+}, 60000);
+
+// セット・メニュー詳細モーダル
+const lbModal = $("lbModal"), lbImg = $("lbImg"), lbTabs = $("lbTabs"),
+      lbTitle = $("lbTitle"), lbPrice = $("lbPrice"), lbDesc = $("lbDesc"),
+      lbDetailBox = $("lbDetailBox"), lbItemsGrp = $("lbItemsGrp"),
+      lbDetailList = $("lbDetailList"), lbToppingsGrp = $("lbToppingsGrp"),
+      lbToppings = $("lbToppings"), lbNote = $("lbNote");
+let currentModalItem = null;
+
+function setModalImage(view) {
+  if (!currentModalItem) return;
+  const hasDetail = Boolean(currentModalItem.detailImg && currentModalItem.detailImg !== currentModalItem.img);
+  const useDetail = hasDetail && view === "detail";
+  lbImg.src = useDetail ? currentModalItem.detailImg : currentModalItem.img;
+  lbImg.alt = useDetail ? `${currentModalItem.name}のメニュー表` : currentModalItem.name;
+  lbTabs.querySelectorAll(".lbTab").forEach(tab => {
+    const active = tab.dataset.view === (useDetail ? "detail" : "food");
+    tab.classList.toggle("on", active);
+    tab.setAttribute("aria-pressed", String(active));
+  });
+}
+
+const openLb = item => {
+  if (!item) return;
+  currentModalItem = item;
+  const hasDetail = Boolean(item.detailImg && item.detailImg !== item.img);
+  lbTabs.style.display = hasDetail ? "flex" : "none";
+  setModalImage(hasDetail ? "detail" : "food");
+
+  lbTitle.textContent = item.name || "";
+  lbPrice.textContent = item.price || "";
+  lbPrice.style.display = item.price ? "" : "none";
+
+  const hasDetailsArr = Array.isArray(item.details) && item.details.length > 0;
+  const hasToppings = Boolean(item.toppings);
+  lbDesc.textContent = item.desc || "";
+  lbDesc.style.display = (item.desc && !hasDetailsArr) ? "" : "none";
+
+  lbItemsGrp.style.display = hasDetailsArr ? "" : "none";
+  lbDetailList.innerHTML = hasDetailsArr ? item.details.map(() => "<li></li>").join("") : "";
+  if (hasDetailsArr) {
+    lbDetailList.querySelectorAll("li").forEach((li, i) => { li.textContent = item.details[i]; });
+  }
+  lbToppingsGrp.style.display = hasToppings ? "" : "none";
+  lbToppings.textContent = item.toppings || "";
+  lbDetailBox.style.display = (hasDetailsArr || hasToppings) ? "" : "none";
+
+  lbNote.textContent = item.note || "";
+  lbNote.style.display = item.note ? "" : "none";
+
   lbModal.classList.add("on");
 };
-const closeLb = () => lbModal.classList.remove("on");
+const closeLb = () => { lbModal.classList.remove("on"); currentModalItem = null; };
 
-document.querySelectorAll(".shLunchBtn").forEach(btn => {
-  btn.addEventListener("click", () => openLb(btn.dataset));
+lbTabs.addEventListener("click", e => {
+  const tab = e.target.closest(".lbTab");
+  if (tab) setModalImage(tab.dataset.view);
+});
+$("recGrid").addEventListener("click", e => {
+  const btn = e.target.closest(".shRecBtn");
+  if (!btn) return;
+  const conf = RECOMMEND_SETS[btn.dataset.period];
+  if (conf) openLb(conf.items[Number(btn.dataset.idx)]);
 });
 $("menuBody").addEventListener("click", e => {
   const btn = e.target.closest(".shItemBtn");
-  if (btn) openLb(btn.dataset);
+  if (!btn) return;
+  const cat = MENU_CATEGORIES[Number(btn.dataset.cat)];
+  if (cat) openLb(cat.items[Number(btn.dataset.idx)]);
 });
 $("lbClose").addEventListener("click", closeLb);
 lbModal.addEventListener("click", e => { if (e.target === lbModal) closeLb(); });
@@ -852,7 +1097,7 @@ document.addEventListener("keydown", e => {
   const sub = $("shSub");
   const parent = $("navSteps");
   if (!sub || !parent) return;
-  const align = () => { sub.style.paddingLeft = `${parent.getBoundingClientRect().left}px`; };
+  const align = () => { sub.style.paddingLeft = `${Math.max(16, Math.round(parent.getBoundingClientRect().left))}px`; };
   align();
   addEventListener("resize", align);
   if (document.fonts) document.fonts.ready.then(align);
