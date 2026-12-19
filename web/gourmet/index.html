@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>グルメ紹介 ― ラクハン</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14.4" fill="%23DB6209"/><svg x="12.16" y="12.16" width="39.68" height="39.68" viewBox="0 0 64 64" fill="none"><g stroke="%23fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14H48"/><path d="M15 29H45c5 0 6.5 4 3 7L30 51"/></g></svg></svg>'>
+<style>
+:root{
+  --ink:#16181d; --soft:#3b4148; --muted:#6b736f;
+  --paper:#f4f6f3; --card:#fff; --dim:#e8ebe6; --rule:#d7dcd6;
+  --on-dark:#fff;
+  --on-dark-strong:rgba(255,255,255,.84);
+  --on-dark-mid:rgba(255,255,255,.78);
+  --on-dark-faint:rgba(255,255,255,.52);
+  --on-dark-line:rgba(255,255,255,.34);
+  --on-dark-band:rgba(255,255,255,.06);
+  --on-dark-band-line:rgba(255,255,255,.14);
+  --brand:#DB6209;
+  --sns-ig-a:#F9CE34; --sns-ig-b:#EE2A7B; --sns-ig-c:#6228D7;
+  --sns-x:#0b0b0b; --sns-line:#06C755;
+  --brand-ink:#1A1A1A;
+  --brand-text:#A84A06;
+  --brand-soft:#fbeade;
+  --brand-line:#f0c9a8;
+  --focus:rgba(219,98,9,.45);
+  --brand-ground:#1A1A1A;
+  --body:"Hiragino Sans","ヒラギノ角ゴシック",system-ui,sans-serif;
+  --data:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --fs-xs:11.5px; --fs-sm:13px; --fs-base:15px; --fs-lg:17px;
+  --fs-hdr-sub:14px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  --pad:var(--sp-4);
+  --r-xs:4px; --r-sm:6px; --r-pill:999px;
+}
+@media (max-width:1023px){ :root{ --fs-hdr-sub:13px; } }
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#eef1ec; --soft:#c3c9c4; --muted:#8b938d;
+    --paper:#131519; --card:#1b1e23; --dim:#23272d; --rule:#333941;
+    --brand-text:#E8853A; --brand-soft:#3a2312; --brand-line:#5c3a1c;
+  }
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:var(--fs-base);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 var(--pad) var(--sp-8)}
+
+/* ── ヘッダ ── */
+header{background:var(--brand-ground);padding:13px var(--pad) 12px}
+.hd{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+h1{margin:0;display:flex;align-items:baseline}
+h1 .mark{display:block;height:38px;width:auto;align-self:center;margin-right:.11em;transform:translateY(1px)}
+h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;line-height:1;padding-right:.11em;white-space:nowrap}
+.lockup{display:flex;align-items:center;gap:var(--sp-5);text-decoration:none;flex-wrap:wrap}
+.by{display:flex;flex-direction:column;padding-left:var(--sp-4);border-left:1px solid var(--on-dark-line);line-height:1.35}
+.byMain{font-size:var(--fs-hdr-sub);font-weight:600;color:var(--on-dark-strong)}
+.bySub{font-size:calc(var(--fs-hdr-sub) - 2px);font-weight:400;letter-spacing:.14em;color:var(--on-dark-faint);text-transform:uppercase}
+.nav{display:flex;gap:var(--sp-5);align-items:center}
+.nav a{color:var(--on-dark-mid);text-decoration:none;font-size:var(--fs-hdr-sub);padding:var(--sp-1) 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--on-dark)}
+.nav a[aria-current="page"]{color:var(--on-dark);border-bottom-color:var(--brand)}
+.nav .navCta{background:var(--brand);color:var(--brand-ink);font-weight:700;border-radius:var(--r-pill);padding:var(--sp-1) var(--sp-3);border-bottom-color:transparent}
+.hdMy{display:inline-flex;align-items:center;flex:0 0 auto;color:var(--on-dark);text-decoration:none;
+  font-size:calc(var(--fs-hdr-sub) + 1px);font-weight:600;padding:var(--sp-1) var(--sp-3);
+  border:1px solid var(--on-dark-strong);border-radius:var(--r-pill);white-space:nowrap}
+
+@media (min-width:1024px){
+  .hd{gap:var(--sp-4)}
+  .nav{order:1;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .nav a{white-space:nowrap}
+  .hdMy{order:2}
+}
+@media (max-width:1023px){
+  .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:0;column-gap:var(--sp-3)}
+  .lockup{grid-column:1;grid-row:1;min-width:0;gap:var(--sp-3);flex-wrap:nowrap;align-items:center}
+  .hdMy{grid-column:2;grid-row:1;justify-self:end}
+  h1{min-width:0}
+  .by{flex:0 0 auto}
+  h1 .mark{height:26px}
+  h1 .wm{font-size:28px}
+  .nav{grid-column:1 / -1;grid-row:2;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;
+    margin:11px calc(-1 * var(--pad)) -12px;padding:8px var(--pad) 9px;
+    background:var(--on-dark-band);border-top:1px solid var(--on-dark-band-line)}
+  .nav .navCta{margin-left:auto}
+}
+@media (max-width:519px){
+  h1 .mark{height:clamp(16px,5.2vw,26px)}
+  h1 .wm{font-size:clamp(17px,5.7vw,28px)}
+  .lockup{gap:var(--sp-2)}
+  .by{padding-left:var(--sp-2)}
+  .byMain{font-size:11px}
+  .bySub{font-size:9.5px;letter-spacing:.08em}
+  .hdMy{font-size:13px;padding:3px var(--sp-2)}
+}
+@media (max-width:479px){
+  .nav{column-gap:6px}
+  .nav a{font-size:12px}
+}
+@media (min-width:401px) and (max-width:479px){ .nav{column-gap:10px} }
+
+/* ── 子ナビ・パンくず・見出し ── */
+.shSub{display:flex;gap:var(--sp-5);background:var(--card);border-bottom:1px solid var(--rule);padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+.shSub a{flex:none;color:var(--soft);text-decoration:none;font-size:var(--fs-sm);font-weight:700;padding:10px 0 8px;border-bottom:3px solid transparent;white-space:nowrap}
+.shSub a[aria-current="page"]{color:var(--brand-text);border-bottom-color:var(--brand)}
+.shCrumb{font-size:var(--fs-sm);color:var(--muted);margin:var(--sp-4) 0 var(--sp-3)}
+.shCrumb a{color:var(--muted);text-underline-offset:2px}
+
+.gmHead{margin:0 0 var(--sp-5);padding-bottom:var(--sp-4);border-bottom:1px solid var(--rule)}
+.gmHead h2{margin:0 0 6px;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.gmHead p{margin:0;font-size:var(--fs-sm);color:var(--soft);max-width:62ch}
+
+/* ── 2カラムワークベンチ ── */
+.gmLayout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:var(--sp-6);align-items:start}
+
+/* 左サイドバー（箱で囲まず背景に自然に溶け込ませる） */
+.gmSide{display:flex;flex-direction:column}
+.gmSec{padding:var(--sp-4) 0;border-bottom:1px solid var(--rule)}
+.gmSec:first-child{padding-top:0}
+.gmSec:last-of-type{border-bottom:0}
+.gmSec h3{margin:0 0 10px;font-size:var(--fs-xs);font-weight:700;color:var(--muted);letter-spacing:.04em}
+
+.gmSearch{width:100%;padding:9px 11px;border:1px solid var(--rule);border-radius:var(--r-xs);
+  background:var(--card);color:var(--ink);font:inherit;font-size:var(--fs-sm)}
+.gmSearch::placeholder{color:var(--muted)}
+.gmSearch:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+
+/* キャンパス（丸すぎない落ち着いたタブ型） */
+.gmPills{display:flex;flex-wrap:wrap;gap:6px}
+.gmPill{border:1px solid var(--rule);background:var(--card);color:var(--soft);
+  border-radius:var(--r-xs);padding:5px 10px;font:inherit;font-size:var(--fs-sm);cursor:pointer;
+  display:inline-flex;align-items:baseline;gap:4px}
+.gmPill:hover{border-color:var(--soft)}
+.gmPill .cnt{font-family:var(--data);font-size:var(--fs-xs);color:var(--muted)}
+.gmPill.on{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:700}
+.gmPill.on .cnt{color:var(--card);opacity:.75}
+
+/* ジャンル・こだわり */
+.gmChecks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gmChecks label{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--soft);cursor:pointer}
+.gmChecks input[type="checkbox"]{width:15px;height:15px;margin:0;accent-color:var(--brand);cursor:pointer}
+.gmChecks .cnt{font-family:var(--data);font-size:var(--fs-xs);color:var(--muted)}
+
+.gmClear{align-self:flex-start;margin-top:var(--sp-2);background:none;border:0;padding:0;color:var(--brand-text);
+  font:inherit;font-size:var(--fs-xs);font-weight:700;text-decoration:underline;cursor:pointer}
+.gmClear[hidden]{display:none}
+
+/* 右メインエリア */
+.gmTopBar{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 var(--sp-3)}
+.gmCountBar{font-size:var(--fs-sm);color:var(--muted);margin:0}
+.gmCountBar b{font-family:var(--data);font-size:17px;color:var(--ink);margin-right:2px}
+
+.gmGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+/* 店舗カード（浮遊バッジや過度な装飾を廃したエディトリアル風） */
+.gmCard{background:var(--card);border:1px solid var(--rule);border-radius:var(--r-xs);overflow:hidden;
+  display:flex;flex-direction:column;text-decoration:none;color:inherit;
+  transition:border-color .15s}
+.gmCard:hover{border-color:var(--soft)}
+.gmCard:hover .gmTitle{color:var(--brand-text);text-decoration:underline;text-underline-offset:3px}
+
+.gmThumb{aspect-ratio:16 / 10;background:var(--dim);overflow:hidden;border-bottom:1px solid var(--rule)}
+.gmThumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+.gmBody{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.gmMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:var(--fs-xs);margin-bottom:5px}
+.gmCampus{font-weight:700;color:var(--ink)}
+.gmSep{color:var(--rule)}
+.gmGenre{color:var(--muted)}
+.gmCouponTag{margin-left:auto;font-size:11px;font-weight:700;color:var(--brand-text);
+  background:var(--brand-soft);border:1px solid var(--brand-line);padding:1px 6px;border-radius:3px}
+
+.gmTitle{margin:0 0 4px;font-size:18px;font-weight:800;line-height:1.35;color:var(--ink)}
+.gmAccess{font-size:var(--fs-sm);color:var(--soft);margin:0 0 12px}
+
+.gmTags{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:auto 0 0;padding:0}
+.gmTags li{font-size:var(--fs-xs);color:var(--soft);background:var(--paper);
+  border-radius:3px;padding:2px 8px}
+
+.gmEmpty{grid-column:1/-1;background:var(--card);border:1px solid var(--rule);border-radius:var(--r-xs);
+  padding:36px 16px;text-align:center;color:var(--muted);font-size:var(--fs-sm)}
+
+/* ── フッタ ── */
+footer{font-size:var(--fs-xs);color:var(--muted);line-height:1.65;
+  padding:var(--sp-5) var(--pad) var(--sp-6);border-top:1px solid var(--rule);
+  margin-top:var(--sp-7);max-width:1560px;margin-left:auto;margin-right:auto}
+footer p{margin:0 0 var(--sp-2)}
+footer .who b{color:var(--soft)}
+.footSns{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-4) 0 0;padding:0}
+.footSns li{margin:0}
+.footSns a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--muted);font-size:var(--fs-xs);font-weight:700}
+.footSns a:hover{color:var(--ink)}
+.footSns .snsIcon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px}
+.snsIcon.ig{background:linear-gradient(45deg,var(--sns-ig-a) 4%,var(--sns-ig-b) 48%,var(--sns-ig-c) 96%)}
+.snsIcon.x{background:var(--sns-x)}
+.snsIcon.line{background:var(--sns-line)}
+
+/* ── レスポンシブ ── */
+@media (max-width:767px){
+  .gmLayout{grid-template-columns:1fr;gap:var(--sp-4)}
+  .gmSide{background:var(--card);border:1px solid var(--rule);border-radius:var(--r-xs);padding:var(--sp-4)}
+  .gmSec:first-child{padding-top:0}
+  .gmHead h2{font-size:21px}
+  .gmGrid{grid-template-columns:1fr;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <a class="lockup" href="#">
+      <h1 aria-label="ラクハン ― 阪大 全学部の科目"><svg class="mark" viewBox="11 10 41 45" fill="none" aria-hidden="true"><g stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14H48"/><path d="M15 29H45c5 0 6.5 4 3 7L30 51"/></g></svg><span class="wm">クハン</span></h1>
+      <span class="by"><span class="byMain">Designed by GUILD</span><span class="bySub">AI Community</span></span>
+    </a>
+    <a class="hdMy" href="#">マイページ</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="#">科目をさがす</a>
+      <a href="#" aria-current="page" id="navSteps">今後のステップ</a>
+      <a href="#">About ラクハン</a>
+      <a class="navCta" href="#">口コミを書く</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="shSub" id="shSub" aria-label="今後のステップの中のページ">
+  <a href="index.html" aria-current="page">グルメ紹介</a>
+</nav>
+
+<div class="wrap">
+  <p class="shCrumb">
+    <a href="#">今後のステップ</a> › グルメ紹介
+  </p>
+
+  <div class="gmHead">
+    <h2>グルメ紹介</h2>
+    <p>阪大の各キャンパスの近くにあるお店を紹介します。ラクハンを見せると使えるクーポンを用意しているお店もあります。</p>
+  </div>
+
+  <div class="gmLayout">
+    <!-- 左サイドバー -->
+    <aside class="gmSide" aria-label="お店を絞り込む">
+      <div class="gmSec">
+        <h3>さがす</h3>
+        <input type="search" class="gmSearch" id="qInput" placeholder="店名・料理・駅の名前" aria-label="店名・料理・駅の名前">
+      </div>
+
+      <div class="gmSec">
+        <h3>キャンパス</h3>
+        <div class="gmPills" id="campusPills">
+          <button type="button" class="gmPill on" data-campus="all">すべて <span class="cnt" id="cnt-all">0</span></button>
+          <button type="button" class="gmPill" data-campus="toyonaka">豊中 <span class="cnt" id="cnt-toyonaka">0</span></button>
+          <button type="button" class="gmPill" data-campus="suita">吹田 <span class="cnt" id="cnt-suita">0</span></button>
+          <button type="button" class="gmPill" data-campus="minoh">箕面 <span class="cnt" id="cnt-minoh">0</span></button>
+        </div>
+      </div>
+
+      <div class="gmSec">
+        <h3>ジャンル</h3>
+        <ul class="gmChecks">
+          <li>
+            <label>
+              <input type="checkbox" class="f-genre" value="indian">
+              <span>インド料理 <span class="cnt" id="cnt-g-indian">0</span></span>
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="gmSec">
+        <h3>こだわり</h3>
+        <ul class="gmChecks">
+          <li>
+            <label>
+              <input type="checkbox" class="f-kodawari" value="coupon">
+              <span>クーポンあり <span class="cnt" id="cnt-k-coupon">0</span></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" class="f-kodawari" value="takeout">
+              <span>テイクアウト可 <span class="cnt" id="cnt-k-takeout">0</span></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" class="f-kodawari" value="english">
+              <span>英語メニューあり <span class="cnt" id="cnt-k-english">0</span></span>
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <button type="button" class="gmClear" id="clearBtn" hidden>条件をすべて解除</button>
+    </aside>
+
+    <!-- 右メイン一覧 -->
+    <main>
+      <div class="gmTopBar">
+        <p class="gmCountBar" id="countBar"><b>3</b>店舗</p>
+      </div>
+      <div class="gmGrid" id="shopGrid"></div>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <p class="who"><b>学生団体 GUILD が運営しています。</b>大阪大学の公式サービスではありません。</p>
+  <ul class="footSns" aria-label="ラクハンの公式アカウント">
+    <li><a href="https://x.com/rakuhanGUILD" target="_blank" rel="noopener noreferrer"><span class="snsIcon x"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span><span>X</span></a></li>
+    <li><a href="https://www.instagram.com/handai.rishu.guild/" target="_blank" rel="noopener noreferrer"><span class="snsIcon ig"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="5.1" fill="none" stroke="#fff" stroke-width="2"/><circle cx="18.4" cy="5.6" r="1.45" fill="#fff"/></svg></span><span>Instagram</span></a></li>
+    <li><a href="https://line.me/R/ti/p/@733udbnt" target="_blank" rel="noopener noreferrer"><span class="snsIcon line"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M12 2.4c5.72 0 10.37 3.78 10.37 8.42 0 1.86-.72 3.53-2.22 5.18-2.18 2.5-7.05 5.55-8.16 6.02-1.1.47-.96-.29-.9-.55l.15-.89c.03-.27.07-.68-.03-.94-.12-.29-.58-.44-.91-.51C5.31 18.47 1.63 15 1.63 10.82 1.63 6.18 6.28 2.4 12 2.4Zm-2.9 5.7h-.73a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h.73a.2.2 0 0 0 .2-.2V8.3a.2.2 0 0 0-.2-.2Zm5.02 0h-.73a.2.2 0 0 0-.2.2v2.69L11.11 8.2a.2.2 0 0 0-.17-.1h-.76a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h.73a.2.2 0 0 0 .2-.2v-2.69l2.09 2.8c.04.05.1.09.16.09h.76a.2.2 0 0 0 .2-.2V8.3a.2.2 0 0 0-.2-.2Zm-6.6 3.59H5.59V8.3a.2.2 0 0 0-.2-.2h-.73a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h2.86a.2.2 0 0 0 .2-.2v-.73a.2.2 0 0 0-.2-.2Zm11.35-2.46a.2.2 0 0 0 .2-.2V8.3a.2.2 0 0 0-.2-.2H16a.2.2 0 0 0-.2.2v4.52c0 .11.09.2.2.2h2.87a.2.2 0 0 0 .2-.2v-.73a.2.2 0 0 0-.2-.2h-1.93v-.75h1.93a.2.2 0 0 0 .2-.2v-.73a.2.2 0 0 0-.2-.2h-1.93v-.75h1.93Z"/></svg></span><span>LINE</span></a></li>
+  </ul>
+</footer>
+
+<script>
+const DETAIL_PAGE = "dip_rasna_shop.html";
+
+const SHOPS = [
+  {
+    id: "minoh",
+    name: "DIP RASNA 箕面船場東店",
+    campus: "minoh",
+    campusLabel: "箕面キャンパス",
+    genre: "indian",
+    genreLabel: "インド料理",
+    access: "箕面船場阪大前駅 徒歩3分",
+    hasCoupon: true,
+    kodawari: ["coupon", "takeout", "english"],
+    tags: ["ランチ 850円〜", "テイクアウト可", "英語メニューあり", "PayPay 可"],
+    keywords: "ディップラスナ カレー ナン バターチキン 箕面船場阪大前 箕面",
+    img: "images/minoh_3.jpg",
+    url: `${DETAIL_PAGE}?shop=minoh`
+  },
+  {
+    id: "shibahara",
+    name: "DIP RASNA 柴原店",
+    campus: "toyonaka",
+    campusLabel: "豊中キャンパス",
+    genre: "indian",
+    genreLabel: "インド料理",
+    access: "柴原阪大前駅 徒歩4分",
+    hasCoupon: true,
+    kodawari: ["coupon", "takeout", "english"],
+    tags: ["テイクアウト可", "英語メニューあり", "PayPay 可"],
+    keywords: "ディップラスナ カレー ナン 柴原阪大前 豊中",
+    img: "images/shibahara_1.jpg",
+    url: `${DETAIL_PAGE}?shop=shibahara`
+  },
+  {
+    id: "onohara",
+    name: "DIP RASNA 箕面小野原店",
+    campus: "suita",
+    campusLabel: "吹田キャンパス",
+    genre: "indian",
+    genreLabel: "インド料理",
+    access: "豊川駅 徒歩10分（吹田キャンパス 徒歩約18分）",
+    hasCoupon: true,
+    kodawari: ["coupon", "takeout"],
+    tags: ["ランチ 850円〜", "テイクアウト可", "PayPay 可"],
+    keywords: "ディップラスナ カレー ナン 小野原 豊川 吹田",
+    img: "images/onohara_1.jpg",
+    url: `${DETAIL_PAGE}?shop=onohara`
+  }
+];
+
+const $ = id => document.getElementById(id);
+
+const state = {
+  q: "",
+  campus: new URLSearchParams(location.search).get("campus") || "all",
+  genres: new Set(),
+  kodawari: new Set()
+};
+
+function updateCounts() {
+  $("cnt-all").textContent = SHOPS.length;
+  $("cnt-toyonaka").textContent = SHOPS.filter(s => s.campus === "toyonaka").length;
+  $("cnt-suita").textContent = SHOPS.filter(s => s.campus === "suita").length;
+  $("cnt-minoh").textContent = SHOPS.filter(s => s.campus === "minoh").length;
+  $("cnt-g-indian").textContent = SHOPS.filter(s => s.genre === "indian").length;
+  $("cnt-k-coupon").textContent = SHOPS.filter(s => s.kodawari.includes("coupon")).length;
+  $("cnt-k-takeout").textContent = SHOPS.filter(s => s.kodawari.includes("takeout")).length;
+  $("cnt-k-english").textContent = SHOPS.filter(s => s.kodawari.includes("english")).length;
+}
+
+function syncUI() {
+  document.querySelectorAll("#campusPills .gmPill").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.campus === state.campus);
+  });
+  document.querySelectorAll(".f-genre").forEach(cb => {
+    cb.checked = state.genres.has(cb.value);
+  });
+  document.querySelectorAll(".f-kodawari").forEach(cb => {
+    cb.checked = state.kodawari.has(cb.value);
+  });
+  $("qInput").value = state.q;
+
+  const hasFilter = state.q.trim() !== "" || state.campus !== "all" || state.genres.size > 0 || state.kodawari.size > 0;
+  $("clearBtn").hidden = !hasFilter;
+}
+
+function render() {
+  const qNorm = state.q.trim().toLowerCase();
+
+  const filtered = SHOPS.filter(s => {
+    if (state.campus !== "all" && s.campus !== state.campus) return false;
+    if (state.genres.size > 0 && !state.genres.has(s.genre)) return false;
+    for (const k of state.kodawari) {
+      if (!s.kodawari.includes(k)) return false;
+    }
+    if (qNorm) {
+      const hay = `${s.name} ${s.genreLabel} ${s.access} ${s.keywords}`.toLowerCase();
+      if (!hay.includes(qNorm)) return false;
+    }
+    return true;
+  });
+
+  $("countBar").innerHTML = `<b>${filtered.length}</b>店舗`;
+
+  if (filtered.length === 0) {
+    $("shopGrid").innerHTML = `<div class="gmEmpty">条件に一致するお店が見つかりませんでした。条件を変えてお試しください。</div>`;
+    return;
+  }
+
+  $("shopGrid").innerHTML = filtered.map(s => `
+    <a class="gmCard" href="${s.url}">
+      <div class="gmThumb">
+        <img src="${s.img}" alt="${s.name}">
+      </div>
+      <div class="gmBody">
+        <div class="gmMeta">
+          <span class="gmCampus">${s.campusLabel}</span>
+          <span class="gmSep">/</span>
+          <span class="gmGenre">${s.genreLabel}</span>
+          ${s.hasCoupon ? `<span class="gmCouponTag">クーポンあり</span>` : ""}
+        </div>
+        <h3 class="gmTitle">${s.name}</h3>
+        <p class="gmAccess">${s.access}</p>
+        <ul class="gmTags">
+          ${s.tags.map(t => `<li>${t}</li>`).join("")}
+        </ul>
+      </div>
+    </a>
+  `).join("");
+}
+
+$("qInput").addEventListener("input", e => {
+  state.q = e.target.value;
+  syncUI();
+  render();
+});
+
+document.querySelectorAll("#campusPills .gmPill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.campus = btn.dataset.campus;
+    syncUI();
+    render();
+  });
+});
+
+document.querySelectorAll(".f-genre").forEach(cb => {
+  cb.addEventListener("change", () => {
+    if (cb.checked) state.genres.add(cb.value);
+    else state.genres.delete(cb.value);
+    syncUI();
+    render();
+  });
+});
+
+document.querySelectorAll(".f-kodawari").forEach(cb => {
+  cb.addEventListener("change", () => {
+    if (cb.checked) state.kodawari.add(cb.value);
+    else state.kodawari.delete(cb.value);
+    syncUI();
+    render();
+  });
+});
+
+$("clearBtn").addEventListener("click", () => {
+  state.q = "";
+  state.campus = "all";
+  state.genres.clear();
+  state.kodawari.clear();
+  syncUI();
+  render();
+});
+
+(() => {
+  const sub = $("shSub"), parent = $("navSteps");
+  if (!sub || !parent) return;
+  const align = () => { sub.style.paddingLeft = `${parent.getBoundingClientRect().left}px`; };
+  align();
+  addEventListener("resize", align);
+  if (document.fonts) document.fonts.ready.then(align);
+})();
+
+updateCounts();
+syncUI();
+render();
+</script>
+</body>
+</html>
