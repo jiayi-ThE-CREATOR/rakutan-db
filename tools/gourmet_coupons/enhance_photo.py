@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 
 ROTATE = -5          # 度（正＝反時計回り）。ナンの斜めの線を立てて、料理の並びに動きを出す
-TABLE_TARGET = np.array([240, 228, 208], dtype=np.float32)  # テーブル面をこの色に
+TABLE_TARGET = np.array([246, 237, 220], dtype=np.float32)  # テーブル面をこの色に
 
 
 def to_arr(im):
@@ -57,11 +57,11 @@ gain /= gain.max() / 1.02          # 明るさはここでは変えすぎない�
 a = a * gain
 
 # 2. 露出＋中間調。ハイライトは肩で抑えて飛ばさない、S 字で締めて白っぽさを消す
-a = a * 1.05
-a = np.clip(a, 0, 1) ** 0.94
-a = np.where(a > 0.82, 0.82 + (a - 0.82) * 0.7, a)
+a = a * 1.14
+a = np.clip(a, 0, 1) ** 0.82          # 中間調をしっかり持ち上げる（暗く見えないように）
+a = np.where(a > 0.86, 0.86 + (a - 0.86) * 0.6, a)
 sc = a * a * (3 - 2 * a)
-a = a * 0.72 + sc * 0.28
+a = a * 0.82 + sc * 0.18
 
 # 3. 鮮やかさ（vibrance）：彩度の低い画素ほど強く
 mx, mn = a.max(-1, keepdims=True), a.min(-1, keepdims=True)
@@ -113,7 +113,7 @@ def fit_box(ratio, cx, cy):
     return (cx - lo // 2, cy - bh // 2, cx - lo // 2 + lo, cy - bh // 2 + bh)
 
 
-def crop_out(img, center, size, name, vig=0.78):
+def crop_out(img, center, size, name, vig=0.9):
     box = fit_box(size[0] / size[1], *center)
     c = img.crop(box).resize(size, Image.LANCZOS)
     cw, ch = size
