@@ -45,7 +45,9 @@ body{font-family:var(--body);color:var(--ink);font-feature-settings:"palt" 1;-we
 
 /* ───── ラクハン限定（写真つき） ───── */
 .lim{display:flex;background:var(--ground);color:var(--on-dark)}
-.lim .photo{background:#222 url("src/special_set.jpg") no-repeat;background-size:cover}
+.lim .photo{background:#222 no-repeat;background-size:cover}
+.wide .photo{background-image:url("src/special_set_wide.jpg")}
+.tall .photo{background-image:url("src/special_set_tall.jpg")}
 .lim .panel{display:flex;flex-direction:column}
 .badge{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;background:var(--brand);color:var(--ground);
   font-weight:900;border-radius:8px;letter-spacing:.02em}
@@ -60,10 +62,10 @@ body{font-family:var(--body);color:var(--ink);font-feature-settings:"palt" 1;-we
 .price .now{display:flex;align-items:flex-end;gap:14px;color:var(--brand)}
 .price .tax{color:var(--on-dark-mid);font-weight:700;white-space:nowrap}
 
-/* 横長（PC の 2 列ぶち抜き用）1600×800 */
-.lim.wide{width:1600px;height:800px}
+/* 横長（PC の 2 列ぶち抜き用）1700×800。写真枠 1000×800 */
+.lim.wide{width:1700px;height:800px}
 .wide .panel{flex:none;width:700px;padding:62px 60px 58px 64px}
-.wide .photo{flex:1;background-position:42% 50%}
+.wide .photo{flex:1}
 .wide .badge{font-size:40px;padding:10px 24px 11px 18px}
 .wide .title{font-size:56px;margin-top:28px;white-space:nowrap}
 .wide .items{font-size:32px;line-height:1.5;margin-top:22px}
@@ -72,9 +74,9 @@ body{font-family:var(--body);color:var(--ink);font-feature-settings:"palt" 1;-we
 .wide .price .now .num{font-size:172px}
 .wide .price .tax{font-size:32px;padding-bottom:12px}
 
-/* 縦長（スマホ・提示画面用）1080×1440 */
-.lim.tall{width:1080px;height:1440px;flex-direction:column}
-.tall .photo{flex:none;height:660px;background-position:50% 40%}
+/* 縦長（スマホ・提示画面用）1080×1480。写真枠 1080×720 */
+.lim.tall{width:1080px;height:1480px;flex-direction:column}
+.tall .photo{flex:none;height:720px}
 .tall .panel{flex:1;padding:50px 64px 54px}
 .tall .badge{font-size:42px;padding:10px 24px 11px 18px}
 .tall .title{font-size:76px;margin-top:24px;white-space:nowrap}

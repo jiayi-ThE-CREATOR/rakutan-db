@@ -19,8 +19,8 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # id: (幅, 高さ)
 CARDS = {
-    "limited_wide": (1600, 800),
-    "limited_tall": (1080, 1440),
+    "limited_wide": (1700, 800),
+    "limited_tall": (1080, 1480),
     "100off": (1200, 800),
     "10off": (1200, 800),
     "50off": (1200, 800),
