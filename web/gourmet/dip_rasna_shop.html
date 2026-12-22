@@ -264,11 +264,17 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shInfo dd{color:var(--ink);overflow-wrap:anywhere;line-height:1.6}
 .shInfo a{color:var(--brand-text);text-underline-offset:3px}
 .shQr{display:flex;align-items:center;gap:14px;margin-top:20px}
-.shQr img{width:88px;height:88px;object-fit:contain;border:1px solid var(--rule);border-radius:var(--r-xs);background:#fff;padding:4px;flex:none}
+.shQrBtn{padding:0;border:0;background:transparent;cursor:pointer;flex:none;line-height:0;border-radius:var(--r-xs)}
+.shQrBtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.shQr img{width:88px;height:88px;object-fit:contain;border:1px solid var(--rule);border-radius:var(--r-xs);background:#fff;padding:4px;display:block;transition:border-color .15s ease}
+.shQrBtn:hover img{border-color:var(--ink)}
 .shQrTxt{font-size:var(--fs-sm);line-height:1.55;color:var(--soft)}
 .shQrTxt b{display:block;color:var(--ink);font-size:var(--fs-sm);margin-bottom:2px}
 .shQrTxt a{color:var(--brand-text);text-underline-offset:3px}
+.shQrHint{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:2px}
 .shMap{width:100%;height:260px;border:1px solid var(--rule);border-radius:var(--r-xs);margin-top:20px;background:var(--dim);display:block}
+.shMapLink{margin:8px 0 0;font-size:var(--fs-xs)}
+.shMapLink a{color:var(--brand-text);text-underline-offset:3px}
 .shSmall{font-size:var(--fs-xs);color:var(--muted);margin:18px 0 0;line-height:1.6}
 
 /* ── クーポン提示モーダル ── */
@@ -338,6 +344,18 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .lbClose{flex:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;
   font-size:var(--fs-sm);font-weight:700;padding:6px 14px;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap}
 .lbClose:hover{border-color:var(--ink)}
+
+/* ── QRコード拡大モーダル ── */
+.qrModal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;padding:var(--pad);z-index:70}
+.qrModal.on{display:grid}
+.qrBox{background:var(--card);border-radius:var(--r-sm);padding:20px;max-width:360px;width:100%;
+  text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.38)}
+.qrImgWrap{background:#fff;padding:12px;border:1px solid var(--rule-soft);border-radius:var(--r-xs);margin-bottom:12px}
+.qrImgWrap img{display:block;width:100%;height:auto;max-width:300px;margin:0 auto}
+.qrLink{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--brand-text);text-underline-offset:3px;margin-bottom:14px}
+.qrClose{border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;
+  font-size:var(--fs-sm);font-weight:700;padding:8px 20px;border-radius:var(--r-sm);cursor:pointer;width:100%}
+.qrClose:hover{border-color:var(--ink)}
 
 /* ── フッタ（ラクハン共通） ── */
 footer{font-size:var(--fs-xs);color:var(--muted);line-height:1.65;
@@ -478,13 +496,17 @@ footer .who b{color:var(--soft)}
       <h2>店舗情報</h2>
       <dl class="shInfo" id="shopInfo"></dl>
       <div class="shQr">
-        <img src="images/DIP_INSTA.jpg" alt="DIP RASNA 公式Instagram QRコード">
+        <button type="button" class="shQrBtn" id="qrBtn" aria-label="InstagramのQRコードを拡大表示">
+          <img src="images/DIP_INSTA.jpg" alt="DIP RASNA 公式Instagram QRコード">
+        </button>
         <div class="shQrTxt">
           <b>公式 Instagram</b>
-          <a href="https://www.instagram.com/diprasna_semba/" target="_blank" rel="noopener">@diprasna_semba</a>
+          <a href="https://www.instagram.com/diprasna_osaka/" target="_blank" rel="noopener">@diprasna_osaka</a>
+          <span class="shQrHint">QRコードをタップすると拡大します</span>
         </div>
       </div>
       <iframe class="shMap" id="shopMap" title="DIP RASNA 箕面船場東店の地図" loading="lazy" src=""></iframe>
+      <p class="shMapLink"><a id="shopMapLink" href="https://www.google.com/maps/search/?api=1&query=" target="_blank" rel="noopener">Googleマップで開く</a></p>
     </section>
   </div>
 </main>
@@ -561,6 +583,17 @@ footer .who b{color:var(--soft)}
   </div>
 </div>
 
+<!-- QRコード拡大モーダル -->
+<div class="qrModal" id="qrModal" role="dialog" aria-modal="true" aria-label="Instagram QRコード拡大表示">
+  <div class="qrBox">
+    <div class="qrImgWrap">
+      <img src="images/DIP_INSTA.jpg" alt="DIP RASNA 公式Instagram QRコード">
+    </div>
+    <a class="qrLink" href="https://www.instagram.com/diprasna_osaka/" target="_blank" rel="noopener">@diprasna_osaka</a>
+    <button type="button" class="qrClose" id="qrClose">閉じる</button>
+  </div>
+</div>
+
 <script>
 const $ = id => document.getElementById(id);
 const escAttr = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -620,7 +653,8 @@ const SHOPS = {
       ["その他", "テイクアウト・デリバリー可、英語メニューあり"],
       ["電話", '<a href="tel:0727268021">072-726-8021</a>']
     ],
-    mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E8%88%B9%E5%A0%B4%E6%9D%B12-5-47&output=embed"
+    mapSrc: "https://maps.google.com/maps?q=DIP%20RASNA%20%E7%AE%95%E9%9D%A2%E8%88%B9%E5%A0%B4%E6%9D%B1%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E8%88%B9%E5%A0%B4%E6%9D%B12-5-47&hl=ja&z=17&output=embed",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=DIP%20RASNA%20%E7%AE%95%E9%9D%A2%E8%88%B9%E5%A0%B4%E6%9D%B1%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E8%88%B9%E5%A0%B4%E6%9D%B12-5-47"
   },
   shibahara: {
     key: "shibahara",
@@ -653,7 +687,8 @@ const SHOPS = {
       ["その他", "テイクアウト可"],
       ["電話", '<a href="tel:05054921654">050-5492-1654</a>']
     ],
-    mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E6%9F%B4%E5%8E%9F%E7%94%BA2-3-15&output=embed"
+    mapSrc: "https://maps.google.com/maps?q=DIP%20RASNA%20%E6%9F%B4%E5%8E%9F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E6%9F%B4%E5%8E%9F%E7%94%BA2-3-15&hl=ja&z=17&output=embed",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=DIP%20RASNA%20%E6%9F%B4%E5%8E%9F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E6%9F%B4%E5%8E%9F%E7%94%BA2-3-15"
   },
   onohara: {
     key: "onohara",
@@ -685,7 +720,8 @@ const SHOPS = {
       ["その他", "テイクアウト可"],
       ["電話", '<a href="tel:0727296883">072-729-6883</a>']
     ],
-    mapSrc: "https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E5%B0%8F%E9%87%8E%E5%8E%9F%E6%9D%B13-13-30&output=embed"
+    mapSrc: "https://maps.google.com/maps?q=DIP%20RASNA%20%E7%AE%95%E9%9D%A2%E5%B0%8F%E9%87%8E%E5%8E%9F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E5%B0%8F%E9%87%8E%E5%8E%9F%E6%9D%B13-13-30&hl=ja&z=17&output=embed",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=DIP%20RASNA%20%E7%AE%95%E9%9D%A2%E5%B0%8F%E9%87%8E%E5%8E%9F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AE%95%E9%9D%A2%E5%B8%82%E5%B0%8F%E9%87%8E%E5%8E%9F%E6%9D%B13-13-30"
   }
 };
 
@@ -751,17 +787,6 @@ const DINNER_SETS = [
     details: ["カレー", "ナン", "タンドリー料理"],
     toppings: "",
     note: ""
-  },
-  {
-    id: "dinner-course",
-    name: "14種食べ放題コース（120分）",
-    img: "images/course14.jpg",
-    detailImg: "",
-    price: "2,900円",
-    desc: "カレー4種・ナン・タンドリーチキンなど全14品",
-    details: ["カレー4種", "ナン", "タンドリーチキン ほか全14品（120分）"],
-    toppings: "",
-    note: ""
   }
 ];
 
@@ -784,10 +809,7 @@ const MENU_CATEGORIES = [
     id: "m-lunch-menu",
     title: "ランチ（11:00〜15:00）",
     items: [
-      ...LUNCH_SETS,
-      { name: "チーズナンセット", pop: "人気", desc: "とろ〜りチーズナン・選べるカレー・サラダ", price: "1,190円〜", img: mkPlaceholder("チーズナンセット") },
-      { name: "バターチキンナンセット", pop: "人気No.1", desc: "人気No.1バターチキンカレーと焼きたてナン", price: "1,400円", img: mkPlaceholder("バターチキンナンセット") },
-      { name: "お子様セット", desc: "甘口カレー・ミニナン・ライス・サラダ・ドリンク", price: "650円", img: mkPlaceholder("お子様セット") }
+      ...LUNCH_SETS
     ]
   },
   {
@@ -795,7 +817,7 @@ const MENU_CATEGORIES = [
     title: "カレー（辛さ 1〜5 から選択可）",
     items: [
       { name: "チキンカレー", desc: "スパイス香る王道チキンカレー", price: "800円〜", img: "images/chickin_minoh.jpg" },
-      { name: "サグ・チキン", desc: "ほうれん草とトマトのヘルシーカレー", price: "900円", img: "images/chickin_minoh.jpg" },
+      { name: "サグ・チキン", desc: "ほうれん草とトマトのヘルシーカレー", price: "900円", img: "images/saguchikin_minoh.jpg" },
       { name: "バターチキンカレー", pop: "人気No.1", desc: "トマトとバターのコクが豊かな定番カレー", price: "900円", img: "images/batterchiki_minoh.jpg" },
       { name: "ポークカレー", desc: "豚肉をメインに玉ねぎとトマトがまろやかなスパイスカレー。", price: "900円", img: "images/pork_minoh_jpg.jpg" },
       { name: "サグ・ポーク", desc: "豚肉をメインにほうれん草とトマトのヘルシーカレー。サグとは緑の野菜のことです。", price: "1,000円", img: "images/sagupok_minoh.jpg" },
@@ -811,10 +833,10 @@ const MENU_CATEGORIES = [
     title: "ナン・サイド",
     items: [
       { name: "プレーンナン", desc: "タンドール窯で焼き上げたもちもちナン", price: "180円〜", img: "images/planenan_minoh.jpg" },
-      { name: "チーズナン", pop: "定番", desc: "たっぷりチーズが入った大人気ナン", price: "450円〜", img: "images/cheese_minoh.jpg" },
-      { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "380円〜", img: mkPlaceholder("ガーリックナン") },
+      { name: "チーズナン", pop: "定番", desc: "たっぷりチーズが入った大人気ナン", price: "500円", img: "images/cheese_minoh.jpg" },
+      { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "450円", img: mkPlaceholder("ガーリックナン") },
       { name: "タンドリーチキン", desc: "スパイスヨーグルトに漬け込んで焼いた骨付きチキン", price: "550円〜", img: "images/tandori_minoh.jpg" },
-      { name: "チキンティッカ", desc: "食べやすい骨なしタンドリーチキン", price: "860円", img: "images/chickintika_minoh.jpg" }
+      { name: "チキンティッカ", desc: "食べやすい骨なしタンドリーチキン", price: "600円", img: "images/chickintika_minoh.jpg" }
     ]
   },
   {
@@ -827,7 +849,7 @@ const MENU_CATEGORIES = [
     title: "ドリンク",
     items: [
       { name: "ラッシー／マンゴーラッシー", desc: "カレーと相性抜群の自家製ヨーグルトドリンク", price: "350円〜", img: "images/lassi.jpg" },
-      { name: "チャイ（ホット・アイス）", desc: "スパイス香る本場インドのミルクティー", price: "350円〜", img: "images/chai.jpg" },
+      { name: "ホットチャイ", desc: "スパイス香る本場インドのミルクティー", price: "300円", img: "images/chai.jpg" },
       { name: "インド／ネパールビール", desc: "タンドール料理と一緒に", price: "600円", img: "images/beer.jpg" }
     ]
   }
@@ -905,6 +927,8 @@ function selectShop(shopKey) {
   const mapEl = $("shopMap");
   mapEl.title = `${s.name}の地図`;
   mapEl.src = s.mapSrc;
+  const mapLinkEl = $("shopMapLink");
+  if (mapLinkEl) mapLinkEl.href = s.mapUrl;
 }
 
 document.querySelectorAll(".shBranchBtn").forEach(btn => {
@@ -1104,8 +1128,16 @@ $("menuBody").addEventListener("click", e => {
 $("lbClose").addEventListener("click", closeLb);
 lbModal.addEventListener("click", e => { if (e.target === lbModal) closeLb(); });
 
+// QRコード拡大モーダル
+const qrModal = $("qrModal");
+const openQr = () => { qrModal.classList.add("on"); };
+const closeQr = () => { qrModal.classList.remove("on"); };
+$("qrBtn").addEventListener("click", openQr);
+$("qrClose").addEventListener("click", closeQr);
+qrModal.addEventListener("click", e => { if (e.target === qrModal) closeQr(); });
+
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { close(); closeLb(); }
+  if (e.key === "Escape") { close(); closeLb(); closeQr(); }
 });
 
 (() => {
