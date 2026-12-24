@@ -201,6 +201,8 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
   padding:8px 0 6px;border-bottom:1px solid var(--rule-soft)}
 .shRecName{font-size:var(--fs-base);font-weight:700;line-height:1.4;color:var(--ink);font-feature-settings:"palt" 1}
 .shRecArrow{flex:none;font-size:15px;color:var(--muted);line-height:1}
+.shRecDesc{font-size:var(--fs-xs);color:var(--muted);line-height:1.5;margin-top:6px}
+.shRecNote{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;white-space:pre-line}
 .shRecBtn:hover .shRecMedia img,.shRecBtn:focus-visible .shRecMedia img{transform:scale(1.03)}
 .shRecBtn:hover .shRecName,.shRecBtn:focus-visible .shRecName{color:var(--brand-text);text-decoration:underline;text-underline-offset:3px}
 .shRecBtn:hover .shRecArrow,.shRecBtn:focus-visible .shRecArrow{color:var(--brand-text)}
@@ -249,6 +251,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shItemBtn .b{padding:8px 0 0;display:flex;flex-direction:column;gap:2px;flex:1;width:100%}
 .shItemBtn .n{font-weight:700;font-size:var(--fs-sm);line-height:1.45;color:var(--ink)}
 .shItemBtn .d{font-size:var(--fs-xs);color:var(--muted);line-height:1.5;margin-top:2px}
+.shItemBtn .dNote{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;white-space:pre-line}
 .shItemBtn .p{margin-top:auto;padding-top:5px;font-weight:700;font-family:var(--data);
   color:var(--ink);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
 .shPop{font-size:10.5px;font-weight:700;color:var(--brand-text);margin-left:5px;white-space:nowrap}
@@ -340,7 +343,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .lbDetailLabel{font-size:var(--fs-xs);font-weight:700;color:var(--muted)}
 .lbDetailList{margin:0;padding-left:1.25em;font-size:var(--fs-sm);color:var(--ink);line-height:1.65}
 .lbDetailText{margin:0;font-size:var(--fs-sm);color:var(--ink);line-height:1.6}
-.lbNote{margin:0;font-size:var(--fs-xs);color:var(--muted);line-height:1.55}
+.lbNote{margin:0;font-size:var(--fs-xs);color:var(--muted);line-height:1.55;white-space:pre-line}
 .lbClose{flex:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;
   font-size:var(--fs-sm);font-weight:700;padding:6px 14px;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap}
 .lbClose:hover{border-color:var(--ink)}
@@ -725,7 +728,10 @@ const SHOPS = {
   }
 };
 
-// ランチセット（カバーは写真と名称のみ、開くとメニュー表画像 detailImg と内容を切替表示）
+// ナン／ライス選択肢（B・Cランチセット共通）
+const NAAN_RICE_CHOICES = "ナン／ライスは以下から選択可：\n1. ナン\n2. ご飯\n3. サフランライス\n4. ハーフプレーンナン&ハーフご飯\n5. ハーフプレーンナン&ハーフサフランライス";
+
+// ランチセット（開くとメニュー表画像 detailImg と内容を切替表示）
 const LUNCH_SETS = [
   {
     id: "lunch-basic",
@@ -755,10 +761,15 @@ const LUNCH_SETS = [
     img: "images/Blunch_food.jpg",
     detailImg: "images/Blunch.jpg",
     price: "1,250円",
-    desc: "",
-    details: [],
+    desc: "日替わりカレー2種・チキンサラダ・ソフトドリンク・ナン／ライス（下記から選択可）",
+    details: [
+      "日替わりカレー2種",
+      "チキンサラダ",
+      "ソフトドリンク",
+      "ナン／ライス（下記1〜5から選択可）"
+    ],
     toppings: "",
-    note: ""
+    note: NAAN_RICE_CHOICES
   },
   {
     id: "lunch-c",
@@ -766,10 +777,17 @@ const LUNCH_SETS = [
     img: "images/Clunch_food.jpg",
     detailImg: "images/Clunch.jpg",
     price: "1,600円",
-    desc: "",
-    details: [],
+    desc: "日替わりカレー2種とチキンカレー・チキンティッカ・サラダ・デザート・ソフトドリンク・ナン／ライス（下記から選択可）",
+    details: [
+      "日替わりカレー2種とチキンカレー",
+      "チキンティッカ",
+      "サラダ",
+      "デザート",
+      "ソフトドリンク",
+      "ナン／ライス（下記1〜5から選択可）"
+    ],
     toppings: "",
-    note: ""
+    note: NAAN_RICE_CHOICES
   }
 ];
 
@@ -912,6 +930,7 @@ function selectShop(shopKey) {
             <span class="b">
               <span class="n">${it.name}${it.pop ? `<span class="shPop">${it.pop}</span>` : ""}</span>
               ${it.desc ? `<span class="d">${it.desc}</span>` : ""}
+              ${it.note ? `<span class="dNote">${escAttr(it.note)}</span>` : ""}
               ${(it.price || it.menuPrice) ? `<span class="p">${it.price || it.menuPrice}</span>` : ""}
             </span>
           </button>
@@ -1037,6 +1056,8 @@ function renderRecommend() {
           <span class="shRecName">${it.name}</span>
           <span class="shRecArrow" aria-hidden="true">›</span>
         </span>
+        ${it.desc ? `<span class="shRecDesc">${it.desc}</span>` : ""}
+        ${it.note ? `<span class="shRecNote">${escAttr(it.note)}</span>` : ""}
       </button>
     `).join("");
     renderedPeriod = period;
