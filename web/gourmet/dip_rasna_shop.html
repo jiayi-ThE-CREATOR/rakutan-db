@@ -201,8 +201,6 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
   padding:8px 0 6px;border-bottom:1px solid var(--rule-soft)}
 .shRecName{font-size:var(--fs-base);font-weight:700;line-height:1.4;color:var(--ink);font-feature-settings:"palt" 1}
 .shRecArrow{flex:none;font-size:15px;color:var(--muted);line-height:1}
-.shRecDesc{font-size:var(--fs-xs);color:var(--muted);line-height:1.5;margin-top:6px}
-.shRecNote{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;white-space:pre-line}
 .shRecBtn:hover .shRecMedia img,.shRecBtn:focus-visible .shRecMedia img{transform:scale(1.03)}
 .shRecBtn:hover .shRecName,.shRecBtn:focus-visible .shRecName{color:var(--brand-text);text-decoration:underline;text-underline-offset:3px}
 .shRecBtn:hover .shRecArrow,.shRecBtn:focus-visible .shRecArrow{color:var(--brand-text)}
@@ -323,17 +321,12 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .lbModal.on{display:grid}
 .lbBox{position:relative;max-width:860px;width:100%;max-height:calc(100vh - 28px);overflow-y:auto;
   background:var(--card);border-radius:var(--r-sm);padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.38)}
-.lbTabs{display:flex;gap:16px;border-bottom:1px solid var(--rule);margin-bottom:12px}
-.lbTab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:inherit;
-  font-size:var(--fs-sm);font-weight:700;padding:4px 2px 8px;cursor:pointer}
-.lbTab:hover{color:var(--ink)}
-.lbTab.on{color:var(--ink);border-bottom-color:var(--brand)}
-.lbTab:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .lbImgWrap{background:var(--paper);border:1px solid var(--rule-soft);border-radius:var(--r-xs);overflow:hidden;
   display:flex;align-items:center;justify-content:center}
 .lbImgWrap img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain}
 .lbBody{margin-top:14px;display:flex;flex-direction:column;gap:8px}
 .lbTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lbClose{margin-left:auto}
 .lbInfo{min-width:0;display:flex;flex-direction:column;gap:2px}
 .lbTitle{font-weight:800;color:var(--ink);font-size:var(--fs-lg);line-height:1.35;font-feature-settings:"palt" 1}
 .lbPrice{font-weight:700;color:var(--brand-text);font-family:var(--data);font-size:var(--fs-base);font-variant-numeric:tabular-nums}
@@ -555,16 +548,12 @@ footer .who b{color:var(--soft)}
 <!-- セット・メニュー詳細モーダル -->
 <div class="lbModal" id="lbModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
   <div class="lbBox">
-    <div class="lbTabs" id="lbTabs" role="group" aria-label="表示切替" style="display:none">
-      <button type="button" class="lbTab on" data-view="detail" aria-pressed="true">メニュー表</button>
-      <button type="button" class="lbTab" data-view="food" aria-pressed="false">写真</button>
-    </div>
     <div class="lbImgWrap">
       <img id="lbImg" src="" alt="">
     </div>
     <div class="lbBody">
       <div class="lbTop">
-        <div class="lbInfo">
+        <div class="lbInfo" id="lbInfo">
           <span class="lbTitle" id="lbTitle"></span>
           <span class="lbPrice" id="lbPrice"></span>
         </div>
@@ -728,10 +717,11 @@ const SHOPS = {
   }
 };
 
-// ナン／ライス選択肢（B・Cランチセット共通）
-const NAAN_RICE_CHOICES = "ナン／ライスは以下から選択可：\n1. ナン\n2. ご飯\n3. サフランライス\n4. ハーフプレーンナン&ハーフご飯\n5. ハーフプレーンナン&ハーフサフランライス";
+// ナン／ライス選択肢（全ランチセット共通。6〜8 は＋200円で、Cランチセットは対象外）
+const NAAN_RICE_CHOICES = "ナン／ライスは以下から選択可：\n1. プレーンナン\n2. ライス\n3. サフランライス\n4. ハーフプレーンナン&ハーフライス\n5. ハーフプレーンナン&ハーフサフランライス";
+const NAAN_RICE_EXTRA = "＋200円で以下も選択可：\n6. チーズナン\n7. ハーフチーズナン&ハーフライス\n8. ハーフチーズナン&ハーフサフランライス";
 
-// ランチセット（開くとメニュー表画像 detailImg と内容を切替表示）
+// ランチセット（開くとメニュー表画像 detailImg だけを表示。details と note は画像の代替テキストに使う）
 const LUNCH_SETS = [
   {
     id: "lunch-basic",
@@ -739,10 +729,10 @@ const LUNCH_SETS = [
     img: "images/lunch_food.jpg",
     detailImg: "images/lunch.jpg",
     price: "900円",
-    desc: "日替わりカレー・ナンまたはライス・サラダ",
-    details: ["日替わりカレー", "ナンまたはライス", "サラダ"],
+    desc: "チキンカレーまたは日替わりカレー・サラダ・ナン／ライス（下記から選択可）",
+    details: ["チキンカレー or 日替わりカレー", "サラダ"],
     toppings: "",
-    note: ""
+    note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
   },
   {
     id: "lunch-a",
@@ -750,10 +740,10 @@ const LUNCH_SETS = [
     img: "images/Alunch_food.jpg",
     detailImg: "images/Alunch.jpg",
     price: "1,000円",
-    desc: "カレー2種・プレーンナン・サラダ",
-    details: ["カレー2種", "プレーンナン", "サラダ"],
+    desc: "日替わりカレー2種・サラダ・ソフトドリンク・ナン／ライス（下記から選択可）",
+    details: ["日替わりカレー2種", "サラダ", "ソフトドリンク"],
     toppings: "",
-    note: ""
+    note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
   },
   {
     id: "lunch-b",
@@ -766,10 +756,10 @@ const LUNCH_SETS = [
       "日替わりカレー2種",
       "チキンサラダ",
       "ソフトドリンク",
-      "ナン／ライス（下記1〜5から選択可）"
+      "ナン／ライス（下記から選択可）"
     ],
     toppings: "",
-    note: NAAN_RICE_CHOICES
+    note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
   },
   {
     id: "lunch-c",
@@ -1056,8 +1046,6 @@ function renderRecommend() {
           <span class="shRecName">${it.name}</span>
           <span class="shRecArrow" aria-hidden="true">›</span>
         </span>
-        ${it.desc ? `<span class="shRecDesc">${it.desc}</span>` : ""}
-        ${it.note ? `<span class="shRecNote">${escAttr(it.note)}</span>` : ""}
       </button>
     `).join("");
     renderedPeriod = period;
@@ -1076,41 +1064,30 @@ setInterval(() => {
 }, 60000);
 
 // セット・メニュー詳細モーダル
-const lbModal = $("lbModal"), lbImg = $("lbImg"), lbTabs = $("lbTabs"),
+const lbModal = $("lbModal"), lbImg = $("lbImg"), lbInfo = $("lbInfo"),
       lbTitle = $("lbTitle"), lbPrice = $("lbPrice"), lbDesc = $("lbDesc"),
       lbDetailBox = $("lbDetailBox"), lbItemsGrp = $("lbItemsGrp"),
       lbDetailList = $("lbDetailList"), lbToppingsGrp = $("lbToppingsGrp"),
       lbToppings = $("lbToppings"), lbNote = $("lbNote");
-let currentModalItem = null;
-
-function setModalImage(view) {
-  if (!currentModalItem) return;
-  const hasDetail = Boolean(currentModalItem.detailImg && currentModalItem.detailImg !== currentModalItem.img);
-  const useDetail = hasDetail && view === "detail";
-  lbImg.src = useDetail ? currentModalItem.detailImg : currentModalItem.img;
-  lbImg.alt = useDetail ? `${currentModalItem.name}のメニュー表` : currentModalItem.name;
-  lbTabs.querySelectorAll(".lbTab").forEach(tab => {
-    const active = tab.dataset.view === (useDetail ? "detail" : "food");
-    tab.classList.toggle("on", active);
-    tab.setAttribute("aria-pressed", String(active));
-  });
-}
 
 const openLb = item => {
   if (!item) return;
-  currentModalItem = item;
-  const hasDetail = Boolean(item.detailImg && item.detailImg !== item.img);
-  lbTabs.style.display = hasDetail ? "flex" : "none";
-  setModalImage(hasDetail ? "detail" : "food");
+  // メニュー表画像がある品は、内容がすべて画像に入っているので文字を出さない
+  const hasDetail = Boolean(item.detailImg);
+  lbImg.src = hasDetail ? item.detailImg : item.img;
+  lbImg.alt = hasDetail
+    ? [`${item.name}のメニュー表`, item.price, ...(item.details || []), item.note].filter(Boolean).join("、")
+    : item.name;
+  lbInfo.style.display = hasDetail ? "none" : "";
 
   lbTitle.textContent = item.name || "";
   lbPrice.textContent = item.price || "";
   lbPrice.style.display = item.price ? "" : "none";
 
-  const hasDetailsArr = Array.isArray(item.details) && item.details.length > 0;
-  const hasToppings = Boolean(item.toppings);
+  const hasDetailsArr = !hasDetail && Array.isArray(item.details) && item.details.length > 0;
+  const hasToppings = !hasDetail && Boolean(item.toppings);
   lbDesc.textContent = item.desc || "";
-  lbDesc.style.display = (item.desc && !hasDetailsArr) ? "" : "none";
+  lbDesc.style.display = (!hasDetail && item.desc && !hasDetailsArr) ? "" : "none";
 
   lbItemsGrp.style.display = hasDetailsArr ? "" : "none";
   lbDetailList.innerHTML = hasDetailsArr ? item.details.map(() => "<li></li>").join("") : "";
@@ -1122,16 +1099,12 @@ const openLb = item => {
   lbDetailBox.style.display = (hasDetailsArr || hasToppings) ? "" : "none";
 
   lbNote.textContent = item.note || "";
-  lbNote.style.display = item.note ? "" : "none";
+  lbNote.style.display = (!hasDetail && item.note) ? "" : "none";
 
   lbModal.classList.add("on");
 };
-const closeLb = () => { lbModal.classList.remove("on"); currentModalItem = null; };
+const closeLb = () => { lbModal.classList.remove("on"); };
 
-lbTabs.addEventListener("click", e => {
-  const tab = e.target.closest(".lbTab");
-  if (tab) setModalImage(tab.dataset.view);
-});
 $("recGrid").addEventListener("click", e => {
   const btn = e.target.closest(".shRecBtn");
   if (!btn) return;
