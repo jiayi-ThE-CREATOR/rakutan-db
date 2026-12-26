@@ -207,9 +207,9 @@ select:focus-visible,input:focus-visible,button:focus-visible{
 .form-btn.selected{background:var(--brand);border-color:var(--brand);
   color:var(--brand-ink);font-weight:700}
 /* 設問3の目盛り。1〜5 は必ず1列に並べる ―― 途中で折り返すと、続きの目盛りに見えない。
-   0（その項目が無かった）は目盛りの外の答えなので、説明の下に離して置く。 */
+   0（その項目が無かった）は目盛りの外の答えなので、下の段に置く。 */
+#v5-rows{margin-top:var(--sp-3)}
 .v5Row .button-group{grid-template-columns:repeat(5,1fr)}
-.v5Row .kkHint{grid-column:1/-1;margin:0}
 .v5Row .form-btn[data-value="0"]{grid-column:1/-1;justify-self:start;padding-inline:var(--sp-4)}
 .other-input{margin-top:6px}
 /* ボタンの下の補足（8 教科書の「買わずに済んだ」の意味）。ボタンの文字を

@@ -48,11 +48,11 @@ const TERM_GROUPS = { spring: ['haru', 'full'], autumn: ['aki', 'full'] };
    2026-12-26 wang 指摘）。
    設計: docs/superpowers/specs/2026-10-13-futan-rank-design.md */
 const V5_ITEMS = [
-  { key: 'exam',         label: 'テスト',               lo: '対策なしで取れる',   hi: 'しっかり勉強しないと単位を落とす', none: 'テストは無かった' },
-  { key: 'report',       label: 'レポート・課題／宿題', lo: 'すぐ書ける',         hi: '毎回何時間もかかる',               none: '課題は出なかった' },
-  { key: 'attendance',   label: '出席',                 lo: 'ほぼ取られない',     hi: '毎回必須で休めない',               none: '出席は取られなかった' },
-  { key: 'quiz',         label: '小テスト',             lo: 'その場で解ける',     hi: '毎回準備が要る',                   none: '小テストは無かった' },
-  { key: 'presentation', label: '発表',                 lo: '一言話すだけ',       hi: '準備に何日もかかる',               none: '発表は無かった' },
+  { key: 'exam',         label: 'テスト', none: 'テストは無かった' },
+  { key: 'report',       label: 'レポート・課題／宿題', none: '課題は出なかった' },
+  { key: 'attendance',   label: '出席', none: '出席は取られなかった' },
+  { key: 'quiz',         label: '小テスト', none: '小テストは無かった' },
+  { key: 'presentation', label: '発表', none: '発表は無かった' },
 ];
 
 /* 教科書の金額（設問4）のスライダーの目盛り。値 0〜10 がこの順に対応する。
@@ -338,7 +338,7 @@ function init() {
   els.v5MoreBtns.addEventListener('click', (e) => {
     const btn = e.target.closest('.form-btn');
     if (!btn) return;
-    addV5Row(btn.dataset.value, false);
+    addV5Row(btn.dataset.value);
     btn.remove();
     els.v5More.classList.toggle('hidden', !els.v5MoreBtns.children.length);
     checkModalFormReady();
@@ -949,13 +949,13 @@ function renderV5(subject, saved) {
   }
   const listed = (subject.items && subject.items.length) ? V5_ITEMS.filter(it => subject.items.includes(it.key))
                                : V5_ITEMS;
-  listed.forEach(it => addV5Row(it.key, true));
+  listed.forEach(it => addV5Row(it.key));
   const answers = (saved && saved.form_v === 5 && saved.items) || {};
   V5_ITEMS.forEach(it => {
     if (listed.includes(it)) return;
     /* 前にシラバス外の行を足して 1〜5 を付けていたら、その行も戻す。 */
     if (answers[it.key] > 0) {
-      addV5Row(it.key, false);
+      addV5Row(it.key);
       return;
     }
     const b = document.createElement('button');
@@ -974,20 +974,18 @@ function renderV5(subject, saved) {
   syncExamDetails();
 }
 
-/* 1項目の行。fromSyllabus＝シラバスの内訳にある項目（割合を添える）。
-   目盛り（1〜5）とその説明を先に置き、0（無かった）は下に離して置く。 */
-function addV5Row(key, fromSyllabus) {
+/* 1項目の行。目盛り（1〜5）を先に、0（無かった）を下に置く。
+   項目ごとの説明や成績の割合は書かない ―― 小さい字が並ぶだけで読まれない
+   （2026-12-26 wang 指摘）。目盛りの意味は設問の見出しの下に1回だけ書く。 */
+function addV5Row(key) {
   const it = V5_ITEMS.find(x => x.key === key);
-  const subject = selectedSubjectRow();
-  const pct = fromSyllabus && subject && subject.ratio && subject.ratio[key];
   const row = document.createElement('div');
   row.className = 'form-section v5Row';
   row.dataset.item = key;
   row.innerHTML = `
-    <label>${it.label}${pct ? ` <span class="kkSub">（シラバス：成績の${Math.round(pct)}%）</span>` : ''}</label>
+    <label>${it.label}</label>
     <div class="button-group">
       ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="form-btn" data-value="${n}">${n}</button>`).join('')}
-      <p class="kkHint">1＝${it.lo} ／ 5＝${it.hi}</p>
       <button type="button" class="form-btn" data-value="0">${it.none}</button>
     </div>`;
   els.v5Rows.appendChild(row);
