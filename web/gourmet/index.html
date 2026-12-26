@@ -148,6 +148,9 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
   font:inherit;font-size:var(--fs-xs);font-weight:700;text-decoration:underline;cursor:pointer}
 .gmClear[hidden]{display:none}
 
+/* スマホだけ：キャンパス以外の条件は畳んでおき、お店を先に見せる（PC は常に開いたまま） */
+.gmMore{display:none}
+
 /* 右メインエリア */
 .gmTopBar{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 var(--sp-3)}
 .gmCountBar{font-size:var(--fs-sm);color:var(--muted);margin:0}
@@ -201,8 +204,19 @@ footer .who b{color:var(--soft)}
 /* ── レスポンシブ ── */
 @media (max-width:767px){
   .gmLayout{grid-template-columns:1fr;gap:var(--sp-4)}
-  .gmSide{background:var(--card);border:1px solid var(--rule);border-radius:var(--r-xs);padding:var(--sp-4)}
-  .gmSec:first-child{padding-top:0}
+  .gmSide{background:var(--card);border:1px solid var(--rule);border-radius:var(--r-xs);padding:var(--sp-3) var(--sp-4) var(--sp-1)}
+  .gmSec:first-child{padding-top:0;padding-bottom:0;border-bottom:0}
+  .gmPill{min-height:44px;padding:5px 13px;align-items:center}
+  .gmMore{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:var(--sp-2);padding:0;
+    background:none;border:0;color:var(--soft);font:inherit;font-size:var(--fs-sm);font-weight:700;text-align:left;cursor:pointer}
+  .gmMore::after{content:"＋";color:var(--muted)}
+  .gmMore[aria-expanded="true"]::after{content:"−"}
+  .gmExtra{display:none}
+  .gmMore[aria-expanded="true"]+.gmExtra{display:block}
+  .gmSearch{font-size:16px} /* 16px 未満だと iPhone が入力時に画面を拡大する */
+  .gmChecks{gap:0}
+  .gmChecks label{min-height:44px}
+  .gmClear{min-height:44px;margin-top:0}
   .gmHead h2{font-size:21px}
   .gmGrid{grid-template-columns:1fr;gap:14px}
 }
@@ -244,11 +258,6 @@ footer .who b{color:var(--soft)}
     <!-- 左サイドバー -->
     <aside class="gmSide" aria-label="お店を絞り込む">
       <div class="gmSec">
-        <h3>さがす</h3>
-        <input type="search" class="gmSearch" id="qInput" placeholder="店名・料理・駅の名前" aria-label="店名・料理・駅の名前">
-      </div>
-
-      <div class="gmSec">
         <h3>キャンパス</h3>
         <div class="gmPills" id="campusPills">
           <button type="button" class="gmPill on" data-campus="all">すべて <span class="cnt" id="cnt-all">0</span></button>
@@ -256,6 +265,14 @@ footer .who b{color:var(--soft)}
           <button type="button" class="gmPill" data-campus="suita">吹田 <span class="cnt" id="cnt-suita">0</span></button>
           <button type="button" class="gmPill" data-campus="minoh">箕面 <span class="cnt" id="cnt-minoh">0</span></button>
         </div>
+      </div>
+
+      <button type="button" class="gmMore" id="moreBtn" aria-expanded="false" aria-controls="gmExtra">店名・ジャンル・こだわりで絞り込む</button>
+
+      <div class="gmExtra" id="gmExtra">
+      <div class="gmSec">
+        <h3>さがす</h3>
+        <input type="search" class="gmSearch" id="qInput" placeholder="店名・料理・駅の名前" aria-label="店名・料理・駅の名前">
       </div>
 
       <div class="gmSec">
@@ -292,6 +309,7 @@ footer .who b{color:var(--soft)}
             </label>
           </li>
         </ul>
+      </div>
       </div>
 
       <button type="button" class="gmClear" id="clearBtn" hidden>条件をすべて解除</button>
@@ -330,7 +348,7 @@ const SHOPS = [
     access: "箕面船場阪大前駅 徒歩3分",
     hasCoupon: true,
     kodawari: ["coupon", "takeout", "english"],
-    tags: ["ランチ 850円〜", "テイクアウト可", "英語メニューあり", "PayPay 可"],
+    tags: ["ランチ 900円〜", "テイクアウト可", "英語メニューあり", "PayPay 可"],
     keywords: "ディップラスナ カレー ナン バターチキン 箕面船場阪大前 箕面",
     img: "images/minoh_3.jpg",
     url: `${DETAIL_PAGE}?shop=minoh`
@@ -478,6 +496,11 @@ document.querySelectorAll(".f-kodawari").forEach(cb => {
     syncUI();
     render();
   });
+});
+
+$("moreBtn").addEventListener("click", e => {
+  const b = e.currentTarget;
+  b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true"));
 });
 
 $("clearBtn").addEventListener("click", () => {
