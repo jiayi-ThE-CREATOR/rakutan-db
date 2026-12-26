@@ -267,7 +267,13 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 /* ランチセット共通のナン／ライス。各カードには繰り返さず、ここで 1 回だけ */
 .shChoice{margin:20px 0 0;padding:14px 16px;background:var(--paper);border-radius:var(--r-xs);font-family:"Hiragino Sans",var(--body);font-weight:500;font-size:14px;line-height:1.7;color:var(--ink)}
 .shChoice b{display:block;font-size:var(--fs-base)}
-.shChoice ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:4px 20px;margin:6px 0 0;padding-left:1.6em}
+.shChoice ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px;margin:10px 0 0;padding:0;list-style:none}
+.shChoice li{position:relative;line-height:1.5;word-break:keep-all}
+.shChoice img{display:block;width:100%;height:auto;margin-bottom:6px;border-radius:var(--r-xs)}
+/* 番号は写真の左下（どの写真も空いている）。写真の地は常にクリーム色なので、文字色は固定 */
+.shChoice .no{position:absolute;left:0;top:0;width:100%;aspect-ratio:480/300;display:flex;align-items:flex-end;padding:0 0 4px 8px;box-sizing:border-box;font-weight:700;font-size:20px;line-height:1.2;color:#3a2413;pointer-events:none}
+@media(max-width:1023px){.shChoice ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:519px){.shChoice ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .shChoice p{margin:14px 0 0;font-size:var(--fs-base);font-weight:700}
 
 /* ── 店舗情報 ── */
@@ -721,6 +727,10 @@ const SHOPS = {
 // ナン／ライス選択肢（全ランチセット共通。6〜8 は＋200円で、Cランチセットは対象外）
 const NAAN_RICE_CHOICES = "ナン／ライスは以下から選択可：\n1. プレーンナン\n2. ライス\n3. サフランライス\n4. ハーフプレーンナン&ハーフライス\n5. ハーフプレーンナン&ハーフサフランライス";
 const NAAN_RICE_EXTRA = "＋200円で以下も選択可：\n6. チーズナン\n7. ハーフチーズナン&ハーフライス\n8. ハーフチーズナン&ハーフサフランライス";
+// 上の文言の「1. プレーンナン」の行を、写真つきの選択肢にする。写真は images/choice_<番号>.jpg
+const choiceItems = text => [...text.matchAll(/^(\d+)\. (.+)$/gm)].map(([, no, name]) =>
+  `<li><img src="images/choice_${no}.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><span class="no">${no}</span>${
+    name.replace(/ハーフ/g, "ハーフ<wbr>").split(/(?<=&)/).map(x => `<span class="nb">${x.replace("&", "&amp;")}</span>`).join("")}</li>`).join("");
 
 // ランチセット（開くとメニュー表画像 detailImg だけを表示。details と note は画像の代替テキストに使う）
 const LUNCH_SETS = [
@@ -818,18 +828,13 @@ const MENU_CATEGORIES = [
     items: [
       ...LUNCH_SETS
     ],
-    // NAAN_RICE_CHOICES / NAAN_RICE_EXTRA と同じ内容。カードには繰り返さず、一覧の下に 1 回だけ出す
+    // カードには繰り返さず、一覧の下に 1 回だけ出す
     footer: `
       <div class="shChoice">
         <b>ナン／ライスは 1〜5 から選べます</b>
-        <ol>
-          <li>プレーンナン</li><li>ライス</li><li>サフランライス</li>
-          <li>ハーフプレーンナン&amp;ハーフライス</li><li>ハーフプレーンナン&amp;ハーフサフランライス</li>
-        </ol>
+        <ol>${choiceItems(NAAN_RICE_CHOICES)}</ol>
         <p><span class="nb">＋200円で 6〜8 も選べます</span><span class="nb">（Cランチセットは対象外）</span></p>
-        <ol start="6">
-          <li>チーズナン</li><li>ハーフチーズナン&amp;ハーフライス</li><li>ハーフチーズナン&amp;ハーフサフランライス</li>
-        </ol>
+        <ol start="6">${choiceItems(NAAN_RICE_EXTRA)}</ol>
       </div>`
   },
   {
