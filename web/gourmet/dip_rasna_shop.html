@@ -171,7 +171,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
   margin-right:7px;
 }
 .shCatch{margin:10px 0 12px;color:var(--soft);font-size:var(--fs-base);line-height:1.7}
-.shTags{display:flex;flex-wrap:wrap;gap:2px 0;margin:0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--muted);line-height:1.8}
+.shTags{display:flex;flex-wrap:wrap;gap:2px 0;margin:0;padding:0;list-style:none;font-size:14px;color:var(--soft);line-height:1.8}
 .shTags li:not(:last-child)::after{content:"／";margin:0 7px;color:var(--rule)}
 
 /* ページ内ジャンプ */
@@ -277,7 +277,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shChoice p{margin:14px 0 0;font-size:var(--fs-base);font-weight:700}
 
 /* ── 店舗情報 ── */
-.shInfo{display:grid;grid-template-columns:6.5em 1fr;gap:0;margin:0;font-size:var(--fs-sm);border-top:1px solid var(--rule)}
+.shInfo{display:grid;grid-template-columns:6.5em 1fr;gap:0;margin:0;font-size:var(--fs-base);border-top:1px solid var(--rule)}
 .shInfo dt,.shInfo dd{margin:0;padding:11px 0;border-bottom:1px solid var(--rule)}
 .shInfo dt{color:var(--muted);font-weight:400;padding-right:12px}
 .shInfo dd{color:var(--ink);overflow-wrap:anywhere;line-height:1.6}
@@ -287,12 +287,12 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shQrBtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .shQr img{width:88px;height:88px;object-fit:contain;border:1px solid var(--rule);border-radius:var(--r-xs);background:#fff;padding:4px;display:block;transition:border-color .15s ease}
 .shQrBtn:hover img{border-color:var(--ink)}
-.shQrTxt{font-size:var(--fs-sm);line-height:1.55;color:var(--soft)}
-.shQrTxt b{display:block;color:var(--ink);font-size:var(--fs-sm);margin-bottom:2px}
+.shQrTxt{font-size:var(--fs-base);line-height:1.55;color:var(--soft)}
+.shQrTxt b{display:block;color:var(--ink);font-size:var(--fs-base);margin-bottom:2px}
 .shQrTxt a{display:flex;align-items:center;width:fit-content;min-height:44px;margin:-8px 0;color:var(--brand-text);text-underline-offset:3px}
-.shQrHint{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:2px}
+.shQrHint{display:block;font-size:var(--fs-sm);color:var(--muted);margin-top:2px}
 .shMap{width:100%;height:260px;border:1px solid var(--rule);border-radius:var(--r-xs);margin-top:20px;background:var(--dim);display:block}
-.shMapLink{margin:0;font-size:var(--fs-sm)}
+.shMapLink{margin:0;font-size:var(--fs-base)}
 .shMapLink a{display:inline-flex;align-items:center;min-height:44px;color:var(--brand-text);text-underline-offset:3px}
 .shSmall{font-size:var(--fs-xs);color:var(--muted);margin:18px 0 0;line-height:1.6}
 
@@ -337,24 +337,25 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 /* ── セット・メニュー詳細モーダル ── */
 .lbModal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;padding:var(--pad);z-index:60}
 .lbModal.on{display:grid}
-.lbBox{position:relative;max-width:860px;width:100%;max-height:calc(100vh - 28px);overflow-y:auto;
+.lbBox{position:relative;max-width:860px;width:100%;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;
   background:var(--card);border-radius:var(--r-sm);padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.38)}
 .lbImgWrap{background:var(--paper);border:1px solid var(--rule-soft);border-radius:var(--r-xs);overflow:hidden;
   display:flex;align-items:center;justify-content:center}
 .lbImgWrap img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain}
 .lbBody{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.lbTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lbTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  position:sticky;top:-16px;z-index:1;background:var(--card);padding:8px 0;margin:-8px 0}
 .lbClose{margin-left:auto}
 .lbInfo{min-width:0;display:flex;flex-direction:column;gap:2px}
 .lbTitle{font-weight:800;color:var(--ink);font-size:var(--fs-lg);line-height:1.35;font-feature-settings:"palt" 1}
-.lbPrice{font-weight:700;color:var(--brand-text);font-family:var(--data);font-size:var(--fs-base);font-variant-numeric:tabular-nums}
-.lbDesc{margin:0;font-size:var(--fs-sm);color:var(--soft);line-height:1.6}
+.lbPrice{font-weight:700;color:var(--brand-text);font-family:var(--data);font-size:var(--fs-lg);font-variant-numeric:tabular-nums}
+.lbDesc{margin:0;font-size:var(--fs-base);color:var(--ink);line-height:1.6}
 .lbDetailBox{border-top:1px solid var(--rule);padding-top:10px;display:flex;flex-direction:column;gap:10px}
 .lbDetailGrp{display:flex;flex-direction:column;gap:3px}
-.lbDetailLabel{font-size:var(--fs-xs);font-weight:700;color:var(--muted)}
-.lbDetailList{margin:0;padding-left:1.25em;font-size:var(--fs-sm);color:var(--ink);line-height:1.65}
-.lbDetailText{margin:0;font-size:var(--fs-sm);color:var(--ink);line-height:1.6}
-.lbNote{margin:0;font-size:var(--fs-xs);color:var(--muted);line-height:1.55;white-space:pre-line}
+.lbDetailLabel{font-size:14px;font-weight:700;color:var(--soft)}
+.lbDetailList{margin:0;padding-left:1.25em;font-size:var(--fs-base);color:var(--ink);line-height:1.65}
+.lbDetailText{margin:0;font-size:var(--fs-base);color:var(--ink);line-height:1.6;white-space:pre-line}
+.lbNote{margin:0;font-size:14px;color:var(--ink);line-height:1.65;white-space:pre-line}
 .lbClose{flex:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;
   font-size:var(--fs-sm);font-weight:700;min-height:44px;padding:6px 16px;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap}
 .lbClose:hover{border-color:var(--ink)}
@@ -608,6 +609,9 @@ const escAttr = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot
 // 「・」で区切った語を、途中で折れないかたまりにする
 const byDot = t => t.replace(/[^・]+・?/g, w => `<span class="nb">${w}</span>`);
 
+// 店舗情報で、語の途中で折れると読みにくい所（word-break:auto-phrase が効かない iPhone 用）
+const keepWords = t => t.replace(/徒歩約?\d+分|（L\.O\. [\d:]+）|[^ <>]+ \dF|英語メニューあり|すぐ近く/g, '<span class="nb">$&</span>');
+
 // クーポン（画像の元は tools/gourmet_coupons/。提示画面は常に img を出す）
 // limited: true は店名直下の「ラクハン限定」へ（imgWide は 641px〜 の横長）、それ以外は「お店のクーポン」へ
 const COUPONS = [
@@ -727,12 +731,14 @@ const SHOPS = {
 // ナン／ライス選択肢（全ランチセット共通。6〜8 は＋200円で、Cランチセットは対象外）
 const NAAN_RICE_CHOICES = "ナン／ライスは以下から選択可：\n1. プレーンナン\n2. ライス\n3. サフランライス\n4. ハーフプレーンナン&ハーフライス\n5. ハーフプレーンナン&ハーフサフランライス";
 const NAAN_RICE_EXTRA = "＋200円で以下も選択可：\n6. チーズナン\n7. ハーフチーズナン&ハーフライス\n8. ハーフチーズナン&ハーフサフランライス";
+// ランチ・A・B 共通の追加（C には無い）
+const LUNCH_ADDONS = "＋100円でスープ付き\n＋100円でプレーンナンまたはライスのおかわり";
 // 上の文言の「1. プレーンナン」の行を、写真つきの選択肢にする。写真は images/choice_<番号>.jpg
 const choiceItems = text => [...text.matchAll(/^(\d+)\. (.+)$/gm)].map(([, no, name]) =>
   `<li><img src="images/choice_${no}.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><span class="no">${no}</span>${
     name.replace(/ハーフ/g, "ハーフ<wbr>").split(/(?<=&)/).map(x => `<span class="nb">${x.replace("&", "&amp;")}</span>`).join("")}</li>`).join("");
 
-// ランチセット（開くとメニュー表画像 detailImg だけを表示。details と note は画像の代替テキストに使う）
+// ランチセット（開くとメニュー表画像 detailImg を表示。details・toppings・note は、スマホでは画像の下の文字、PC では画像の代替テキストになる）
 const LUNCH_SETS = [
   {
     id: "lunch-basic",
@@ -741,9 +747,9 @@ const LUNCH_SETS = [
     detailImg: "images/lunch.jpg",
     price: "900円",
     desc: "チキンカレーまたは日替わりカレー・サラダ・ナン／ライス",
-    details: ["チキンカレー or 日替わりカレー", "サラダ"],
-    toppings: "",
-    note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
+    details: ["チキンカレー or 日替わりカレー", "サラダ", "ナン／ライス（下記から選択可）"],
+    toppings: LUNCH_ADDONS,
+    note: `${NAAN_RICE_CHOICES}\n\n${NAAN_RICE_EXTRA}`
   },
   {
     id: "lunch-a",
@@ -752,9 +758,9 @@ const LUNCH_SETS = [
     detailImg: "images/Alunch.jpg",
     price: "1,000円",
     desc: "日替わりカレー2種・サラダ・ソフトドリンク・ナン／ライス",
-    details: ["日替わりカレー2種", "サラダ", "ソフトドリンク"],
-    toppings: "",
-    note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
+    details: ["日替わりカレー2種", "サラダ", "ソフトドリンク", "ナン／ライス（下記から選択可）"],
+    toppings: LUNCH_ADDONS,
+    note: `${NAAN_RICE_CHOICES}\n\n${NAAN_RICE_EXTRA}`
   },
   {
     id: "lunch-b",
@@ -764,13 +770,13 @@ const LUNCH_SETS = [
     price: "1,250円",
     desc: "日替わりカレー2種・チキンサラダ・ソフトドリンク・ナン／ライス",
     details: [
-      "日替わりカレー2種",
+      "日替わりカレー2種（チキンカレー・ほうれん草カレー等）",
       "チキンサラダ",
       "ソフトドリンク",
       "ナン／ライス（下記から選択可）"
     ],
-    toppings: "",
-    note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
+    toppings: LUNCH_ADDONS,
+    note: `${NAAN_RICE_CHOICES}\n\n${NAAN_RICE_EXTRA}`
   },
   {
     id: "lunch-c",
@@ -782,6 +788,7 @@ const LUNCH_SETS = [
     details: [
       "日替わりカレー2種とチキンカレー",
       "チキンティッカ",
+      "タンドリーチキン 2ピース",
       "サラダ",
       "デザート",
       "ソフトドリンク",
@@ -926,7 +933,7 @@ function selectShop(shopKey) {
   $("shopTags").innerHTML = s.tags.map(t => `<li>${t}</li>`).join("");
 
   $("shopInfo").innerHTML = s.info
-    .map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`)
+    .map(([label, value]) => `<dt>${label}</dt><dd>${keepWords(value)}</dd>`)
     .join("");
 
   $("menuBody").innerHTML = MENU_CATEGORIES.map((cat, ci) => `
@@ -1107,24 +1114,26 @@ const lbModal = $("lbModal"), lbImg = $("lbImg"), lbInfo = $("lbInfo"),
 
 const openLb = item => {
   if (!item) return;
-  // メニュー表画像がある品は、内容がすべて画像に入っているので文字を出さない
+  // メニュー表画像がある品は、内容がすべて画像に入っているので文字を出さない。
+  // ただしスマホでは画像の字が約 7px になって読めないので、同じ内容を文字でも出す
   const hasDetail = Boolean(item.detailImg);
+  const imageOnly = hasDetail && !matchMedia("(max-width:640px)").matches;
   const src = hasDetail ? item.detailImg : item.img;
   $("lbImgWrap").style.display = src ? "" : "none";
   lbImg.src = src;
-  lbImg.alt = hasDetail
-    ? [`${item.name}のメニュー表`, item.price, ...(item.details || []), item.note].filter(Boolean).join("、")
-    : item.name;
-  lbInfo.style.display = hasDetail ? "none" : "";
+  lbImg.alt = imageOnly
+    ? [`${item.name}のメニュー表`, item.price, ...(item.details || []), item.toppings, item.note].filter(Boolean).join("、")
+    : hasDetail ? `${item.name}のメニュー表` : item.name;
+  lbInfo.style.display = imageOnly ? "none" : "";
 
   lbTitle.textContent = item.name || "";
   lbPrice.textContent = item.price || "";
   lbPrice.style.display = item.price ? "" : "none";
 
-  const hasDetailsArr = !hasDetail && Array.isArray(item.details) && item.details.length > 0;
-  const hasToppings = !hasDetail && Boolean(item.toppings);
+  const hasDetailsArr = !imageOnly && Array.isArray(item.details) && item.details.length > 0;
+  const hasToppings = !imageOnly && Boolean(item.toppings);
   lbDesc.textContent = item.desc || "";
-  lbDesc.style.display = (!hasDetail && item.desc && !hasDetailsArr) ? "" : "none";
+  lbDesc.style.display = (!imageOnly && item.desc && !hasDetailsArr) ? "" : "none";
 
   lbItemsGrp.style.display = hasDetailsArr ? "" : "none";
   lbDetailList.innerHTML = hasDetailsArr ? item.details.map(() => "<li></li>").join("") : "";
@@ -1132,13 +1141,14 @@ const openLb = item => {
     lbDetailList.querySelectorAll("li").forEach((li, i) => { li.textContent = item.details[i]; });
   }
   lbToppingsGrp.style.display = hasToppings ? "" : "none";
-  lbToppings.textContent = item.toppings || "";
+  lbToppings.innerHTML = hasToppings ? item.toppings.replace(/おかわり/g, '<span class="nb">$&</span>') : "";
   lbDetailBox.style.display = (hasDetailsArr || hasToppings) ? "" : "none";
 
   lbNote.textContent = item.note || "";
-  lbNote.style.display = (!hasDetail && item.note) ? "" : "none";
+  lbNote.style.display = (!imageOnly && item.note) ? "" : "none";
 
   openModal(lbModal);
+  lbModal.firstElementChild.scrollTop = 0;
 };
 const closeLb = () => { closeModal(lbModal); };
 
