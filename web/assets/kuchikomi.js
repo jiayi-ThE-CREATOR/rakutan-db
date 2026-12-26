@@ -43,13 +43,16 @@ const TERM_GROUPS = { spring: ['haru', 'full'], autumn: ['aki', 'full'] };
 
 /* 設問3（form v5・2026-10-14）の5項目。キーは score.py の軸・好みの目盛りと同じ。
    行の順はこの並び。見出しはスプレッドシートの列名に合わせてある。
+   none は 0（その項目が無かった）のボタンの文字。「どれくらい大変だった？」の目盛りの外の答え
+   なので、何が無かったのかを項目ごとに言い切る（「実際はなかった」は問いと噛み合わない。
+   2026-12-26 wang 指摘）。
    設計: docs/superpowers/specs/2026-10-13-futan-rank-design.md */
 const V5_ITEMS = [
-  { key: 'exam',         label: 'テスト',               lo: '対策なしで取れる',   hi: 'しっかり勉強しないと単位を落とす' },
-  { key: 'report',       label: 'レポート・課題／宿題', lo: 'すぐ書ける',         hi: '毎回何時間もかかる' },
-  { key: 'attendance',   label: '出席',                 lo: 'ほぼ取られない',     hi: '毎回必須で休めない' },
-  { key: 'quiz',         label: '小テスト',             lo: 'その場で解ける',     hi: '毎回準備が要る' },
-  { key: 'presentation', label: '発表',                 lo: '一言話すだけ',       hi: '準備に何日もかかる' },
+  { key: 'exam',         label: 'テスト',               lo: '対策なしで取れる',   hi: 'しっかり勉強しないと単位を落とす', none: 'テストは無かった' },
+  { key: 'report',       label: 'レポート・課題／宿題', lo: 'すぐ書ける',         hi: '毎回何時間もかかる',               none: '課題は出なかった' },
+  { key: 'attendance',   label: '出席',                 lo: 'ほぼ取られない',     hi: '毎回必須で休めない',               none: '出席は取られなかった' },
+  { key: 'quiz',         label: '小テスト',             lo: 'その場で解ける',     hi: '毎回準備が要る',                   none: '小テストは無かった' },
+  { key: 'presentation', label: '発表',                 lo: '一言話すだけ',       hi: '準備に何日もかかる',               none: '発表は無かった' },
 ];
 
 /* 教科書の金額（設問4）のスライダーの目盛り。値 0〜10 がこの順に対応する。
@@ -971,8 +974,8 @@ function renderV5(subject, saved) {
   syncExamDetails();
 }
 
-/* 1項目の行。fromSyllabus＝シラバスの内訳にある項目（割合を添え、0 は「実際はなかった」）。
-   折りたたみから足した行は、0 を「やっぱりなかった」にする。 */
+/* 1項目の行。fromSyllabus＝シラバスの内訳にある項目（割合を添える）。
+   目盛り（1〜5）とその説明を先に置き、0（無かった）は下に離して置く。 */
 function addV5Row(key, fromSyllabus) {
   const it = V5_ITEMS.find(x => x.key === key);
   const subject = selectedSubjectRow();
@@ -983,10 +986,10 @@ function addV5Row(key, fromSyllabus) {
   row.innerHTML = `
     <label>${it.label}${pct ? ` <span class="kkSub">（シラバス：成績の${Math.round(pct)}%）</span>` : ''}</label>
     <div class="button-group">
-      <button type="button" class="form-btn" data-value="0">${fromSyllabus ? '実際はなかった' : 'やっぱりなかった'}</button>
       ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="form-btn" data-value="${n}">${n}</button>`).join('')}
-    </div>
-    <p class="kkHint">1＝${it.lo} ／ 5＝${it.hi}</p>`;
+      <p class="kkHint">1＝${it.lo} ／ 5＝${it.hi}</p>
+      <button type="button" class="form-btn" data-value="0">${it.none}</button>
+    </div>`;
   els.v5Rows.appendChild(row);
 }
 
@@ -1001,7 +1004,7 @@ function v5Answers() {
 }
 
 /* テストの行に 1〜5 が付いているときだけ、持ち込みを聞く。
-   「実際はなかった」に切り替えたら、持ち込みの答えは捨てる（見えない答えを送らない）。 */
+   0（テストは無かった）に切り替えたら、持ち込みの答えは捨てる（見えない答えを送らない）。 */
 function syncExamDetails() {
   const show = (v5Answers().exam || 0) > 0;
   els.examDetailsSection.classList.toggle('hidden', !show);

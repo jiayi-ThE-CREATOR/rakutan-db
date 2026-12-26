@@ -12,6 +12,8 @@
  *   6. 入力欄の文字は 16px 以上（iPhone は 16px 未満の欄を押すと画面を拡大する）
  *   7. 受講年度は、前の科目で選んだものが入る
  *   8. 下書きがあるコマへ ?c= で別の科目を開いても、前の下書きを黙って上書きしない
+ *   9. 指で使う端末では、選択肢の一覧が端末の標準のもの（base-select だと長い科目名で画面からはみ出す）
+ *  10. 0 の答えは「実際はなかった」ではなく、何が無かったかを言い、目盛りの下に置く
  *
  * 135337（文理融合…・火1・全学共通）を主に使う。送信は page.route で横取りし、GAS に届かせない。
  */
@@ -201,6 +203,25 @@ await Promise.all([
     check(got.length && got.every(g => g.tops === 1), `[4] ${w}px で 1〜5 が折り返す`);
     check(got.every(g => !g.cut), `[4] ${w}px でボタンの文字がはみ出す`);
   })),
+  test("[9]", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const p = await ctx.newPage();
+    await p.goto(`${base}/kuchikomi.html`, { waitUntil: "networkidle" });
+    const own = await p.evaluate(() => [...document.querySelectorAll(".kuchikomi select,#class-modal select")]
+      .filter(s => getComputedStyle(s).appearance === "base-select").map(s => s.id));
+    check(!own.length, `[9] 一覧をページ側で描いている: ${own}`);
+  }),
+  test("[10]", async () => {
+    const p = await open({ c: ID });
+    await p.evaluate(() => document.querySelectorAll("#v5-more-btns .form-btn").forEach(b => b.click()));
+    const got = await p.evaluate(() => [...document.querySelectorAll(".v5Row")].map(r => {
+      const y = (v) => r.querySelector(`.form-btn[data-value="${v}"]`).getBoundingClientRect();
+      return { text: r.querySelector('.form-btn[data-value="0"]').textContent, below: y(0).top >= y(1).bottom };
+    }));
+    check(got.length === 5 && new Set(got.map(g => g.text)).size === 5
+      && !got.some(g => /実際は|やっぱり/.test(g.text)), `[10] 0 の文字: ${got.map(g => g.text)}`);
+    check(got.every(g => g.below), "[10] 0 が目盛りの下に無い");
+  }),
   test("[5]", async () => {
     const p = await open();
     await add(p, ID, "火1");
@@ -263,4 +284,4 @@ await Promise.all([
 await browser.close();
 if (errors.length) fails.push(`pageerror: ${[...new Set(errors)].join(" / ")}`);
 if (fails.length) { console.error(`NG ${fails.length}件\n` + fails.map(f => "  ✗ " + f).join("\n")); process.exit(1); }
-console.log("OK 口コミフォームの下書き・閉じる・送信・表示（8項目）");
+console.log("OK 口コミフォームの下書き・閉じる・送信・表示（10項目）");

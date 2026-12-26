@@ -14,6 +14,9 @@
  * --scale-light 系ではなく中立の面（--dim）＋チェックで出す。
  */
 
+/* iPhone の Safari が、横に長い文字だけを勝手に大きくするのを止める。 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 /* ── ページの器 ───────────────────────── */
 .kuchikomi{max-width:920px;padding-top:var(--sp-5)}
 
@@ -57,6 +60,17 @@
 .modal-content input[type=text]{
   width:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r-md);
   background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+/* 指で使う端末では、選択肢の一覧を端末の標準のものにする。app.css の appearance:base-select は
+   一覧をページの部品として描くので、科目名が長いと画面の外まで広がり、iPhone の Safari 27 では
+   長い行だけ文字が大きくなる（2026-12-26 実機）。標準に戻すと ▼ が消えるので自分で描く。 */
+@media (pointer:coarse){
+  .kuchikomi select,.modal-content select{appearance:none;-webkit-appearance:none;
+    padding-right:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),
+                     linear-gradient(135deg,var(--soft) 50%,transparent 50%);
+    background-position:right 18px center,right 12px center;
+    background-size:6px 6px;background-repeat:no-repeat}
+}
 .kuchikomi select:disabled{background:var(--dim);color:var(--muted);cursor:not-allowed}
 select:focus-visible,input:focus-visible,button:focus-visible{
   outline:2px solid var(--focus);outline-offset:1px}
@@ -193,9 +207,10 @@ select:focus-visible,input:focus-visible,button:focus-visible{
 .form-btn.selected{background:var(--brand);border-color:var(--brand);
   color:var(--brand-ink);font-weight:700}
 /* 設問3の目盛り。1〜5 は必ず1列に並べる ―― 途中で折り返すと、続きの目盛りに見えない。
-   「実際はなかった」は目盛りの外の答えなので、狭い画面では上の段に分ける。 */
+   0（その項目が無かった）は目盛りの外の答えなので、説明の下に離して置く。 */
 .v5Row .button-group{grid-template-columns:repeat(5,1fr)}
-.v5Row .form-btn[data-value="0"]{grid-column:1/-1}
+.v5Row .kkHint{grid-column:1/-1;margin:0}
+.v5Row .form-btn[data-value="0"]{grid-column:1/-1;justify-self:start;padding-inline:var(--sp-4)}
 .other-input{margin-top:6px}
 /* ボタンの下の補足（8 教科書の「買わずに済んだ」の意味）。ボタンの文字を
    短く保って横1列に並べるため、長い説明はこちらへ逃がす。 */
@@ -265,8 +280,6 @@ select:focus-visible,input:focus-visible,button:focus-visible{
     gap:var(--sp-4)}
   .action-area .fine{margin-top:0;text-align:right}
   .kkExtraFoot{flex-direction:row;align-items:center;justify-content:space-between}
-  .v5Row .button-group{grid-template-columns:auto repeat(5,1fr)}
-  .v5Row .form-btn[data-value="0"]{grid-column:auto;padding-inline:var(--sp-3)}
 }
 
 /* 「隠す」は一番最後に置く。
