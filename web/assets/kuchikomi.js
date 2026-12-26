@@ -31,19 +31,28 @@ const periods = [1, 2, 3, 4, 5, 6];
    handleKuchikomi にそのまま引き継いでいる ―― シートの列は変えていない。 */
 const POST_URL = '/api/kuchikomi';
 
+/* 送信を待つ上限。GAS は混むと10秒以上かかることがあるので長めに取る。 */
+const SUBMIT_TIMEOUT_MS = 30000;
+
+/* 追加したが、まだ送っていない科目の控え（この端末の中だけ）。 */
+const DRAFT_KEY = 'osaka_u_draft';
+
 /* 学期 → その学期に履修できる term_group。
    full（通年）はどちらでも履修できるので必ず通す（app.js と同じ扱い）。 */
 const TERM_GROUPS = { spring: ['haru', 'full'], autumn: ['aki', 'full'] };
 
 /* 設問3（form v5・2026-10-14）の5項目。キーは score.py の軸・好みの目盛りと同じ。
    行の順はこの並び。見出しはスプレッドシートの列名に合わせてある。
+   none は 0（その項目が無かった）のボタンの文字。「どれくらい大変だった？」の目盛りの外の答え
+   なので、何が無かったのかを項目ごとに言い切る（「実際はなかった」は問いと噛み合わない。
+   2026-12-26 wang 指摘）。
    設計: docs/superpowers/specs/2026-10-13-futan-rank-design.md */
 const V5_ITEMS = [
-  { key: 'exam',         label: 'テスト',               lo: '対策なしで取れる',   hi: 'しっかり勉強しないと単位を落とす' },
-  { key: 'report',       label: 'レポート・課題／宿題', lo: 'すぐ書ける',         hi: '毎回何時間もかかる' },
-  { key: 'attendance',   label: '出席',                 lo: 'ほぼ取られない',     hi: '毎回必須で休めない' },
-  { key: 'quiz',         label: '小テスト',             lo: 'その場で解ける',     hi: '毎回準備が要る' },
-  { key: 'presentation', label: '発表',                 lo: '一言話すだけ',       hi: '準備に何日もかかる' },
+  { key: 'exam',         label: 'テスト', none: 'テストは無かった' },
+  { key: 'report',       label: 'レポート・課題／宿題', none: '課題は出なかった' },
+  { key: 'attendance',   label: '出席', none: '出席は取られなかった' },
+  { key: 'quiz',         label: '小テスト', none: '小テストは無かった' },
+  { key: 'presentation', label: '発表', none: '発表は無かった' },
 ];
 
 /* 教科書の金額（設問4）のスライダーの目盛り。値 0〜10 がこの順に対応する。
@@ -79,7 +88,10 @@ const state = {
   semester: null,
   faculty: null,          // requirements.json の faculties[].key
   department: null,       // tracks があれば track キー、無ければ学科名、単一なら 'all'
-  selectedSubjects: {},   // key: "dayIndex-periodIndex", value: 科目 + review
+  /* 追加したが、まだ送っていない科目。1回の送信に入る学期は1つなので、学期ごとに持つ。
+     key: "dayIndex-periodIndex" か "x-<id>", value: 科目 + review */
+  drafts: { spring: {}, autumn: {} },
+  get selectedSubjects() { return this.drafts[this.semester] || {}; },
 };
 
 /* 時間割の元データ。boot() が入れる。 */
@@ -137,8 +149,12 @@ const els = {
   extraOpen: document.getElementById('extra-open'),
   extraList: document.getElementById('extra-list'),
   submitArea: document.getElementById('submit-area'),
+  submitNote: document.getElementById('submit-note'),
+  yearNote: document.getElementById('year-note'),
 
+  loadBox: document.getElementById('load-box'),
   loadNote: document.getElementById('load-note'),
+  loadRetry: document.getElementById('load-retry'),
   toast: document.getElementById('toast'),
 };
 
@@ -148,6 +164,12 @@ let currentTarget = null;   // { kind:'slot'|'extra', key, day?, period?, id? }
 
 /* いまモーダルで選べる科目の全件（検索前）。openEditor が入れる。 */
 let modalSubjects = [];
+
+/* モーダルを開いた時点の答え（formAnswers の値）。閉じるときに比べて、書きかけかを見る。 */
+let openedAnswers = '';
+
+/* 直前に追加した科目の受講年度。次の科目に最初から入れておく。 */
+let lastYear = '';
 
 /* /kuchikomi?c=<id> で指定された、まだ「学期・学部が両方そろった状態での
    1回きりの試行」をしていない科目。学期・学部が両方そろうまでは
@@ -165,12 +187,128 @@ let modalSubjects = [];
    出し続ける（showCourseParamNote/hideCourseParamNote 参照）。 */
 let pendingCourseId = null;
 
+/* ══ 科目の選択欄 ═══════════════════════════════════ */
+
+/* 端末の標準の一覧は1行の文字しか出せず、科目名・教員名・コードが続けて並び、
+   幅いっぱいになった所で折り返す（iPhone 実機で wang 指摘 2026-12-26）。科目を選ぶ2か所だけ、
+   1行目に科目名、2行目に教員名とコードを置いた一覧を自前で出す。
+   値の正本は元の <select> のまま（隠すだけ）。選ぶと select の値を変えて change を送るので、
+   ほかの処理は <select> だけを見ていればよい。
+   option には dataset.name / teacher / code を入れておく。 */
+function makePicker(select, label) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = `${select.id}-btn`;
+  btn.className = 'pickBtn';
+  btn.setAttribute('aria-haspopup', 'listbox');
+  const list = document.createElement('div');
+  list.id = `${select.id}-list`;
+  list.className = 'pickList hidden';
+  list.setAttribute('role', 'listbox');
+  list.setAttribute('aria-label', label);
+  btn.setAttribute('aria-controls', list.id);
+  select.classList.add('pickSource');
+  select.after(btn, list);
+
+  const isOpen = () => !list.classList.contains('hidden');
+  const line = (cls, text) => {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.textContent = text;   // 科目名・教員名はデータ由来。innerHTML にしない
+    return el;
+  };
+  const fill = (el, o) => {
+    if (!o || !o.value) { el.replaceChildren(line('pickEmpty', o ? o.textContent : '')); return; }
+    const sub = line('pickSub', '');
+    if (o.dataset.teacher) sub.append(line('pickTeacher', o.dataset.teacher));
+    sub.append(line('pickCode', o.dataset.code));
+    el.replaceChildren(line('pickName', o.dataset.name), sub);
+  };
+  const draw = () => {
+    list.replaceChildren(...[...select.children].flatMap(node => {
+      const group = node.tagName === 'OPTGROUP';
+      const rows = (group ? [...node.children] : [node]).filter(o => o.value).map(o => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'pickRow';
+        row.dataset.id = o.value;
+        row.setAttribute('role', 'option');
+        row.setAttribute('aria-selected', String(o.selected));
+        fill(row, o);
+        return row;
+      });
+      return group ? [line('pickGroup', node.label), ...rows] : rows;
+    }));
+  };
+  /* <select> の中身か値を変えたあとに呼ぶ。 */
+  const sync = () => {
+    fill(btn, select.selectedOptions[0]);
+    btn.classList.toggle('hidden', select.classList.contains('hidden'));
+    btn.classList.toggle('pickLocked', 'locked' in select.dataset);
+    btn.disabled = select.disabled || 'locked' in select.dataset;
+    btn.setAttribute('aria-label', `${label}：${btn.innerText || btn.textContent}`);
+    if (btn.disabled) toggle(false);
+    else if (isOpen()) draw();
+  };
+  const toggle = (open) => {
+    if (open) draw();
+    list.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  const open = () => {
+    if (btn.disabled) return;
+    toggle(true);
+    const now = list.querySelector('[aria-selected="true"]');
+    if (now) list.scrollTop = now.offsetTop - list.clientHeight / 2;
+  };
+
+  btn.addEventListener('click', () => {
+    if (isOpen()) { toggle(false); return; }
+    open();
+    list.scrollIntoView({ block: 'nearest' });
+  });
+  list.addEventListener('click', (e) => {
+    const row = e.target.closest('.pickRow');
+    if (!row) return;
+    select.value = row.dataset.id;
+    toggle(false);
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    btn.focus({ preventScroll: true });
+    btn.scrollIntoView({ block: 'nearest' });
+  });
+  list.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { toggle(false); btn.focus(); return; }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const rows = [...list.querySelectorAll('.pickRow')];
+    const to = rows[rows.indexOf(document.activeElement) + step];
+    if (to) to.focus();
+  });
+  toggle(false);
+  return { sync, open, close: () => toggle(false) };
+}
+
+/* 教員が何人もいる科目がある（最多で20人以上）。3人までにして残りは人数で出す。 */
+function teacherText(instructor) {
+  const names = (instructor || '').split(',').map(s => s.trim()).filter(Boolean);
+  return names.slice(0, 3).join('、') + (names.length > 3 ? ` ほか${names.length - 3}人` : '');
+}
+
+const subjectPicker = makePicker(els.modalSubjectSelect, '科目');
+const extraPicker = makePicker(els.extraSelect, '時間割に無い科目');
+
 /* ══ 起動 ══════════════════════════════════════════ */
 
 async function boot() {
+  const load = async (url) => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url} ${r.status}`);
+    return r.json();
+  };
   const [rows, req] = await Promise.all([
-    fetch('/data/timetable.json').then(r => r.json()),
-    fetch('/data/requirements.json').then(r => r.json()),
+    load('/data/timetable.json'),
+    load('/data/requirements.json'),
   ]);
   ROWS = rows;
   FACULTIES = req.faculties || [];
@@ -203,7 +341,14 @@ function init() {
     els.facultySelect.appendChild(option);
   });
 
-  const savedSettings = JSON.parse(localStorage.getItem('osaka_u_settings') || '{}');
+  /* 送っていない科目があれば、それを書いたときの学部・学科で開く。設定（osaka_u_settings）は
+     トップページと共用で、あちらで学部を変えると控えの科目と食い違うため。 */
+  const draft = loadDraft();
+  if (draft) state.drafts = draft.drafts;
+  const savedSettings = {
+    ...JSON.parse(localStorage.getItem('osaka_u_settings') || '{}'),
+    ...(draft && { faculty: draft.faculty, department: draft.department }),
+  };
   /* 一時期ここに年度（"2024年度"）を入れていた（2026-08-26 の往復）。
      選択肢に無い値をそのまま代入すると select は無言で未選択のままになり、
      「選んだのに送れない」になるので、在ることを確かめてから入れる。 */
@@ -215,10 +360,14 @@ function init() {
   if ([...els.gradeSelect.options].some(o => o.value === savedGradeOption)) {
     els.gradeSelect.value = savedGradeOption;
   }
-  if (savedSettings.semester) {
-    els.semesterSelect.value = savedSettings.semester;
-    state.semester = savedSettings.semester;
+  /* 控えの側は「修士」「博士」もそのまま持っているので、あればそちらを使う。 */
+  if (draft && [...els.gradeSelect.options].some(o => o.value && o.value === draft.grade)) {
+    els.gradeSelect.value = draft.grade;
   }
+  if (savedSettings.semester) els.semesterSelect.value = savedSettings.semester;
+  /* 読み込み中に本人が選んだ学期もここで拾う（change はまだ聞いていなかった）。 */
+  state.semester = els.semesterSelect.value || null;
+  lastYear = draftYear();
   if (savedSettings.faculty && FACULTIES.some(f => f.key === savedSettings.faculty)) {
     els.facultySelect.value = savedSettings.faculty;
     state.faculty = savedSettings.faculty;
@@ -238,14 +387,15 @@ function init() {
        選びかけの科目は捨てない（捨てると選び直しただけで全部消える）。 */
     checkSubmitReady();
     saveSettingsToLocal();
+    saveDraft();
   });
   els.semesterSelect.addEventListener('change', handleSemesterChange);
   els.facultySelect.addEventListener('change', handleFacultyChange);
   els.departmentSelect.addEventListener('change', handleDepartmentChange);
 
-  els.closeModalBtn.addEventListener('click', closeModal);
+  els.closeModalBtn.addEventListener('click', requestClose);
   els.modal.addEventListener('click', (e) => {
-    if (e.target === els.modal) closeModal();   // 背景クリックで閉じる
+    if (e.target === els.modal) requestClose();   // 背景クリックで閉じる
   });
   els.clearCellBtn.addEventListener('click', handleClearCell);
   els.saveReviewBtn.addEventListener('click', handleSaveReview);
@@ -299,19 +449,25 @@ function init() {
   els.v5MoreBtns.addEventListener('click', (e) => {
     const btn = e.target.closest('.form-btn');
     if (!btn) return;
-    addV5Row(btn.dataset.value, false);
+    addV5Row(btn.dataset.value);
     btn.remove();
     els.v5More.classList.toggle('hidden', !els.v5MoreBtns.children.length);
     checkModalFormReady();
   });
 
-  els.modalSubjectSearch.addEventListener('input', renderModalSubjectOptions);
+  els.modalSubjectSearch.addEventListener('input', () => {
+    renderModalSubjectOptions();
+    subjectPicker.open();   // 打った文字で絞った結果をその場で見せる
+  });
   /* 科目が変わると、シラバスにある項目（＝出す行）も変わる。答えは捨てて作り直す。 */
   els.modalSubjectSelect.addEventListener('change', () => {
     renderV5(selectedSubjectRow(), null);
     checkModalFormReady();
   });
-  els.modalYearSelect.addEventListener('change', checkModalFormReady);
+  els.modalYearSelect.addEventListener('change', () => {
+    els.yearNote.classList.add('hidden');
+    checkModalFormReady();
+  });
   /* スライダーは最初から何かの値を持っているので、「一度でも動かしたか」で
      答えたかどうかを見る（setTextbookPrice が dataset.set を立てる）。 */
   els.textbookPrice.addEventListener('input', () => {
@@ -321,8 +477,12 @@ function init() {
   els.textbookPlaceOtherText.addEventListener('input', checkModalFormReady);
 
   /* 時間割に無い科目。理学部4年は1画面に343件出るので、絞り込みが要る。 */
-  els.extraSearch.addEventListener('input', renderExtraSelect);
+  els.extraSearch.addEventListener('input', () => {
+    renderExtraSelect();
+    extraPicker.open();
+  });
   els.extraSelect.addEventListener('change', () => {
+    extraPicker.sync();
     els.extraOpen.disabled = !els.extraSelect.value;
   });
   els.extraOpen.addEventListener('click', () => {
@@ -386,8 +546,8 @@ function departmentLabel() {
 /* ══ イベントハンドラ ═══════════════════════════════ */
 
 function handleSemesterChange(e) {
-  state.semester = e.target.value;
-  state.selectedSubjects = {};
+  state.semester = e.target.value;   // 前の学期の科目は state.drafts に残る
+  lastYear = draftYear();            // 学期が違えば受けた年度も違いやすい
   showPickers();
   checkSubmitReady();
   saveSettingsToLocal();
@@ -395,25 +555,103 @@ function handleSemesterChange(e) {
 }
 
 function handleFacultyChange(e) {
+  const before = { faculty: state.faculty, department: state.department };
   state.faculty = e.target.value;
   state.department = null;
+  if (!dropUnfitDrafts('学部')) {
+    Object.assign(state, before);
+    e.target.value = before.faculty;
+    return;
+  }
   fillDepartments(state.faculty);
 
   /* 学科が1つしか無い学部は fillDepartments が state.department を確定させている。
      そこまで出しておかないと、選ぶものが無いのに先へ進めない。 */
-  state.selectedSubjects = {};
   showPickers();
   checkSubmitReady();
   saveSettingsToLocal();
+  saveDraft();
   tryOpenPendingCourse();   // ?c= 待ちがあれば、これで学期・学部が揃ったかもしれない
 }
 
 function handleDepartmentChange(e) {
+  const before = state.department;
   state.department = e.target.value;
-  state.selectedSubjects = {};
+  if (!dropUnfitDrafts(els.departmentLabel.textContent)) {
+    state.department = before;
+    e.target.value = before || '';
+    return;
+  }
   showPickers();
   checkSubmitReady();
   saveSettingsToLocal();
+  saveDraft();
+}
+
+/* 学部・学科を変えると選べなくなる科目を、控えから外す。外すものがあれば先に確かめ、
+   「やめる」なら何も変えずに false を返す（呼び出し元が選択を戻す）。
+   全学共通の科目はどの学部でも選べるので残る。 */
+function dropUnfitDrafts(what) {
+  const gone = [];
+  Object.values(state.drafts).forEach(bag => Object.entries(bag).forEach(([key, s]) => {
+    const row = ROWS.find(r => r.id === s.id);
+    if (!row) return;
+    /* 時間割外の一覧は学科では絞っていない（extraCandidates）。ここも合わせる。 */
+    if (fitsFaculty(row) && (key.startsWith('x-') || fitsTrack(row))) return;
+    gone.push({ bag, key, name: s.name });
+  }));
+  if (!gone.length) return true;
+  const names = [...new Set(gone.map(g => `・${g.name}`))].join('\n');
+  if (!confirm(`${what}を変えると、追加した次の科目は消えます。変えますか？\n${names}`)) return false;
+  gone.forEach(g => delete g.bag[g.key]);
+  return true;
+}
+
+/* ══ 控え（まだ送っていない科目） ═══════════════════ */
+
+const countOf = (bag) => new Set(Object.values(bag).map(s => s.id)).size;
+
+/* いまの学期の控えに入っている受講年度。無ければ空。 */
+const draftYear = () => Object.values(state.selectedSubjects).pop()?.review?.yearTaken || '';
+
+function saveDraft() {
+  try {
+    if (!Object.values(state.drafts).some(countOf)) {
+      localStorage.removeItem(DRAFT_KEY);
+      return;
+    }
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      grade: els.gradeSelect.value,
+      faculty: state.faculty,
+      department: state.department,
+      drafts: state.drafts,
+    }));
+  } catch (e) {
+    console.error('draft save failed', e);   // 容量切れなど。投稿そのものは続けられる
+  }
+}
+
+/* 読めない・形が違う控えは無かったことにする（画面が開かないほうが困る）。 */
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY));
+    if (!d || !d.drafts || !facultyOf(d.faculty)) return null;
+    return { ...d, drafts: { spring: d.drafts.spring || {}, autumn: d.drafts.autumn || {} } };
+  } catch (e) {
+    return null;
+  }
+}
+
+/* 送信ボタンの下の1行。「追加」と「送信」は別だと、ここで分かるようにする。 */
+function renderSubmitNote() {
+  const n = countOf(state.selectedSubjects);
+  const other = state.semester === 'spring' ? 'autumn' : 'spring';
+  const m = countOf(state.drafts[other]);
+  const label = other === 'spring' ? '春・夏学期' : '秋・冬学期';
+  els.submitNote.textContent = (n
+    ? `追加した科目が${n}件あります。まだ送信していません。`
+    : '時間割で選んだ科目と、上で選んだ科目をまとめて送ります。何科目でも構いません。')
+    + (m ? `${label}にも、まだ送信していない科目が${m}件あります（学期を切り替えると送れます）。` : '');
 }
 
 /* 学期と学部（＋学科）が揃うまで、選ぶ画面は出さない。
@@ -449,6 +687,19 @@ function saveSettingsToLocal() {
 
 /* ══ 科目の絞り込み ═════════════════════════════════ */
 
+function fitsFaculty(r) {
+  return r.faculty === 'common' || r.faculty === state.faculty;
+}
+
+/* トラックは同じ軸の中でだけ効かせる。トラックを持たない科目
+   （共通教育・学部共通など）は通す ―― 落とすと共通科目が全部消える。
+   app.js の trackAxis と同じ規則。 */
+function fitsTrack(r) {
+  const trackAxis = (state.department || '').includes(':')
+    ? state.department.split(':')[0] + ':' : '';
+  return !(trackAxis && r.track && r.track.startsWith(trackAxis) && r.track !== state.department);
+}
+
 /* 2026-08-26: 学年（eligible_years）での絞り込みをやめた。理由は2つある。
    ① ここに来る人は**もう受け終わった科目**を探している。1年配当の科目を
       隠すと、1年のときに受けた科目に口コミを書けなくなる。
@@ -463,18 +714,7 @@ function getSubjects(dayIndex, periodIndex) {
   const rows = SLOT_INDEX.get(slot) || [];
 
   const terms = TERM_GROUPS[state.semester] || [];
-  /* トラックは同じ軸の中でだけ効かせる。トラックを持たない科目
-     （共通教育・学部共通など）は通す ―― 落とすと共通科目が全部消える。
-     app.js の trackAxis と同じ規則。 */
-  const trackAxis = (state.department || '').includes(':')
-    ? state.department.split(':')[0] + ':' : '';
-
-  return rows.filter(r => {
-    if (r.faculty !== 'common' && r.faculty !== state.faculty) return false;
-    if (!terms.includes(r.term_group)) return false;
-    if (trackAxis && r.track && r.track.startsWith(trackAxis) && r.track !== state.department) return false;
-    return true;
-  });
+  return rows.filter(r => fitsFaculty(r) && terms.includes(r.term_group) && fitsTrack(r));
 }
 
 /* ══ 時間割に無い科目 ═══════════════════════════════ */
@@ -498,7 +738,7 @@ function extraCandidates() {
 
   const same = [], unknown = [];
   for (const r of EXTRA) {
-    if (r.faculty !== 'common' && r.faculty !== state.faculty) continue;
+    if (!fitsFaculty(r)) continue;
     if (!matchesQuery(r, q)) continue;
     if (terms.includes(r.term_group)) same.push(r);
     else if (r.term_group === 'unknown') unknown.push(r);
@@ -520,10 +760,11 @@ function renderExtraSelect() {
     const o = document.createElement('option');
     o.value = r.id;
     const mark = done[`${state.semester}-x-${r.id}`] ? '✅ ' : '';
-    const who = r.instructor ? `（${r.instructor}）` : '';
-    /* 末尾に時間割コード（KOAN の6桁）。同姓同名の科目が並ぶので、
+    /* 時間割コード（KOAN の6桁）も出す。同姓同名の科目が並ぶので、
        どれを選んだのかを学生自身が KOAN 側と突き合わせられるようにする。 */
-    o.textContent = `${mark}${r.title}${who}　[${r.day_period || '曜限なし'}] ${r.id}`;
+    o.textContent = r.title;
+    Object.assign(o.dataset, { name: mark + r.title, teacher: teacherText(r.instructor),
+      code: `${r.day_period || '曜限なし'}　${r.id}` });
     return o;
   };
 
@@ -554,6 +795,7 @@ function renderExtraSelect() {
     ? `${total}件${unknown.length ? `（うち学期が分からないもの ${unknown.length}件）` : ''}`
     : '集中講義・土曜開講の科目は、この条件では見つかりませんでした。';
   els.extraOpen.disabled = !sel.value;
+  extraPicker.sync();
 }
 
 /* 選んだ（まだ送っていない）時間割外の科目。時間割のマスと同じ役割。 */
@@ -671,7 +913,12 @@ function openEditor(target) {
     ? getSubjects(target.day, target.period)
     : EXTRA.filter(r => r.id === target.id);
   const key = currentTarget.key;
-  const selectedData = state.selectedSubjects[key];
+  /* ?c= で科目を指して来たとき（target.courseId）、このコマに別の科目の控えがあっても
+     その答えは出さない。上書きになるかは handleSaveReview が確かめる。 */
+  const existing = state.selectedSubjects[key];
+  const selectedData = target.courseId && existing && existing.id !== target.courseId
+    ? undefined : existing;
+  currentTarget.editing = selectedData ? selectedData.id : null;
 
   resetModalForm();
 
@@ -689,6 +936,7 @@ function openEditor(target) {
     /* 時間割外はすでに1件に決まっている（選び直させない）ので検索は不要。
        同じ曜限に何件も出うる時間割のマスだけ検索を出す。 */
     els.modalSubjectSearch.classList.toggle('hidden', !slot);
+    els.modalSubjectSelect.toggleAttribute('data-locked', !slot);
     els.modalSubjectSearch.value = '';
     modalSubjects = subjects;
     renderModalSubjectOptions();
@@ -704,10 +952,28 @@ function openEditor(target) {
     }
     renderV5(selectedSubjectRow(), selectedData && selectedData.review);
     if (selectedData && selectedData.review) restoreReview(selectedData.review);
+    if (!selectedData && lastYear) {
+      els.modalYearSelect.value = lastYear;
+      els.yearNote.classList.remove('hidden');
+    }
   }
+  els.saveReviewBtn.textContent = selectedData ? 'この内容に更新' : 'この科目を追加';
 
   checkModalFormReady();
+  openedAnswers = formAnswers();
   els.modal.classList.remove('hidden');
+}
+
+/* いまの答えを1本の文字列にする。科目を選んだだけでは「書きかけ」にしないので、科目は入れない。 */
+function formAnswers() {
+  const picked = [...els.modal.querySelectorAll('.form-btn.selected')].map(b => {
+    const row = b.closest('.v5Row');
+    return `${row ? row.dataset.item : b.closest('.button-group').id}=${b.dataset.value}`;
+  });
+  const typed = [els.modalYearSelect, els.examOtherText, els.textbookTitle,
+    els.textbookPlaceOtherText, els.commentInput].map(el => el.value);
+  const price = els.textbookPrice.dataset.set ? els.textbookPrice.value : '';
+  return JSON.stringify([picked, typed, price]);
 }
 
 /* modalSubjects（その枠の全候補）を検索欄の文字で絞り込んで select に描き直す。
@@ -728,8 +994,8 @@ function renderModalSubjectOptions() {
       option.value = subj.id;
       /* 同じ科目名が曜限違いで何コマもある（基礎解析学Iは10コマ以上）。
          担当教員はコマの特定に要るので必ず出す。 */
-      const base = subj.instructor ? `${subj.title}（${subj.instructor}）` : subj.title;
-      option.textContent = `${base} ${subj.id}`;
+      option.textContent = subj.title;
+      Object.assign(option.dataset, { name: subj.title, teacher: teacherText(subj.instructor), code: subj.id });
       els.modalSubjectSelect.appendChild(option);
     });
     if ([...els.modalSubjectSelect.options].some(o => o.value === keep)) {
@@ -804,13 +1070,13 @@ function renderV5(subject, saved) {
   }
   const listed = (subject.items && subject.items.length) ? V5_ITEMS.filter(it => subject.items.includes(it.key))
                                : V5_ITEMS;
-  listed.forEach(it => addV5Row(it.key, true));
+  listed.forEach(it => addV5Row(it.key));
   const answers = (saved && saved.form_v === 5 && saved.items) || {};
   V5_ITEMS.forEach(it => {
     if (listed.includes(it)) return;
     /* 前にシラバス外の行を足して 1〜5 を付けていたら、その行も戻す。 */
     if (answers[it.key] > 0) {
-      addV5Row(it.key, false);
+      addV5Row(it.key);
       return;
     }
     const b = document.createElement('button');
@@ -829,22 +1095,20 @@ function renderV5(subject, saved) {
   syncExamDetails();
 }
 
-/* 1項目の行。fromSyllabus＝シラバスの内訳にある項目（割合を添え、0 は「実際はなかった」）。
-   折りたたみから足した行は、0 を「やっぱりなかった」にする。 */
-function addV5Row(key, fromSyllabus) {
+/* 1項目の行。目盛り（1〜5）を先に、0（無かった）を下に置く。
+   項目ごとの説明や成績の割合は書かない ―― 小さい字が並ぶだけで読まれない
+   （2026-12-26 wang 指摘）。目盛りの意味は設問の見出しの下に1回だけ書く。 */
+function addV5Row(key) {
   const it = V5_ITEMS.find(x => x.key === key);
-  const subject = selectedSubjectRow();
-  const pct = fromSyllabus && subject && subject.ratio && subject.ratio[key];
   const row = document.createElement('div');
   row.className = 'form-section v5Row';
   row.dataset.item = key;
   row.innerHTML = `
-    <label>${it.label}${pct ? ` <span class="kkSub">（シラバス：成績の${Math.round(pct)}%）</span>` : ''}</label>
+    <label>${it.label}</label>
     <div class="button-group">
-      <button type="button" class="form-btn" data-value="0">${fromSyllabus ? '実際はなかった' : 'やっぱりなかった'}</button>
       ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="form-btn" data-value="${n}">${n}</button>`).join('')}
-    </div>
-    <p class="kkHint">1＝${it.lo} ／ 5＝${it.hi}</p>`;
+      <button type="button" class="form-btn" data-value="0">${it.none}</button>
+    </div>`;
   els.v5Rows.appendChild(row);
 }
 
@@ -859,7 +1123,7 @@ function v5Answers() {
 }
 
 /* テストの行に 1〜5 が付いているときだけ、持ち込みを聞く。
-   「実際はなかった」に切り替えたら、持ち込みの答えは捨てる（見えない答えを送らない）。 */
+   0（テストは無かった）に切り替えたら、持ち込みの答えは捨てる（見えない答えを送らない）。 */
 function syncExamDetails() {
   const show = (v5Answers().exam || 0) > 0;
   els.examDetailsSection.classList.toggle('hidden', !show);
@@ -894,6 +1158,7 @@ function setTextbookPrice(i) {
 function resetModalForm() {
   els.formButtons.forEach(btn => btn.classList.remove('selected'));
   els.modalYearSelect.value = '';
+  els.yearNote.classList.add('hidden');
 
   els.v5Rows.innerHTML = '';
   els.v5MoreBtns.innerHTML = '';
@@ -917,6 +1182,7 @@ function restoreButtonGroup(groupId, value) {
 }
 
 function checkModalFormReady() {
+  subjectPicker.sync();
   const sel = id => document.querySelector(`#${id} .selected`);
 
   /* 設問3は出ている行すべてに答えが要る（足した行も含む）。テストに 1〜5 を
@@ -933,8 +1199,16 @@ function checkModalFormReady() {
   );
 }
 
+/* ✕・外側から閉じるとき。書きかけがあれば、消してよいか確かめる。 */
+function requestClose() {
+  if (formAnswers() !== openedAnswers
+      && !confirm('書きかけの内容は消えます。閉じますか？')) return;
+  closeModal();
+}
+
 function closeModal() {
   els.modal.classList.add('hidden');
+  subjectPicker.close();
   currentTarget = null;
 }
 
@@ -948,7 +1222,7 @@ function closeModal() {
    依存しない形で判定する ―― たまたま検索語が入っていて候補から外れて
    見える、という事故を避けるため。 */
 function isExtraCandidateForState(row) {
-  if (row.faculty !== 'common' && row.faculty !== state.faculty) return false;
+  if (!fitsFaculty(row)) return false;
   const terms = TERM_GROUPS[state.semester] || [];
   return terms.includes(row.term_group) || row.term_group === 'unknown';
 }
@@ -972,7 +1246,8 @@ function openCourseFromParam(row) {
   const key = slotToKey(row.slots[0]);
   if (!key) return false;   // 曜限の形式がここで解釈できない場合の保険（通常は来ない）
   const [day, period] = key.split('-').map(Number);
-  openEditor({ kind: 'slot', day, period });
+  openEditor({ kind: 'slot', day, period, courseId: row.id });
+  if (currentTarget.editing) return true;   // 追加ずみの科目。答えごと開いている
   els.modalSubjectSelect.value = row.id;
   if (els.modalSubjectSelect.value !== row.id) {
     // その枠の候補（getSubjects）に無かった＝学部や学期が合わない。
@@ -1049,6 +1324,20 @@ function handleSaveReview() {
     : EXTRA.find(r => r.id === subjectId);
   if (!subject) return;
 
+  /* 同じ科目が別のコマにも出る（「金3,金4,金5」など）。科目が自分の曜限を
+     持っているので、該当するマスをまとめて埋める。時間割外は鍵ひとつ。 */
+  const keys = slot
+    ? [...new Set(subject.slots.map(slotToKey).filter(Boolean))]
+    : [`x-${subject.id}`];
+
+  /* 埋めるマスに別の科目が入っていたら、置き換えてよいか確かめる
+     （いま開いて直している科目そのものは、本人が選び直したので聞かない）。 */
+  const replaced = [...new Set(keys.map(k => state.selectedSubjects[k])
+    .filter(s => s && s.id !== subject.id && s.id !== currentTarget.editing)
+    .map(s => `・${s.name}`))];
+  if (replaced.length
+      && !confirm(`同じコマに追加ずみの科目と置き換えます。よいですか？\n${replaced.join('\n')}`)) return;
+
   /* 設問3。5項目すべてに 0〜5 を入れて送る ―― 出さなかった行（シラバスに無く、
      足しもしなかった項目）は 0。GAS は 0 をそのまま書く（空欄にしない）。 */
   const answers = v5Answers();
@@ -1095,12 +1384,6 @@ function handleSaveReview() {
     comment: els.commentInput.value.trim(),
   };
 
-  /* 同じ科目が別のコマにも出る（「金3,金4,金5」など）。科目が自分の曜限を
-     持っているので、該当するマスをまとめて埋める。時間割外は鍵ひとつ。 */
-  const keys = slot
-    ? [...new Set(subject.slots.map(slotToKey).filter(Boolean))]
-    : [`x-${subject.id}`];
-
   keys.forEach(k => {
     /* GAS へ送る形は以前のまま（name / teacher）。列を変えない。 */
     state.selectedSubjects[k] = {
@@ -1114,6 +1397,8 @@ function handleSaveReview() {
   });
   refresh(keys);
 
+  lastYear = review.yearTaken;
+  saveDraft();
   checkSubmitReady();
   closeModal();
 }
@@ -1138,6 +1423,7 @@ function handleClearCell() {
       .filter(k => state.selectedSubjects[k].id === entry.id);
     gone.forEach(k => delete state.selectedSubjects[k]);
     refresh(gone);
+    saveDraft();
   }
 
   checkSubmitReady();
@@ -1149,6 +1435,7 @@ function checkSubmitReady() {
   const hasSelection = Object.keys(state.selectedSubjects).length > 0;
   const hasStudentInfo = els.gradeSelect.value !== '' && els.semesterSelect.value !== '';
   els.submitBtn.disabled = !(hasSelection && hasStudentInfo);
+  renderSubmitNote();
 }
 
 /* ══ 送信 ══════════════════════════════════════════ */
@@ -1158,6 +1445,12 @@ async function handleSubmit() {
   els.submitBtn.disabled = true;
   els.submitBtn.textContent = '送信中...';
 
+  /* 待っている間に学期・学部を変えたり科目を足したりできるので、送るものをここで控える。 */
+  const { semester, faculty, department } = state;
+  const sent = { ...state.selectedSubjects };
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), SUBMIT_TIMEOUT_MS);
+
   /* 鍵の名前は以前のまま。スプレッドシートの列がこれに繋がっている。
      faculty / department だけ、内部キーではなく表示名を入れている
      （学部の一覧が要件表ベースに変わったので、以前の 'let' 等はもう無い）。 */
@@ -1166,8 +1459,8 @@ async function handleSubmit() {
     semester: els.semesterSelect.value,
     faculty: facultyLabel(),
     department: departmentLabel(),
-    selections: Object.keys(state.selectedSubjects).map(key => {
-      const item = state.selectedSubjects[key];
+    selections: Object.keys(sent).map(key => {
+      const item = sent[key];
       /* 時間割に無い科目には曜日も時限も無い。数字をでっち上げず、
          KOAN の原文（「他」「土3」）を day に入れ、period は null で送る。
          ingest_reviews.py が読むのは科目コードなので、取り込みには影響しない。 */
@@ -1184,6 +1477,7 @@ async function handleSubmit() {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify(payload),
+      signal: abort.signal,
     });
     const result = await response.json();
 
@@ -1191,25 +1485,28 @@ async function handleSubmit() {
       showToast();
 
       const submitted = JSON.parse(localStorage.getItem('osaka_u_submitted') || '{}');
-      Object.keys(state.selectedSubjects).forEach(key => {
-        submitted[`${state.semester}-${key}`] = {
-          ...state.selectedSubjects[key],
-          faculty: state.faculty,
-          department: state.department,
-        };
+      Object.keys(sent).forEach(key => {
+        submitted[`${semester}-${key}`] = { ...sent[key], faculty, department };
+        /* 待っている間に書き直した科目は、まだ送っていないので残す。 */
+        if (state.drafts[semester][key] === sent[key]) delete state.drafts[semester][key];
       });
+      saveDraft();
       localStorage.setItem('osaka_u_submitted', JSON.stringify(submitted));
 
-      state.selectedSubjects = {};
       generateTimetable();
       renderExtraSelect();
       renderExtraList();
     } else {
-      alert('送信に失敗しました: ' + (result.message || '不明なエラー'));
+      console.error('submit failed', result.message);   // 内部の符号なので画面には出さない
+      alert('送信できませんでした。追加した科目は残っています。少し時間をおいて、もう一度送信してください。');
     }
   } catch (error) {
     console.error('Error submitting survey:', error);
-    alert('通信エラーが発生しました。ネットワーク接続を確認してください。');
+    alert(error.name === 'AbortError'
+      ? '時間がかかっているため、送信できたか確かめられませんでした。追加した科目は残っています。少し時間をおいて、もう一度送信してください。'
+      : '通信エラーが発生しました。追加した科目は残っています。ネットワーク接続を確認して、もう一度送信してください。');
+  } finally {
+    clearTimeout(timer);
   }
 
   els.submitBtn.textContent = originalText;
@@ -1223,14 +1520,20 @@ function showToast() {
 
 /* ══ アプリの起動 ═══════════════════════════════════ */
 
-document.addEventListener('DOMContentLoaded', async () => {
+async function start() {
+  els.loadNote.textContent = '科目データを読み込んでいます…';
+  els.loadRetry.classList.add('hidden');
   try {
     await boot();
   } catch (e) {
     console.error(e);
-    els.loadNote.textContent = '科目データを読み込めませんでした。時間をおいて開き直してください。';
+    els.loadNote.textContent = '科目データを読み込めませんでした。通信状況を確認してください。';
+    els.loadRetry.classList.remove('hidden');
     return;
   }
-  els.loadNote.hidden = true;
+  els.loadBox.hidden = true;
   init();
-});
+}
+
+els.loadRetry.addEventListener('click', start);
+document.addEventListener('DOMContentLoaded', start);

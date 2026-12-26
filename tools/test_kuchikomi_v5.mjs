@@ -3,8 +3,8 @@
  *   node tools/test_kuchikomi_v5.mjs http://localhost:8150
  *
  * 合格条件（設計: docs/superpowers/specs/2026-10-13-futan-rank-design.md §3）:
- *   1. シラバスの内訳にある項目だけが行になり、見出しに「（シラバス：成績の70%）」が付く
- *   2. 残りの項目は「シラバスに無いけど、実際にはあったもの」から足せる
+ *   1. シラバスの内訳にある項目だけが行になる。小さい説明は行ごとに付けない（2026-12-26）
+ *   2. 残りの項目は「ほかにあったもの」から足せる
  *   3. 出ている行すべてに答えるまで保存できない。テストに 1〜5 を付けたら持ち込みも必須
  *   4. テストを「実際はなかった」にすると持ち込みの質問が引っ込む
  *   5. 送信データは form_v:5 と、5項目すべてに 0〜5 が入った items。古い設問の鍵は送らない
@@ -60,7 +60,8 @@ await p.route("**/api/kuchikomi", async (route) => {
 
 let s = await state(p);
 check(JSON.stringify(s.rows) === '["exam","quiz"]', `[1] 行が exam・quiz でない: ${s.rows}`);
-check(s.labels[0].includes("（シラバス：成績の70%）"), `[1] テストの見出しに割合が無い: ${s.labels[0]}`);
+check(s.labels[0] === "テスト", `[1] テストの見出し: ${s.labels[0]}`);
+check(await p.locator(".v5Row .kkHint, .v5Row .kkSub").count() === 0, "[1] 行ごとの説明が残っている");
 check(JSON.stringify(s.more) === '["report","attendance","presentation"]', `[2] 足せる項目: ${s.more}`);
 
 await p.selectOption("#modal-year-select", { index: 1 });

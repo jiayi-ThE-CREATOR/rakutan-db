@@ -63,14 +63,17 @@
     <p>KOAN のシラバスには載っていない「実際どうだったか」を集めています。選択式で、1科目あたり1分ほど。<b>登録もログインもしなくていい。</b></p>
   </section>
 
-  <div class="note" id="load-note">科目データを読み込み中…</div>
+  <!-- 科目データ（約2MB）の読み込み中と失敗の知らせ。app.css の .note は恒久非表示なので使わない。 -->
+  <div class="kkParamNote kkLoad" id="load-box">
+    <span id="load-note" role="status">科目データを読み込んでいます…</span>
+    <button type="button" id="load-retry" class="secondary-btn hidden">もう一度読み込む</button>
+  </div>
 
   <section class="kkStep">
     <h3><span class="kkNum">1</span>あなたのこと</h3>
     <!-- ✎／「この科目の口コミを書く」（一覧の /kuchikomi?c=<id>）で来たが、
          学期・学部がまだ分からず自動選択できないときの案内。kuchikomi.js が出し入れする。
-         app.css の .note は2026-08-26 に恒久非表示にされているので、同じクラスは使わない
-         （#load-note が display:none のまま動いているのはその名残。ここは実際に見せる必要がある）。 -->
+         app.css の .note は2026-08-26 に恒久非表示にされているので、同じクラスは使わない。 -->
     <p class="kkParamNote hidden" id="course-param-note"></p>
     <div class="kkFields">
       <div class="input-group">
@@ -139,7 +142,7 @@
     <p class="kkLead">集中講義や土曜開講など、時間割のマスに置けない科目です。受けたものがあれば、ここから選んでください。<b>無ければ飛ばして構いません。</b></p>
 
     <div class="kkExtra">
-      <input type="search" id="extra-search" placeholder="科目名・教員名・時間割コードでしぼりこむ" autocomplete="off">
+      <input type="search" id="extra-search" placeholder="科目名・教員名・コードで探す" autocomplete="off">
       <select id="extra-select">
         <!-- kuchikomi.js が生成 -->
       </select>
@@ -154,7 +157,7 @@
 
   <div id="submit-area" class="action-area hidden">
     <button id="submit-survey" class="primary-btn" disabled>アンケートを送信する</button>
-    <p class="fine">時間割で選んだ科目と、上で選んだ科目をまとめて送ります。何科目でも構いません。</p>
+    <p class="fine" id="submit-note"><!-- kuchikomi.js の renderSubmitNote が入れる --></p>
   </div>
 
 </div>
@@ -279,7 +282,7 @@
         <label>1 どの科目？ <span class="required">*</span></label>
         <!-- 同じ曜限に科目が何件も出ることがあるため、③の時間割に無い科目
              （extra-search / extra-select）と同じ「検索で絞り込む」仕組みをここにも置く。 -->
-        <input type="search" id="modal-subject-search" class="modal-subject-search hidden" placeholder="科目名・教員名・時間割コードでしぼりこむ" autocomplete="off">
+        <input type="search" id="modal-subject-search" class="modal-subject-search hidden" placeholder="科目名・教員名・コードで探す" autocomplete="off">
         <select id="modal-subject-select" class="full-width-select" required>
           <!-- kuchikomi.js が生成 -->
         </select>
@@ -297,6 +300,7 @@
                  べた書きに戻すと、年が変わったとき片方だけ古くなり、
                  上で選んだ年がモーダルの選択肢に無い、という状態になる。 -->
           </select>
+          <p class="kkHint hidden" id="year-note">前の科目と同じ年度です。違うときは選び直してください</p>
         </div>
 
         <!-- 3 項目ごとの重さ（form v5・2026-10-14）。行は kuchikomi.js が科目の
@@ -304,15 +308,15 @@
              無い項目は下の折りたたみから足す。設計: docs/superpowers/specs/2026-10-13-futan-rank-design.md -->
         <div class="form-section" id="v5-section">
           <label>3 それぞれ、どれくらい大変だった？ <span class="required">*</span></label>
-          <p class="kkHint">1 ほぼ負担なし／2 軽い／3 ふつう／4 重め／5 かなり大変</p>
+          <p class="kkHint">1＝楽　5＝大変</p>
           <div id="v5-rows"></div>
           <div id="v5-more" class="kkFollow hidden">
-            <p class="kkHint"><b>シラバスに無いけど、実際にはあったもの</b>（押すと行が増えます）</p>
+            <p class="kkHint"><b>ほかにあったもの</b></p>
             <div class="button-group kkChips" id="v5-more-btns"></div>
           </div>
         </div>
 
-        <!-- テストの行に 1〜5 を付けたときだけ出す（「実際はなかった」なら聞かない）。 -->
+        <!-- テストの行に 1〜5 を付けたときだけ出す（「テストは無かった」なら聞かない）。 -->
         <div id="exam-details-section" class="kkFollow hidden">
           <div class="form-section">
             <label>テストの持ち込みは？ <span class="required">*</span></label>
@@ -393,7 +397,7 @@
     </div>
     <div class="modal-footer">
       <button id="clear-cell-btn" class="secondary-btn hidden">選択と口コミを解除</button>
-      <button id="save-review-btn" class="primary-btn" disabled>保存する</button>
+      <button id="save-review-btn" class="primary-btn" disabled>この科目を追加</button>
     </div>
   </div>
 </div>
