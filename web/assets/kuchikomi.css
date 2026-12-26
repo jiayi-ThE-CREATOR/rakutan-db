@@ -189,7 +189,14 @@ select:focus-visible,input:focus-visible,button:focus-visible{
 
 .form-section{margin-top:var(--sp-4)}
 .form-section:first-child{margin-top:0}
-.form-section label{display:block;margin-bottom:7px;font-size:13.5px;color:var(--soft)}
+/* モーダルの文字は3段。設問（17px 太字）＞ 項目・追加の質問（15px 太字）＞ 選択肢と補足（細字）。
+   以前は全部 13px 前後の細字で、どこが設問か見分けられなかった（2026-12-26 wang 指摘）。 */
+.form-section label{display:block;margin-bottom:var(--sp-2);font-size:var(--fs-base);
+  font-weight:700;color:var(--ink);line-height:1.4}
+.modal-body>.form-section>label,.review-questions>.form-section>label{font-size:var(--fs-lg)}
+.form-section label .kkSub{font-weight:400}
+.review-questions,.review-questions>.form-section+.form-section,
+.review-questions>.kkFollow+.form-section{margin-top:var(--sp-6)}
 /* 一言の欄の注意書き（README 5章 禁止事項2）。.modal-desc と同じ大きさ・色で、
    禁止と公開の2点だけ太字にする。赤にはしない ―― 書く前に読む説明であって、
    エラーではないため。 */
