@@ -127,7 +127,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 /* 店舗切替（見出し直上の水平タブ） */
 .shBranchBar{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;margin-bottom:0}
 .shBranchBtn{flex:none;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);
-  padding:10px 18px 9px;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;white-space:nowrap;
+  min-height:44px;padding:10px 18px 9px;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;white-space:nowrap;
   transition:color .15s ease,border-color .15s ease}
 .shBranchBtn:hover{color:var(--ink)}
 .shBranchBtn.on{color:var(--ink);border-bottom-color:var(--ink)}
@@ -175,10 +175,9 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shTags li:not(:last-child)::after{content:"／";margin:0 7px;color:var(--rule)}
 
 /* ページ内ジャンプ */
-.shQuickNav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--rule-soft);list-style:none}
-.shQuickNav a{font-size:var(--fs-sm);font-weight:700;color:var(--ink);text-decoration:none;
-  padding:2px 0;border-bottom:1px solid transparent}
-.shQuickNav a:hover{color:var(--brand-text);border-bottom-color:var(--brand)}
+.shQuickNav{display:flex;flex-wrap:wrap;gap:0 20px;margin:18px 0 0;padding:4px 0 0;border-top:1px solid var(--rule-soft);list-style:none}
+.shQuickNav a{display:flex;align-items:center;min-height:44px;font-size:var(--fs-sm);font-weight:700;color:var(--ink);text-decoration:none}
+.shQuickNav a:hover{color:var(--brand-text);text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:5px}
 
 /* ── 時間帯別おすすめセット ── */
 .shRecMeta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:3px;font-size:var(--fs-xs);color:var(--muted)}
@@ -187,7 +186,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shRecStatus.open{color:var(--brand-text)}
 .shPeriodSwitch{display:inline-flex;align-items:center;gap:14px;flex:none;align-self:flex-end}
 .shPeriodBtn{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);
-  font:inherit;font-size:var(--fs-sm);font-weight:700;padding:2px 2px 4px;cursor:pointer;white-space:nowrap}
+  font:inherit;font-size:var(--fs-sm);font-weight:700;min-height:44px;padding:2px 4px 4px;cursor:pointer;white-space:nowrap}
 .shPeriodBtn:hover{color:var(--ink)}
 .shPeriodBtn.on{color:var(--ink);border-bottom-color:var(--brand)}
 .shPeriodBtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -200,6 +199,10 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shRecNameBar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;
   padding:8px 0 6px;border-bottom:1px solid var(--rule-soft)}
 .shRecName{font-size:var(--fs-base);font-weight:700;line-height:1.4;color:var(--ink);font-feature-settings:"palt" 1}
+.shRecPrice{flex:none;margin-left:auto;font-family:var(--data);font-size:var(--fs-sm);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.shRecDesc{padding-top:6px;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
+/* 写真がまだ無いセットは、灰色の仮画像を出さずに 1 行ぶち抜きの文字だけで見せる */
+.shRecBtn.noPhoto{grid-column:1 / -1}
 .shRecArrow{flex:none;font-size:15px;color:var(--muted);line-height:1}
 .shRecBtn:hover .shRecMedia img,.shRecBtn:focus-visible .shRecMedia img{transform:scale(1.03)}
 .shRecBtn:hover .shRecName,.shRecBtn:focus-visible .shRecName{color:var(--brand-text);text-decoration:underline;text-underline-offset:3px}
@@ -207,8 +210,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shRecBtn:active{opacity:.78}
 .shRecBtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
-/* ── クーポン（4枚グリッド・余計な説明なし） ── */
-.cpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+/* ── ラクハン限定（店名のすぐ下・画像カード） ── */
 .cp{display:flex;flex-direction:column;height:100%;background:var(--card);
   border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;
   transition:border-color .15s ease}
@@ -216,13 +218,11 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .cpImgBtn{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:0;
   border:0;background:var(--paper);cursor:pointer}
 .cpImgBtn img,.cpImgBtn picture{display:block;width:100%;height:auto}
-.cp.cpFeatured{grid-column:1 / -1}
-/* ラクハン限定とお店のクーポンを分ける小見出し。限定は枠で囲って目立たせる */
-.cpBlock+.cpBlock{margin-top:32px}
+/* 限定は枠で囲って目立たせる */
 .cpSub{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin:0 0 14px}
-.shSec .cpSub h3{margin:0;font-size:var(--fs-lg);font-weight:800;line-height:1.4;color:var(--ink)}
+.shSec .cpSub h3{margin:0;padding:0;border:0;font-size:var(--fs-lg);font-weight:800;line-height:1.4}
 .cpSub p{margin:0;font-size:var(--fs-xs);color:var(--muted)}
-.cpLimitedBlock{padding:16px 18px 20px;background:var(--brand-soft);border:1px solid var(--brand-line);
+.cpLimitedBlock{margin:18px 0 20px;padding:16px 18px 20px;background:var(--brand-soft);border:1px solid var(--brand-line);
   border-top:3px solid var(--brand);border-radius:var(--r-sm)}
 .shSec .cpLimitedBlock .cpSub h3{color:var(--brand-text)}
 .cpImgBtn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
@@ -232,14 +232,21 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .cpUse:hover{background:var(--brand-hov)}
 .cpUse:active{opacity:.88}
 .cpUse:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* ── お店のクーポン（文字だけの行。画像は提示画面で出す） ── */
+.cpRows{margin:-8px 0 0;padding:0;list-style:none}
+.cpRow{display:grid;grid-template-columns:8.6em minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.cpVal{font-size:20px;font-weight:800;line-height:1.25;color:var(--brand-text);font-feature-settings:"palt" 1}
+.cpWhen{font-size:var(--fs-base);font-weight:700;line-height:1.45;color:var(--ink)}
+.cpCond{margin-top:2px;font-size:var(--fs-xs);line-height:1.6;color:var(--muted)}
+.cpRow .cpUse{width:auto;min-width:72px;min-height:44px;padding:8px 18px;border-top:0;border-radius:var(--r-sm)}
 .shCount{font-size:var(--fs-xs);color:var(--muted);margin:14px 0 0;line-height:1.6;font-variant-numeric:tabular-nums}
 .shCount b{color:var(--soft);font-weight:700}
 
 /* ── メニュー（枠線なしの写真＋文字グリッド） ── */
-.shJump{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:0;list-style:none}
-.shJump a{display:block;font-size:var(--fs-sm);text-decoration:none;color:var(--soft);font-weight:700;
-  padding:2px 0;border-bottom:1px solid var(--rule)}
-.shJump a:hover{color:var(--brand-text);border-bottom-color:var(--brand)}
+.shJump{display:flex;flex-wrap:wrap;gap:0 18px;margin:-8px 0 6px;padding:0;list-style:none}
+.shJump a{display:flex;align-items:center;min-height:44px;font-size:var(--fs-sm);font-weight:700;color:var(--soft);
+  text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+.shJump a:hover{color:var(--brand-text);text-decoration-color:var(--brand)}
 .shMenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 16px;margin:0;padding:0;list-style:none}
 .shItem{display:flex}
 .shItemBtn{display:flex;flex-direction:column;width:100%;padding:0;border:0;background:transparent;
@@ -249,21 +256,27 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shItemBtn .b{padding:8px 0 0;display:flex;flex-direction:column;gap:2px;flex:1;width:100%}
 .shItemBtn .n{font-weight:700;font-size:var(--fs-sm);line-height:1.45;color:var(--ink)}
 .shItemBtn .d{font-size:var(--fs-xs);color:var(--muted);line-height:1.5;margin-top:2px}
-.shItemBtn .dNote{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;white-space:pre-line}
 .shItemBtn .p{margin-top:auto;padding-top:5px;font-weight:700;font-family:var(--data);
   color:var(--ink);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.shItem.noPhoto .p{margin-top:0}
 .shPop{font-size:10.5px;font-weight:700;color:var(--brand-text);margin-left:5px;white-space:nowrap}
 .shItemBtn:hover img,.shItemBtn:focus-visible img{transform:scale(1.03)}
 .shItemBtn:hover .n,.shItemBtn:focus-visible .n{color:var(--brand-text);text-decoration:underline;text-underline-offset:2px}
 .shItemBtn:active{opacity:.78}
 .shItemBtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
+/* ランチセット共通のナン／ライス。各カードには繰り返さず、ここで 1 回だけ */
+.shChoice{margin:20px 0 0;padding:14px 16px;background:var(--paper);border-radius:var(--r-xs);font-size:var(--fs-xs);line-height:1.6;color:var(--soft)}
+.shChoice b{display:block;font-size:var(--fs-sm);color:var(--ink)}
+.shChoice ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 20px;margin:6px 0 0;padding-left:1.5em}
+.shChoice p{margin:10px 0 0;font-weight:700;color:var(--ink)}
+
 /* ── 店舗情報 ── */
 .shInfo{display:grid;grid-template-columns:6.5em 1fr;gap:0;margin:0;font-size:var(--fs-sm);border-top:1px solid var(--rule)}
 .shInfo dt,.shInfo dd{margin:0;padding:11px 0;border-bottom:1px solid var(--rule)}
 .shInfo dt{color:var(--muted);font-weight:400;padding-right:12px}
 .shInfo dd{color:var(--ink);overflow-wrap:anywhere;line-height:1.6}
-.shInfo a{color:var(--brand-text);text-underline-offset:3px}
+.shInfo a{display:inline-flex;align-items:center;min-height:44px;margin:-11px 0;color:var(--brand-text);text-underline-offset:3px}
 .shQr{display:flex;align-items:center;gap:14px;margin-top:20px}
 .shQrBtn{padding:0;border:0;background:transparent;cursor:pointer;flex:none;line-height:0;border-radius:var(--r-xs)}
 .shQrBtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -271,11 +284,11 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shQrBtn:hover img{border-color:var(--ink)}
 .shQrTxt{font-size:var(--fs-sm);line-height:1.55;color:var(--soft)}
 .shQrTxt b{display:block;color:var(--ink);font-size:var(--fs-sm);margin-bottom:2px}
-.shQrTxt a{color:var(--brand-text);text-underline-offset:3px}
+.shQrTxt a{display:flex;align-items:center;width:fit-content;min-height:44px;margin:-8px 0;color:var(--brand-text);text-underline-offset:3px}
 .shQrHint{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:2px}
 .shMap{width:100%;height:260px;border:1px solid var(--rule);border-radius:var(--r-xs);margin-top:20px;background:var(--dim);display:block}
-.shMapLink{margin:8px 0 0;font-size:var(--fs-xs)}
-.shMapLink a{color:var(--brand-text);text-underline-offset:3px}
+.shMapLink{margin:0;font-size:var(--fs-sm)}
+.shMapLink a{display:inline-flex;align-items:center;min-height:44px;color:var(--brand-text);text-underline-offset:3px}
 .shSmall{font-size:var(--fs-xs);color:var(--muted);margin:18px 0 0;line-height:1.6}
 
 /* ── クーポン提示モーダル ── */
@@ -286,7 +299,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .tkHead{display:flex;align-items:center;gap:10px;background:var(--brand-ground);color:var(--on-dark);padding:8px 8px 8px 14px}
 .tkHead svg{width:16px;height:18px;flex:none}
 .tkHead b{font-size:var(--fs-sm);letter-spacing:.02em}
-.tkX{margin-left:auto;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;
+.tkX{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;
   color:var(--on-dark);font-size:24px;line-height:1;cursor:pointer}
 .tkImgWrap{position:relative;background:var(--paper);border-bottom:1px solid var(--rule)}
 .tkImg{width:100%;height:auto;max-height:52vh;object-fit:contain;display:block}
@@ -338,7 +351,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .lbDetailText{margin:0;font-size:var(--fs-sm);color:var(--ink);line-height:1.6}
 .lbNote{margin:0;font-size:var(--fs-xs);color:var(--muted);line-height:1.55;white-space:pre-line}
 .lbClose{flex:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;
-  font-size:var(--fs-sm);font-weight:700;padding:6px 14px;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap}
+  font-size:var(--fs-sm);font-weight:700;min-height:44px;padding:6px 16px;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap}
 .lbClose:hover{border-color:var(--ink)}
 
 /* ── QRコード拡大モーダル ── */
@@ -350,7 +363,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .qrImgWrap img{display:block;width:100%;height:auto;max-width:300px;margin:0 auto}
 .qrLink{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--brand-text);text-underline-offset:3px;margin-bottom:14px}
 .qrClose{border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;
-  font-size:var(--fs-sm);font-weight:700;padding:8px 20px;border-radius:var(--r-sm);cursor:pointer;width:100%}
+  font-size:var(--fs-sm);font-weight:700;min-height:44px;padding:8px 20px;border-radius:var(--r-sm);cursor:pointer;width:100%}
 .qrClose:hover{border-color:var(--ink)}
 
 /* ── フッタ（ラクハン共通） ── */
@@ -381,8 +394,9 @@ footer .who b{color:var(--soft)}
   .shLogo{font-size:24px}
   .shRecGrid{gap:16px 12px}
   .shRecName{font-size:var(--fs-sm)}
-  .cpGrid{grid-template-columns:1fr;gap:18px}
-  .cpLimitedBlock{padding:14px 12px 16px}
+  .cpLimitedBlock{margin:14px 0 18px;padding:14px 12px 12px}
+  .cpRow{grid-template-columns:minmax(0,1fr) auto}
+  .cpRow .cpUse{grid-column:2;grid-row:1 / 3}
   .shMenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   .shInfo{grid-template-columns:5.5em 1fr}
   .shInfo dt,.shInfo dd{padding:9px 0}
@@ -398,15 +412,15 @@ footer .who b{color:var(--soft)}
 </header>
 
 <nav class="shSub" id="shSub" aria-label="今後のステップの中のページ">
-  <a href="グルメ紹介_一覧_mock.html" aria-current="page">グルメ紹介</a>
+  <a href="index.html" aria-current="page">グルメ紹介</a>
 </nav>
 
 <div class="wrap">
 <main class="shPage">
   <p class="shCrumb">
     <a href="#">今後のステップ</a> ›
-    <a href="グルメ紹介_一覧_mock.html">グルメ紹介</a> ›
-    <a id="crumbCampus" href="グルメ紹介_一覧_mock.html?campus=minoh">箕面キャンパス周辺</a> › インド料理
+    <a href="index.html">グルメ紹介</a> ›
+    <a id="crumbCampus" href="index.html?campus=minoh">箕面キャンパス周辺</a> › インド料理
   </p>
 
   <!-- 店舗切替タブ -->
@@ -422,6 +436,13 @@ footer .who b{color:var(--soft)}
       <div class="shGallery" id="shopGallery"></div>
       <span class="shPartner">ラクハン パートナー店</span>
       <h2 class="shName" id="shopName"></h2>
+      <div class="cpLimitedBlock" id="m-limited">
+        <div class="cpSub">
+          <h3>ラクハン限定 学生スペシャルセット 990円</h3>
+          <p>お店がラクハン用に用意した、ここだけのセットです</p>
+        </div>
+        <div id="cpLimited"></div>
+      </div>
       <p class="shCatch" id="shopCatch"></p>
       <ul class="shTags" id="shopTags"></ul>
       <ul class="shQuickNav" aria-label="ページ内移動">
@@ -450,26 +471,13 @@ footer .who b{color:var(--soft)}
       <div class="shRecGrid" id="recGrid"></div>
     </section>
 
-    <!-- クーポン（ラクハン限定＋お店のクーポン4枚） -->
+    <!-- お店のクーポン（ラクハン限定は店名の直下 #m-limited） -->
     <section class="shSec" id="m-coupons">
       <div class="shSecHead">
-        <h2>クーポン</h2>
-        <span class="shSecHeadNote">押すと提示画面が開きます</span>
+        <h2>お店のクーポン</h2>
+        <span class="shSecHeadNote">お店のチラシと同じクーポンです</span>
       </div>
-      <div class="cpBlock cpLimitedBlock">
-        <div class="cpSub">
-          <h3>ラクハン限定</h3>
-          <p>お店がラクハン用に用意した、ここだけのセットです</p>
-        </div>
-        <div class="cpGrid" id="cpLimited"></div>
-      </div>
-      <div class="cpBlock">
-        <div class="cpSub">
-          <h3>お店のクーポン</h3>
-          <p>お店のチラシと同じクーポンです</p>
-        </div>
-        <div class="cpGrid" id="cpList"></div>
-      </div>
+      <ul class="cpRows" id="cpList"></ul>
       <p class="shCount">「使う」が押された回数：<b id="cntOpen">0</b> 回 ／ 「使用済み」になった回数：<b id="cnt">0</b> 回（ラクハンで集計し、毎月お店へご報告します）</p>
     </section>
 
@@ -548,7 +556,7 @@ footer .who b{color:var(--soft)}
 <!-- セット・メニュー詳細モーダル -->
 <div class="lbModal" id="lbModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
   <div class="lbBox">
-    <div class="lbImgWrap">
+    <div class="lbImgWrap" id="lbImgWrap">
       <img id="lbImg" src="" alt="">
     </div>
     <div class="lbBody">
@@ -590,26 +598,16 @@ footer .who b{color:var(--soft)}
 const $ = id => document.getElementById(id);
 const escAttr = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// 写真未登録メニュー用の控えめな仮画像
-const mkPlaceholder = title =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
-      <rect width="600" height="450" fill="#efede8"/>
-      <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#5e5951">${title}</text>
-      <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#8b857b">写真準備中</text>
-    </svg>`
-  )}`;
-
-// クーポン（内容は画像内にあるため説明文は足さない。画像の元は tools/gourmet_coupons/）
-// limited: true は「ラクハン限定」の枠へ、それ以外は「お店のクーポン」へ。
-// imgWide があるものは PC（641px〜）で横長を出し、2 列ぶち抜きにする。提示画面は常に img
+// クーポン（画像の元は tools/gourmet_coupons/。提示画面は常に img を出す）
+// limited: true は店名直下の「ラクハン限定」へ画像で（imgWide は 641px〜 の横長）。
+// それ以外は「お店のクーポン」へ文字の行で出す。value / when / cond は画像と同じ内容にそろえること
 const COUPONS = [
   { id: "limited", limited: true, img: "images/coupon_limited_tall.jpg", imgWide: "images/coupon_limited_wide.jpg",
     alt: "ラクハン限定 学生スペシャルセット 990円（税込・通常1,250円）：ナン1枚、カレー1品（チキンまたは日替わり）、サラダ（タンドリーチキン2pcs）、スープ1杯、ドリンク1杯" },
-  { id: "oneservice", img: "images/coupon_oneservice.jpg", alt: "ディナータイム ソフトドリンクまたはデザート1個サービス（グループ利用OK・現金のみ）" },
-  { id: "50off", img: "images/coupon_50off.jpg", alt: "ランチタイム 50円OFF（グループ利用OK・現金のみ）" },
-  { id: "10off", img: "images/coupon_10off.jpg", alt: "学生限定 オールタイム10%OFF（グループ利用OK・現金のみ）" },
-  { id: "100off", img: "images/coupon_100off.jpg", alt: "食べ飲み放題コース 100円OFF（現金のみ・他サービスとの併用不可）" }
+  { id: "oneservice", value: "1個サービス", when: "ディナータイム", cond: "ソフトドリンク or デザート。グループ利用OK・現金のみ", img: "images/coupon_oneservice.jpg", alt: "ディナータイム ソフトドリンクまたはデザート1個サービス（グループ利用OK・現金のみ）" },
+  { id: "50off", value: "50円OFF", when: "ランチタイム", cond: "グループ利用OK・現金のみ", img: "images/coupon_50off.jpg", alt: "ランチタイム 50円OFF（グループ利用OK・現金のみ）" },
+  { id: "10off", value: "10%OFF", when: "学生限定 オールタイム", cond: "グループ利用OK・現金のみ", img: "images/coupon_10off.jpg", alt: "学生限定 オールタイム10%OFF（グループ利用OK・現金のみ）" },
+  { id: "100off", value: "100円OFF", when: "食べ飲み放題コース", cond: "120分・全43種／お1人様 3,900円。現金のみ・他サービスとの併用不可", img: "images/coupon_100off.jpg", alt: "食べ飲み放題コース 100円OFF（現金のみ・他サービスとの併用不可）" }
 ];
 
 // 3店舗データ
@@ -632,8 +630,8 @@ const SHOPS = {
     ],
     photos: [
       { src: "images/minoh_1.jpg", alt: "DIP RASNA 箕面船場東店の料理" },
-      { src: "images/minoh_2.jpg", alt: "DIP RASNA 箕面船場東店の外観" },
-      { src: "images/minoh_3.jpg", alt: "当店自慢のカレー" }
+      { src: "images/minoh_2.jpg", alt: "ナンとカレー、サラダ、ドリンクのセット" },
+      { src: "images/minoh_3.jpg", alt: "DIP RASNA 箕面船場東店の外観" }
     ],
     info: [
       ["住所", "大阪府箕面市船場東2-5-47 COM3号館 1F"],
@@ -667,7 +665,7 @@ const SHOPS = {
     photos: [
       { src: "images/minoh_1.jpg", alt: "DIP RASNA 柴原店の料理" },
       { src: "images/shibahara_1.jpg", alt: "DIP RASNA 柴原店の外観" },
-      { src: "images/minoh_2.jpg", alt: "チーズナンとカレー" }
+      { src: "images/minoh_2.jpg", alt: "ナンとカレー、サラダ、ドリンクのセット" }
     ],
     info: [
       ["住所", "大阪府豊中市柴原町2-3-15 1F"],
@@ -700,7 +698,7 @@ const SHOPS = {
     photos: [
       { src: "images/minoh_1.jpg", alt: "DIP RASNA 箕面小野原店の料理" },
       { src: "images/onohara_1.jpg", alt: "DIP RASNA 箕面小野原店の外観" },
-      { src: "images/minoh_2.jpg", alt: "食べ放題コース料理" }
+      { src: "images/minoh_2.jpg", alt: "ナンとカレー、サラダ、ドリンクのセット" }
     ],
     info: [
       ["住所", "大阪府箕面市小野原東3-13-30 ODAビル 1F"],
@@ -729,7 +727,7 @@ const LUNCH_SETS = [
     img: "images/lunch_food.jpg",
     detailImg: "images/lunch.jpg",
     price: "900円",
-    desc: "チキンカレーまたは日替わりカレー・サラダ・ナン／ライス（下記から選択可）",
+    desc: "チキンカレーまたは日替わりカレー・サラダ・ナン／ライス",
     details: ["チキンカレー or 日替わりカレー", "サラダ"],
     toppings: "",
     note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
@@ -740,7 +738,7 @@ const LUNCH_SETS = [
     img: "images/Alunch_food.jpg",
     detailImg: "images/Alunch.jpg",
     price: "1,000円",
-    desc: "日替わりカレー2種・サラダ・ソフトドリンク・ナン／ライス（下記から選択可）",
+    desc: "日替わりカレー2種・サラダ・ソフトドリンク・ナン／ライス",
     details: ["日替わりカレー2種", "サラダ", "ソフトドリンク"],
     toppings: "",
     note: `${NAAN_RICE_CHOICES}\n${NAAN_RICE_EXTRA}`
@@ -751,7 +749,7 @@ const LUNCH_SETS = [
     img: "images/Blunch_food.jpg",
     detailImg: "images/Blunch.jpg",
     price: "1,250円",
-    desc: "日替わりカレー2種・チキンサラダ・ソフトドリンク・ナン／ライス（下記から選択可）",
+    desc: "日替わりカレー2種・チキンサラダ・ソフトドリンク・ナン／ライス",
     details: [
       "日替わりカレー2種",
       "チキンサラダ",
@@ -767,7 +765,7 @@ const LUNCH_SETS = [
     img: "images/Clunch_food.jpg",
     detailImg: "images/Clunch.jpg",
     price: "1,600円",
-    desc: "日替わりカレー2種とチキンカレー・チキンティッカ・サラダ・デザート・ソフトドリンク・ナン／ライス（下記から選択可）",
+    desc: "日替わりカレー2種とチキンカレー・チキンティッカ・サラダ・デザート・ソフトドリンク・ナン／ライス",
     details: [
       "日替わりカレー2種とチキンカレー",
       "チキンティッカ",
@@ -781,12 +779,12 @@ const LUNCH_SETS = [
   }
 ];
 
-// ディナーセット（実写真・詳細画像ができたら img / detailImg を差し替えてください）
+// ディナーセット（実写真・詳細画像ができたら img / detailImg に入れてください。img が空の間は文字だけで出ます）
 const DINNER_SETS = [
   {
     id: "dinner-set",
     name: "ディナーセット",
-    img: mkPlaceholder("ディナーセット"),
+    img: "",
     detailImg: "",
     price: "2,150円",
     desc: "カレー・ナン・タンドリー料理が揃う満足セット",
@@ -816,7 +814,20 @@ const MENU_CATEGORIES = [
     title: "ランチ（11:00〜15:00）",
     items: [
       ...LUNCH_SETS
-    ]
+    ],
+    // NAAN_RICE_CHOICES / NAAN_RICE_EXTRA と同じ内容。カードには繰り返さず、一覧の下に 1 回だけ出す
+    footer: `
+      <div class="shChoice">
+        <b>ナン／ライスは 1〜5 から選べます</b>
+        <ol>
+          <li>プレーンナン</li><li>ライス</li><li>サフランライス</li>
+          <li>ハーフプレーンナン&amp;ハーフライス</li><li>ハーフプレーンナン&amp;ハーフサフランライス</li>
+        </ol>
+        <p>＋200円で 6〜8 も選べます（Cランチセットは対象外）</p>
+        <ol start="6">
+          <li>チーズナン</li><li>ハーフチーズナン&amp;ハーフライス</li><li>ハーフチーズナン&amp;ハーフサフランライス</li>
+        </ol>
+      </div>`
   },
   {
     id: "m-curry",
@@ -840,7 +851,7 @@ const MENU_CATEGORIES = [
     items: [
       { name: "プレーンナン", desc: "タンドール窯で焼き上げたもちもちナン", price: "180円〜", img: "images/planenan_minoh.jpg" },
       { name: "チーズナン", pop: "定番", desc: "たっぷりチーズが入った大人気ナン", price: "500円", img: "images/cheese_minoh.jpg" },
-      { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "450円", img: mkPlaceholder("ガーリックナン") },
+      { name: "ガーリックナン", desc: "香ばしいニンニクの風味が食欲をそそる一枚", price: "450円", img: "" },
       { name: "タンドリーチキン", desc: "スパイスヨーグルトに漬け込んで焼いた骨付きチキン", price: "550円〜", img: "images/tandori_minoh.jpg" },
       { name: "チキンティッカ", desc: "食べやすい骨なしタンドリーチキン", price: "600円", img: "images/chickintika_minoh.jpg" }
     ]
@@ -870,17 +881,25 @@ const stamp = d => `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）$
 
 // クーポン描画（idx は COUPONS の通し番号。提示画面はこれで引く）
 const cpCard = (c, idx) => `
-  <article class="cp${c.imgWide ? " cpFeatured" : ""}" data-coupon="${c.id}">
-    <button type="button" class="cpImgBtn" data-idx="${idx}" aria-label="${c.alt}を使う">
-      ${c.imgWide
-        ? `<picture><source media="(min-width:641px)" srcset="${c.imgWide}"><img src="${c.img}" alt="${c.alt}" loading="lazy"></picture>`
-        : `<img src="${c.img}" alt="${c.alt}" loading="lazy">`}
+  <article class="cp" data-coupon="${c.id}">
+    <button type="button" class="cpImgBtn" data-cp="${idx}" aria-label="${c.alt}を使う">
+      <picture><source media="(min-width:641px)" srcset="${c.imgWide}" width="1700" height="800"><img src="${c.img}" alt="${c.alt}" width="1080" height="1480"></picture>
     </button>
-    <button type="button" class="cpUse" data-idx="${idx}">このクーポンを使う</button>
+    <button type="button" class="cpUse" data-cp="${idx}">このクーポンを使う</button>
   </article>
 `;
+const cpRow = (c, idx) => `
+  <li class="cpRow" data-coupon="${c.id}">
+    <div class="cpVal">${c.value}</div>
+    <div>
+      <div class="cpWhen">${c.when}</div>
+      <div class="cpCond">${c.cond}</div>
+    </div>
+    <button type="button" class="cpUse" data-cp="${idx}" aria-label="${c.when} ${c.value}のクーポンを使う">使う</button>
+  </li>
+`;
 $("cpLimited").innerHTML = COUPONS.map((c, i) => c.limited ? cpCard(c, i) : "").join("");
-$("cpList").innerHTML = COUPONS.map((c, i) => c.limited ? "" : cpCard(c, i)).join("");
+$("cpList").innerHTML = COUPONS.map((c, i) => c.limited ? "" : cpRow(c, i)).join("");
 
 function selectShop(shopKey) {
   const s = SHOPS[shopKey] || SHOPS.minoh;
@@ -896,7 +915,7 @@ function selectShop(shopKey) {
 
   const crumb = $("crumbCampus");
   crumb.textContent = s.campusLabel;
-  crumb.href = `グルメ紹介_一覧_mock.html?campus=${s.campusParam}`;
+  crumb.href = `index.html?campus=${s.campusParam}`;
 
   $("shopGallery").innerHTML = s.photos
     .map(p => `<img src="${p.src}" alt="${escAttr(p.alt)}">`)
@@ -914,19 +933,19 @@ function selectShop(shopKey) {
     <h3 id="${cat.id}">${cat.title}</h3>
     <ul class="shMenu">
       ${cat.items.map((it, ii) => `
-        <li class="shItem">
+        <li class="shItem${it.img ? "" : " noPhoto"}">
           <button type="button" class="shItemBtn" data-cat="${ci}" data-idx="${ii}">
-            <span class="shItemMedia"><img src="${it.img}" alt="${escAttr(it.name)}" loading="lazy"></span>
+            ${it.img ? `<span class="shItemMedia"><img src="${it.img}" alt="${escAttr(it.name)}" loading="lazy"></span>` : ""}
             <span class="b">
               <span class="n">${it.name}${it.pop ? `<span class="shPop">${it.pop}</span>` : ""}</span>
               ${it.desc ? `<span class="d">${it.desc}</span>` : ""}
-              ${it.note ? `<span class="dNote">${escAttr(it.note)}</span>` : ""}
               ${(it.price || it.menuPrice) ? `<span class="p">${it.price || it.menuPrice}</span>` : ""}
             </span>
           </button>
         </li>
       `).join("")}
     </ul>
+    ${cat.footer || ""}
   `).join("");
 
   renderRecommend();
@@ -950,12 +969,28 @@ document.querySelectorAll(".shBranchBtn").forEach(btn => {
   });
 });
 
+// モーダル共通：開いたら中のボタンへフォーカスを移して背面を操作できなくし、閉じたら元のボタンへ戻す
+const behind = document.querySelectorAll("body > header, body > nav, body > .wrap, body > footer");
+let lastFocus = null;
+const openModal = el => {
+  lastFocus = document.activeElement;
+  behind.forEach(x => { x.inert = true; });
+  el.classList.add("on");
+  el.querySelector("button").focus();
+};
+const closeModal = el => {
+  if (!el.classList.contains("on")) return;
+  el.classList.remove("on");
+  behind.forEach(x => { x.inert = false; });
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+};
+
 // クーポンモーダル
 const modal = $("modal"), tk = $("tk");
-$("m-coupons").addEventListener("click", e => {
-  const btn = e.target.closest("button[data-idx]");
+document.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-cp]");
   if (!btn) return;
-  const c = COUPONS[Number(btn.dataset.idx)];
+  const c = COUPONS[Number(btn.dataset.cp)];
   if (!c) return;
   opened += 1;
   $("cntOpen").textContent = opened;
@@ -969,7 +1004,7 @@ $("m-coupons").addEventListener("click", e => {
   tick();
   clearInterval(timer);
   timer = setInterval(tick, 1000);
-  modal.classList.add("on");
+  openModal(modal);
 });
 
 $("confirm").addEventListener("click", () => {
@@ -981,7 +1016,7 @@ $("confirm").addEventListener("click", () => {
   tk.classList.add("used");
 });
 
-const close = () => { modal.classList.remove("on"); clearInterval(timer); };
+const close = () => { closeModal(modal); clearInterval(timer); };
 $("close").addEventListener("click", close);
 modal.addEventListener("click", e => { if (e.target === modal) close(); });
 
@@ -1038,14 +1073,14 @@ function renderRecommend() {
 
   if (renderedPeriod !== period) {
     $("recGrid").innerHTML = conf.items.map((it, idx) => `
-      <button type="button" class="shRecBtn" data-period="${period}" data-idx="${idx}">
-        <span class="shRecMedia">
-          <img src="${it.img}" alt="${escAttr(it.name)}" loading="lazy">
-        </span>
+      <button type="button" class="shRecBtn${it.img ? "" : " noPhoto"}" data-period="${period}" data-idx="${idx}">
+        ${it.img ? `<span class="shRecMedia"><img src="${it.img}" alt="" loading="lazy"></span>` : ""}
         <span class="shRecNameBar">
           <span class="shRecName">${it.name}</span>
+          <span class="shRecPrice">${it.price}</span>
           <span class="shRecArrow" aria-hidden="true">›</span>
         </span>
+        ${it.img ? "" : `<span class="shRecDesc">${it.desc}</span>`}
       </button>
     `).join("");
     renderedPeriod = period;
@@ -1074,7 +1109,9 @@ const openLb = item => {
   if (!item) return;
   // メニュー表画像がある品は、内容がすべて画像に入っているので文字を出さない
   const hasDetail = Boolean(item.detailImg);
-  lbImg.src = hasDetail ? item.detailImg : item.img;
+  const src = hasDetail ? item.detailImg : item.img;
+  $("lbImgWrap").style.display = src ? "" : "none";
+  lbImg.src = src;
   lbImg.alt = hasDetail
     ? [`${item.name}のメニュー表`, item.price, ...(item.details || []), item.note].filter(Boolean).join("、")
     : item.name;
@@ -1101,9 +1138,9 @@ const openLb = item => {
   lbNote.textContent = item.note || "";
   lbNote.style.display = (!hasDetail && item.note) ? "" : "none";
 
-  lbModal.classList.add("on");
+  openModal(lbModal);
 };
-const closeLb = () => { lbModal.classList.remove("on"); };
+const closeLb = () => { closeModal(lbModal); };
 
 $("recGrid").addEventListener("click", e => {
   const btn = e.target.closest(".shRecBtn");
@@ -1122,8 +1159,8 @@ lbModal.addEventListener("click", e => { if (e.target === lbModal) closeLb(); })
 
 // QRコード拡大モーダル
 const qrModal = $("qrModal");
-const openQr = () => { qrModal.classList.add("on"); };
-const closeQr = () => { qrModal.classList.remove("on"); };
+const openQr = () => { openModal(qrModal); };
+const closeQr = () => { closeModal(qrModal); };
 $("qrBtn").addEventListener("click", openQr);
 $("qrClose").addEventListener("click", closeQr);
 qrModal.addEventListener("click", e => { if (e.target === qrModal) closeQr(); });
