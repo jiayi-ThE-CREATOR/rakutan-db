@@ -187,6 +187,117 @@ let lastYear = '';
    出し続ける（showCourseParamNote/hideCourseParamNote 参照）。 */
 let pendingCourseId = null;
 
+/* ══ 科目の選択欄 ═══════════════════════════════════ */
+
+/* 端末の標準の一覧は1行の文字しか出せず、科目名・教員名・コードが続けて並び、
+   幅いっぱいになった所で折り返す（iPhone 実機で wang 指摘 2026-12-26）。科目を選ぶ2か所だけ、
+   1行目に科目名、2行目に教員名とコードを置いた一覧を自前で出す。
+   値の正本は元の <select> のまま（隠すだけ）。選ぶと select の値を変えて change を送るので、
+   ほかの処理は <select> だけを見ていればよい。
+   option には dataset.name / teacher / code を入れておく。 */
+function makePicker(select, label) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = `${select.id}-btn`;
+  btn.className = 'pickBtn';
+  btn.setAttribute('aria-haspopup', 'listbox');
+  const list = document.createElement('div');
+  list.id = `${select.id}-list`;
+  list.className = 'pickList hidden';
+  list.setAttribute('role', 'listbox');
+  list.setAttribute('aria-label', label);
+  btn.setAttribute('aria-controls', list.id);
+  select.classList.add('pickSource');
+  select.after(btn, list);
+
+  const isOpen = () => !list.classList.contains('hidden');
+  const line = (cls, text) => {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.textContent = text;   // 科目名・教員名はデータ由来。innerHTML にしない
+    return el;
+  };
+  const fill = (el, o) => {
+    if (!o || !o.value) { el.replaceChildren(line('pickEmpty', o ? o.textContent : '')); return; }
+    const sub = line('pickSub', '');
+    if (o.dataset.teacher) sub.append(line('pickTeacher', o.dataset.teacher));
+    sub.append(line('pickCode', o.dataset.code));
+    el.replaceChildren(line('pickName', o.dataset.name), sub);
+  };
+  const draw = () => {
+    list.replaceChildren(...[...select.children].flatMap(node => {
+      const group = node.tagName === 'OPTGROUP';
+      const rows = (group ? [...node.children] : [node]).filter(o => o.value).map(o => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'pickRow';
+        row.dataset.id = o.value;
+        row.setAttribute('role', 'option');
+        row.setAttribute('aria-selected', String(o.selected));
+        fill(row, o);
+        return row;
+      });
+      return group ? [line('pickGroup', node.label), ...rows] : rows;
+    }));
+  };
+  /* <select> の中身か値を変えたあとに呼ぶ。 */
+  const sync = () => {
+    fill(btn, select.selectedOptions[0]);
+    btn.classList.toggle('hidden', select.classList.contains('hidden'));
+    btn.classList.toggle('pickLocked', 'locked' in select.dataset);
+    btn.disabled = select.disabled || 'locked' in select.dataset;
+    btn.setAttribute('aria-label', `${label}：${btn.innerText || btn.textContent}`);
+    if (btn.disabled) toggle(false);
+    else if (isOpen()) draw();
+  };
+  const toggle = (open) => {
+    if (open) draw();
+    list.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  const open = () => {
+    if (btn.disabled) return;
+    toggle(true);
+    const now = list.querySelector('[aria-selected="true"]');
+    if (now) list.scrollTop = now.offsetTop - list.clientHeight / 2;
+  };
+
+  btn.addEventListener('click', () => {
+    if (isOpen()) { toggle(false); return; }
+    open();
+    list.scrollIntoView({ block: 'nearest' });
+  });
+  list.addEventListener('click', (e) => {
+    const row = e.target.closest('.pickRow');
+    if (!row) return;
+    select.value = row.dataset.id;
+    toggle(false);
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    btn.focus({ preventScroll: true });
+    btn.scrollIntoView({ block: 'nearest' });
+  });
+  list.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { toggle(false); btn.focus(); return; }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const rows = [...list.querySelectorAll('.pickRow')];
+    const to = rows[rows.indexOf(document.activeElement) + step];
+    if (to) to.focus();
+  });
+  toggle(false);
+  return { sync, open, close: () => toggle(false) };
+}
+
+/* 教員が何人もいる科目がある（最多で20人以上）。3人までにして残りは人数で出す。 */
+function teacherText(instructor) {
+  const names = (instructor || '').split(',').map(s => s.trim()).filter(Boolean);
+  return names.slice(0, 3).join('、') + (names.length > 3 ? ` ほか${names.length - 3}人` : '');
+}
+
+const subjectPicker = makePicker(els.modalSubjectSelect, '科目');
+const extraPicker = makePicker(els.extraSelect, '時間割に無い科目');
+
 /* ══ 起動 ══════════════════════════════════════════ */
 
 async function boot() {
@@ -344,7 +455,10 @@ function init() {
     checkModalFormReady();
   });
 
-  els.modalSubjectSearch.addEventListener('input', renderModalSubjectOptions);
+  els.modalSubjectSearch.addEventListener('input', () => {
+    renderModalSubjectOptions();
+    subjectPicker.open();   // 打った文字で絞った結果をその場で見せる
+  });
   /* 科目が変わると、シラバスにある項目（＝出す行）も変わる。答えは捨てて作り直す。 */
   els.modalSubjectSelect.addEventListener('change', () => {
     renderV5(selectedSubjectRow(), null);
@@ -363,8 +477,12 @@ function init() {
   els.textbookPlaceOtherText.addEventListener('input', checkModalFormReady);
 
   /* 時間割に無い科目。理学部4年は1画面に343件出るので、絞り込みが要る。 */
-  els.extraSearch.addEventListener('input', renderExtraSelect);
+  els.extraSearch.addEventListener('input', () => {
+    renderExtraSelect();
+    extraPicker.open();
+  });
   els.extraSelect.addEventListener('change', () => {
+    extraPicker.sync();
     els.extraOpen.disabled = !els.extraSelect.value;
   });
   els.extraOpen.addEventListener('click', () => {
@@ -642,10 +760,11 @@ function renderExtraSelect() {
     const o = document.createElement('option');
     o.value = r.id;
     const mark = done[`${state.semester}-x-${r.id}`] ? '✅ ' : '';
-    const who = r.instructor ? `（${r.instructor}）` : '';
-    /* 末尾に時間割コード（KOAN の6桁）。同姓同名の科目が並ぶので、
+    /* 時間割コード（KOAN の6桁）も出す。同姓同名の科目が並ぶので、
        どれを選んだのかを学生自身が KOAN 側と突き合わせられるようにする。 */
-    o.textContent = `${mark}${r.title}${who}　[${r.day_period || '曜限なし'}] ${r.id}`;
+    o.textContent = r.title;
+    Object.assign(o.dataset, { name: mark + r.title, teacher: teacherText(r.instructor),
+      code: `${r.day_period || '曜限なし'}　${r.id}` });
     return o;
   };
 
@@ -676,6 +795,7 @@ function renderExtraSelect() {
     ? `${total}件${unknown.length ? `（うち学期が分からないもの ${unknown.length}件）` : ''}`
     : '集中講義・土曜開講の科目は、この条件では見つかりませんでした。';
   els.extraOpen.disabled = !sel.value;
+  extraPicker.sync();
 }
 
 /* 選んだ（まだ送っていない）時間割外の科目。時間割のマスと同じ役割。 */
@@ -816,6 +936,7 @@ function openEditor(target) {
     /* 時間割外はすでに1件に決まっている（選び直させない）ので検索は不要。
        同じ曜限に何件も出うる時間割のマスだけ検索を出す。 */
     els.modalSubjectSearch.classList.toggle('hidden', !slot);
+    els.modalSubjectSelect.toggleAttribute('data-locked', !slot);
     els.modalSubjectSearch.value = '';
     modalSubjects = subjects;
     renderModalSubjectOptions();
@@ -873,8 +994,8 @@ function renderModalSubjectOptions() {
       option.value = subj.id;
       /* 同じ科目名が曜限違いで何コマもある（基礎解析学Iは10コマ以上）。
          担当教員はコマの特定に要るので必ず出す。 */
-      const base = subj.instructor ? `${subj.title}（${subj.instructor}）` : subj.title;
-      option.textContent = `${base} ${subj.id}`;
+      option.textContent = subj.title;
+      Object.assign(option.dataset, { name: subj.title, teacher: teacherText(subj.instructor), code: subj.id });
       els.modalSubjectSelect.appendChild(option);
     });
     if ([...els.modalSubjectSelect.options].some(o => o.value === keep)) {
@@ -1061,6 +1182,7 @@ function restoreButtonGroup(groupId, value) {
 }
 
 function checkModalFormReady() {
+  subjectPicker.sync();
   const sel = id => document.querySelector(`#${id} .selected`);
 
   /* 設問3は出ている行すべてに答えが要る（足した行も含む）。テストに 1〜5 を
@@ -1086,6 +1208,7 @@ function requestClose() {
 
 function closeModal() {
   els.modal.classList.add('hidden');
+  subjectPicker.close();
   currentTarget = null;
 }
 

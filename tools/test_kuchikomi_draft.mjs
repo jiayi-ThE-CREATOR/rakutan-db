@@ -14,6 +14,7 @@
  *   8. 下書きがあるコマへ ?c= で別の科目を開いても、前の下書きを黙って上書きしない
  *   9. 指で使う端末では、選択肢の一覧が端末の標準のもの（base-select だと長い科目名で画面からはみ出す）
  *  10. 0 の答えは「実際はなかった」ではなく、何が無かったかを言い、目盛りの下に置く
+ *  11. 科目の一覧は、科目名と「教員名・コード」を別の行に出し、画面の幅に収まる。検索で絞れる
  *
  * 135337（文理融合…・火1・全学共通）を主に使う。送信は page.route で横取りし、GAS に届かせない。
  */
@@ -65,9 +66,13 @@ async function fill(p, { year = true } = {}) {
     document.querySelector('#group-textbook .form-btn[data-value="なし"]').click();
   });
 }
+async function choose(p, id) {
+  await p.click("#modal-subject-select-btn");
+  await p.click(`#modal-subject-select-list .pickRow[data-id="${id}"]`);
+}
 async function add(p, id, slot) {
   await press(p, cell(slot));
-  await p.selectOption("#modal-subject-select", id);
+  await choose(p, id);
   await fill(p);
   await press(p, "#save-review-btn");
 }
@@ -120,7 +125,7 @@ await Promise.all([
     check(!(await isOpen(p)), "[2] 消してよいと答えたのに閉じない");
     const n = p.asked.length;
     await press(p, cell("火1"));
-    await p.selectOption("#modal-subject-select", ID);
+    await choose(p, ID);
     await outside(p);
     check(p.asked.length === n && !(await isOpen(p)), "[2] 何も答えていないのに確かめる");
   }),
@@ -211,6 +216,32 @@ await Promise.all([
       .filter(s => getComputedStyle(s).appearance === "base-select").map(s => s.id));
     check(!own.length, `[9] 一覧をページ側で描いている: ${own}`);
   }),
+  test("[11]", async () => {
+    const p = await open({ w: 375 });
+    await press(p, cell("火1"));
+    await p.click("#modal-subject-select-btn");
+    const got = await p.evaluate(() => [...document.querySelectorAll("#modal-subject-select-list .pickRow")].map(r => {
+      const b = (c) => r.querySelector(c).getBoundingClientRect();
+      return { split: b(".pickSub").top >= b(".pickName").bottom - 1, right: r.getBoundingClientRect().right, cut: r.scrollWidth > r.clientWidth + 1 };
+    }));
+    check(got.length > 20 && got.every(g => g.split), `[11] 科目名と教員名が同じ行にある（${got.length}件）`);
+    check(got.every(g => g.right <= 375 && !g.cut), "[11] 一覧が画面からはみ出す");
+    await p.fill("#modal-subject-search", ID);
+    check(await p.locator("#modal-subject-select-list .pickRow").count() === 1, "[11] 検索で絞れない");
+    await p.click("#modal-subject-select-list .pickRow");
+    check(await p.inputValue("#modal-subject-select") === ID && !(await p.isVisible("#modal-subject-select-list")), "[11] 押しても選べない／閉じない");
+    check((await p.textContent("#modal-subject-select-btn")).includes(ID), "[11] 選んだ科目が欄に出ない");
+    check(await p.locator(".v5Row").count() > 0, "[11] 選んでも設問3が出ない");
+    await p.fill("#modal-subject-search", "ありえない科目名");
+    check((await p.textContent("#modal-subject-select-btn")).includes("見つかりません"), "[11] 0件のとき何も言わない");
+    await press(p, "#close-modal");
+
+    await p.click("#extra-select-btn");
+    await p.click("#extra-select-list .pickRow >> nth=0");
+    await p.click("#extra-open");
+    check(await isOpen(p) && (await p.isDisabled("#modal-subject-select-btn")), "[11] 時間割外の科目を開けない");
+    check(await p.isVisible("#modal-subject-select-btn .pickName"), "[11] 時間割外の科目名が出ない");
+  }),
   test("[10]", async () => {
     const p = await open({ c: ID });
     await p.evaluate(() => document.querySelectorAll("#v5-more-btns .form-btn").forEach(b => b.click()));
@@ -284,4 +315,4 @@ await Promise.all([
 await browser.close();
 if (errors.length) fails.push(`pageerror: ${[...new Set(errors)].join(" / ")}`);
 if (fails.length) { console.error(`NG ${fails.length}件\n` + fails.map(f => "  ✗ " + f).join("\n")); process.exit(1); }
-console.log("OK 口コミフォームの下書き・閉じる・送信・表示（10項目）");
+console.log("OK 口コミフォームの下書き・閉じる・送信・表示（11項目）");

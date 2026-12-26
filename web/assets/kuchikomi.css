@@ -203,6 +203,34 @@ select:focus-visible,input:focus-visible,button:focus-visible{
 .kkCaution{margin:var(--sp-2) 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
 .kkCaution b{color:var(--soft)}
 .modal-subject-search{margin-bottom:var(--sp-2)}
+/* 科目の選択欄と一覧（kuchikomi.js の makePicker）。元の select は値の入れ物として隠す。 */
+.kuchikomi select.pickSource,.modal-content select.pickSource{display:none}
+.pickBtn,.pickRow{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);
+  background:var(--card);cursor:pointer}
+.pickBtn{position:relative;min-height:46px;padding:10px 36px 10px 12px;
+  border:1px solid var(--rule);border-radius:var(--r-md)}
+.pickBtn::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;
+  margin-top:-6px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pickBtn[aria-expanded=true]::after{margin-top:-2px;transform:rotate(225deg)}
+.pickBtn:disabled{background:var(--dim);color:var(--muted);cursor:not-allowed}
+.pickBtn.pickLocked{background:var(--card);color:var(--ink);cursor:default}
+.pickBtn:disabled::after{display:none}
+.pickEmpty{font-size:16px}
+.pickName{display:block;font-size:var(--fs-base);font-weight:700;line-height:1.45}
+.pickSub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--sp-3);
+  margin-top:2px;font-size:var(--fs-sm);line-height:1.5;color:var(--soft)}
+.pickCode{margin-left:auto;font-family:var(--data);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.pickList{position:relative;margin-top:6px;max-height:min(340px,48vh);overflow-y:auto;
+  overscroll-behavior:contain;border:1px solid var(--rule);border-radius:var(--r-md);
+  background:var(--card)}
+.pickRow{padding:10px 12px;border:none;border-top:1px solid var(--rule)}
+.pickRow:first-child,.pickGroup+.pickRow{border-top:none}
+.pickRow[aria-selected=true]{background:var(--brand-soft)}
+.pickRow:focus-visible{outline-offset:-2px}
+@media (hover:hover){.pickRow:hover{background:var(--dim)}}
+.pickGroup{display:block;position:sticky;top:0;padding:6px 12px;background:var(--dim);
+  color:var(--soft);font-size:var(--fs-xs);font-weight:700}
 .no-subjects{margin-top:var(--sp-2)}
 .no-subjects p{margin:0;font-size:var(--fs-sm);color:var(--muted)}
 
