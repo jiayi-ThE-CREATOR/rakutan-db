@@ -41,17 +41,22 @@
 .kkParamNote{margin:0 0 var(--sp-4);padding:var(--sp-3) var(--pad);
   background:var(--brand-soft);border:1px solid var(--brand-line);
   border-radius:var(--r-md);color:var(--ink);font-size:var(--fs-sm)}
+/* 科目データの読み込み中・失敗。失敗のときだけ右に「もう一度読み込む」が並ぶ。 */
+.kkLoad{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--sp-2);margin:var(--sp-4) 0 0}
+.kkLoad[hidden]{display:none}
 .kkFields{display:grid;grid-template-columns:1fr;gap:var(--sp-4);
   background:var(--card);border:1px solid var(--rule);border-radius:var(--r-lg);
   padding:var(--pad)}
 .input-group{display:flex;flex-direction:column;gap:6px}
 .input-group label{font-size:var(--fs-sm);font-weight:700;color:var(--soft)}
 
+/* 入力欄の文字は 16px。これより小さいと、iPhone の Safari が欄を押した瞬間に画面を拡大する。 */
 .kuchikomi select,
 .modal-content select,
 .modal-content input[type=text]{
   width:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r-md);
-  background:var(--card);color:var(--ink);font:inherit;font-size:var(--fs-base)}
+  background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 .kuchikomi select:disabled{background:var(--dim);color:var(--muted);cursor:not-allowed}
 select:focus-visible,input:focus-visible,button:focus-visible{
   outline:2px solid var(--focus);outline-offset:1px}
@@ -101,10 +106,10 @@ select:focus-visible,input:focus-visible,button:focus-visible{
 .kkExtra{display:flex;flex-direction:column;gap:var(--sp-2);
   background:var(--card);border:1px solid var(--rule);border-radius:var(--r-lg);
   padding:var(--pad)}
-.kkExtra input[type=search]{font-size:var(--fs-base)}
+.kkExtra input[type=search],.modal-content input[type=search]{font-size:16px}
 .kkExtra select{width:100%;padding:10px 12px;border:1px solid var(--rule);
   border-radius:var(--r-md);background:var(--card);color:var(--ink);
-  font:inherit;font-size:var(--fs-base)}
+  font:inherit;font-size:16px}
 .kkExtra select:disabled{background:var(--dim);color:var(--muted)}
 .kkExtraFoot{display:flex;flex-direction:column;gap:var(--sp-2)}
 .kkExtra .fine{margin:0;font-family:var(--data);font-variant-numeric:tabular-nums}
@@ -187,6 +192,10 @@ select:focus-visible,input:focus-visible,button:focus-visible{
 .form-btn:hover{background:var(--dim)}
 .form-btn.selected{background:var(--brand);border-color:var(--brand);
   color:var(--brand-ink);font-weight:700}
+/* 設問3の目盛り。1〜5 は必ず1列に並べる ―― 途中で折り返すと、続きの目盛りに見えない。
+   「実際はなかった」は目盛りの外の答えなので、狭い画面では上の段に分ける。 */
+.v5Row .button-group{grid-template-columns:repeat(5,1fr)}
+.v5Row .form-btn[data-value="0"]{grid-column:1/-1}
 .other-input{margin-top:6px}
 /* ボタンの下の補足（8 教科書の「買わずに済んだ」の意味）。ボタンの文字を
    短く保って横1列に並べるため、長い説明はこちらへ逃がす。 */
@@ -256,6 +265,8 @@ select:focus-visible,input:focus-visible,button:focus-visible{
     gap:var(--sp-4)}
   .action-area .fine{margin-top:0;text-align:right}
   .kkExtraFoot{flex-direction:row;align-items:center;justify-content:space-between}
+  .v5Row .button-group{grid-template-columns:auto repeat(5,1fr)}
+  .v5Row .form-btn[data-value="0"]{grid-column:auto;padding-inline:var(--sp-3)}
 }
 
 /* 「隠す」は一番最後に置く。
