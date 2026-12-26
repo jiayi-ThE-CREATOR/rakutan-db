@@ -186,7 +186,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shRecStatus.open{color:var(--brand-text)}
 .shPeriodSwitch{display:inline-flex;align-items:center;gap:14px;flex:none;align-self:flex-end}
 .shPeriodBtn{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);
-  font:inherit;font-size:var(--fs-sm);font-weight:700;min-height:44px;padding:2px 4px 4px;cursor:pointer;white-space:nowrap}
+  font:inherit;font-size:var(--fs-sm);font-weight:700;display:inline-flex;align-items:flex-end;min-height:44px;padding:2px 4px 5px;cursor:pointer;white-space:nowrap}
 .shPeriodBtn:hover{color:var(--ink)}
 .shPeriodBtn.on{color:var(--ink);border-bottom-color:var(--brand)}
 .shPeriodBtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -199,8 +199,8 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shRecNameBar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;
   padding:8px 0 6px;border-bottom:1px solid var(--rule-soft)}
 .shRecName{font-size:var(--fs-base);font-weight:700;line-height:1.4;color:var(--ink);font-feature-settings:"palt" 1}
-.shRecPrice{flex:none;margin-left:auto;font-family:var(--data);font-size:var(--fs-sm);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.shRecDesc{padding-top:6px;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
+.shRecPrice{flex:none;margin-left:auto;font-family:var(--data);font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.shRecDesc{padding-top:6px;font-family:"Hiragino Sans",var(--body);font-weight:500;font-size:14px;color:var(--ink);line-height:1.6}
 /* 写真がまだ無いセットは、灰色の仮画像を出さずに 1 行ぶち抜きの文字だけで見せる */
 .shRecBtn.noPhoto{grid-column:1 / -1}
 .shRecArrow{flex:none;font-size:15px;color:var(--muted);line-height:1}
@@ -210,7 +210,8 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shRecBtn:active{opacity:.78}
 .shRecBtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
-/* ── ラクハン限定（店名のすぐ下・画像カード） ── */
+/* ── クーポン（画像カード。ラクハン限定は店名のすぐ下、お店の 4 枚は 2 列） ── */
+.cpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .cp{display:flex;flex-direction:column;height:100%;background:var(--card);
   border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;
   transition:border-color .15s ease}
@@ -232,13 +233,6 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .cpUse:hover{background:var(--brand-hov)}
 .cpUse:active{opacity:.88}
 .cpUse:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-/* ── お店のクーポン（文字だけの行。画像は提示画面で出す） ── */
-.cpRows{margin:-8px 0 0;padding:0;list-style:none}
-.cpRow{display:grid;grid-template-columns:8.6em minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.cpVal{font-size:20px;font-weight:800;line-height:1.25;color:var(--brand-text);font-feature-settings:"palt" 1}
-.cpWhen{font-size:var(--fs-base);font-weight:700;line-height:1.45;color:var(--ink)}
-.cpCond{margin-top:2px;font-size:var(--fs-xs);line-height:1.6;color:var(--muted)}
-.cpRow .cpUse{width:auto;min-width:72px;min-height:44px;padding:8px 18px;border-top:0;border-radius:var(--r-sm)}
 .shCount{font-size:var(--fs-xs);color:var(--muted);margin:14px 0 0;line-height:1.6;font-variant-numeric:tabular-nums}
 .shCount b{color:var(--soft);font-weight:700}
 
@@ -247,6 +241,7 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shJump a{display:flex;align-items:center;min-height:44px;font-size:var(--fs-sm);font-weight:700;color:var(--soft);
   text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
 .shJump a:hover{color:var(--brand-text);text-decoration-color:var(--brand)}
+#menuBody h3{font-size:17px}
 .shMenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 16px;margin:0;padding:0;list-style:none}
 .shItem{display:flex}
 .shItemBtn{display:flex;flex-direction:column;width:100%;padding:0;border:0;background:transparent;
@@ -254,22 +249,26 @@ h1 .wm{font-size:40px;font-weight:800;color:var(--on-dark);letter-spacing:.11em;
 .shItemMedia{width:100%;aspect-ratio:4 / 3;overflow:hidden;border-radius:var(--r-xs);background:var(--dim);flex:none}
 .shItemBtn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
 .shItemBtn .b{padding:8px 0 0;display:flex;flex-direction:column;gap:2px;flex:1;width:100%}
-.shItemBtn .n{font-weight:700;font-size:var(--fs-sm);line-height:1.45;color:var(--ink)}
-.shItemBtn .d{font-size:var(--fs-xs);color:var(--muted);line-height:1.5;margin-top:2px}
+/* 説明文は細い W3 だと読みにくい。Mac は Hiragino Sans の W5 が効くが、iPhone には中間の太さが無いので、
+   大きさ（14px）と濃さ（--ink）でも読めるようにしておく */
+.shItemBtn .n{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;font-weight:700;font-size:16px;line-height:1.45;color:var(--ink)}
+.shItemBtn .d{font-family:"Hiragino Sans",var(--body);font-weight:500;font-size:14px;color:var(--ink);line-height:1.6;margin-top:2px;word-break:auto-phrase;overflow-wrap:anywhere}
+/* 「ナン／ライス」などが語の途中で折れないように、「・」ごとのかたまりで折り返す */
+.nb{display:inline-block}
 .shItemBtn .p{margin-top:auto;padding-top:5px;font-weight:700;font-family:var(--data);
-  color:var(--ink);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+  color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
 .shItem.noPhoto .p{margin-top:0}
-.shPop{font-size:10.5px;font-weight:700;color:var(--brand-text);margin-left:5px;white-space:nowrap}
+.shPop{font-size:12px;font-weight:700;color:var(--brand-text);white-space:nowrap}
 .shItemBtn:hover img,.shItemBtn:focus-visible img{transform:scale(1.03)}
 .shItemBtn:hover .n,.shItemBtn:focus-visible .n{color:var(--brand-text);text-decoration:underline;text-underline-offset:2px}
 .shItemBtn:active{opacity:.78}
 .shItemBtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
 /* ランチセット共通のナン／ライス。各カードには繰り返さず、ここで 1 回だけ */
-.shChoice{margin:20px 0 0;padding:14px 16px;background:var(--paper);border-radius:var(--r-xs);font-size:var(--fs-xs);line-height:1.6;color:var(--soft)}
-.shChoice b{display:block;font-size:var(--fs-sm);color:var(--ink)}
-.shChoice ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 20px;margin:6px 0 0;padding-left:1.5em}
-.shChoice p{margin:10px 0 0;font-weight:700;color:var(--ink)}
+.shChoice{margin:20px 0 0;padding:14px 16px;background:var(--paper);border-radius:var(--r-xs);font-family:"Hiragino Sans",var(--body);font-weight:500;font-size:14px;line-height:1.7;color:var(--ink)}
+.shChoice b{display:block;font-size:var(--fs-base)}
+.shChoice ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:4px 20px;margin:6px 0 0;padding-left:1.6em}
+.shChoice p{margin:14px 0 0;font-size:var(--fs-base);font-weight:700}
 
 /* ── 店舗情報 ── */
 .shInfo{display:grid;grid-template-columns:6.5em 1fr;gap:0;margin:0;font-size:var(--fs-sm);border-top:1px solid var(--rule)}
@@ -393,10 +392,12 @@ footer .who b{color:var(--soft)}
   .shName{font-size:21px}
   .shLogo{font-size:24px}
   .shRecGrid{gap:16px 12px}
-  .shRecName{font-size:var(--fs-sm)}
+  /* 2 列だと名前と価格が 1 行に入らないので、名前の下に価格を置く */
+  .shRecBtn:not(.noPhoto) .shRecNameBar{flex-wrap:wrap;gap:0 8px}
+  .shRecBtn:not(.noPhoto) .shRecName{flex:1 0 100%}
+  .shRecBtn:not(.noPhoto) .shRecPrice{margin-left:0;margin-right:auto}
   .cpLimitedBlock{margin:14px 0 18px;padding:14px 12px 12px}
-  .cpRow{grid-template-columns:minmax(0,1fr) auto}
-  .cpRow .cpUse{grid-column:2;grid-row:1 / 3}
+  .cpGrid{grid-template-columns:1fr;gap:18px}
   .shMenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   .shInfo{grid-template-columns:5.5em 1fr}
   .shInfo dt,.shInfo dd{padding:9px 0}
@@ -477,7 +478,7 @@ footer .who b{color:var(--soft)}
         <h2>お店のクーポン</h2>
         <span class="shSecHeadNote">お店のチラシと同じクーポンです</span>
       </div>
-      <ul class="cpRows" id="cpList"></ul>
+      <div class="cpGrid" id="cpList"></div>
       <p class="shCount">「使う」が押された回数：<b id="cntOpen">0</b> 回 ／ 「使用済み」になった回数：<b id="cnt">0</b> 回（ラクハンで集計し、毎月お店へご報告します）</p>
     </section>
 
@@ -598,16 +599,18 @@ footer .who b{color:var(--soft)}
 const $ = id => document.getElementById(id);
 const escAttr = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// 「・」で区切った語を、途中で折れないかたまりにする
+const byDot = t => t.replace(/[^・]+・?/g, w => `<span class="nb">${w}</span>`);
+
 // クーポン（画像の元は tools/gourmet_coupons/。提示画面は常に img を出す）
-// limited: true は店名直下の「ラクハン限定」へ画像で（imgWide は 641px〜 の横長）。
-// それ以外は「お店のクーポン」へ文字の行で出す。value / when / cond は画像と同じ内容にそろえること
+// limited: true は店名直下の「ラクハン限定」へ（imgWide は 641px〜 の横長）、それ以外は「お店のクーポン」へ
 const COUPONS = [
   { id: "limited", limited: true, img: "images/coupon_limited_tall.jpg", imgWide: "images/coupon_limited_wide.jpg",
     alt: "ラクハン限定 学生スペシャルセット 990円（税込・通常1,250円）：ナン1枚、カレー1品（チキンまたは日替わり）、サラダ（タンドリーチキン2pcs）、スープ1杯、ドリンク1杯" },
-  { id: "oneservice", value: "1個サービス", when: "ディナータイム", cond: "ソフトドリンク or デザート。グループ利用OK・現金のみ", img: "images/coupon_oneservice.jpg", alt: "ディナータイム ソフトドリンクまたはデザート1個サービス（グループ利用OK・現金のみ）" },
-  { id: "50off", value: "50円OFF", when: "ランチタイム", cond: "グループ利用OK・現金のみ", img: "images/coupon_50off.jpg", alt: "ランチタイム 50円OFF（グループ利用OK・現金のみ）" },
-  { id: "10off", value: "10%OFF", when: "学生限定 オールタイム", cond: "グループ利用OK・現金のみ", img: "images/coupon_10off.jpg", alt: "学生限定 オールタイム10%OFF（グループ利用OK・現金のみ）" },
-  { id: "100off", value: "100円OFF", when: "食べ飲み放題コース", cond: "120分・全43種／お1人様 3,900円。現金のみ・他サービスとの併用不可", img: "images/coupon_100off.jpg", alt: "食べ飲み放題コース 100円OFF（現金のみ・他サービスとの併用不可）" }
+  { id: "oneservice", img: "images/coupon_oneservice.jpg", alt: "ディナータイム ソフトドリンクまたはデザート1個サービス（グループ利用OK・現金のみ）" },
+  { id: "50off", img: "images/coupon_50off.jpg", alt: "ランチタイム 50円OFF（グループ利用OK・現金のみ）" },
+  { id: "10off", img: "images/coupon_10off.jpg", alt: "学生限定 オールタイム10%OFF（グループ利用OK・現金のみ）" },
+  { id: "100off", img: "images/coupon_100off.jpg", alt: "食べ飲み放題コース 100円OFF（現金のみ・他サービスとの併用不可）" }
 ];
 
 // 3店舗データ
@@ -823,7 +826,7 @@ const MENU_CATEGORIES = [
           <li>プレーンナン</li><li>ライス</li><li>サフランライス</li>
           <li>ハーフプレーンナン&amp;ハーフライス</li><li>ハーフプレーンナン&amp;ハーフサフランライス</li>
         </ol>
-        <p>＋200円で 6〜8 も選べます（Cランチセットは対象外）</p>
+        <p><span class="nb">＋200円で 6〜8 も選べます</span><span class="nb">（Cランチセットは対象外）</span></p>
         <ol start="6">
           <li>チーズナン</li><li>ハーフチーズナン&amp;ハーフライス</li><li>ハーフチーズナン&amp;ハーフサフランライス</li>
         </ol>
@@ -883,23 +886,15 @@ const stamp = d => `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）$
 const cpCard = (c, idx) => `
   <article class="cp" data-coupon="${c.id}">
     <button type="button" class="cpImgBtn" data-cp="${idx}" aria-label="${c.alt}を使う">
-      <picture><source media="(min-width:641px)" srcset="${c.imgWide}" width="1700" height="800"><img src="${c.img}" alt="${c.alt}" width="1080" height="1480"></picture>
+      ${c.imgWide
+        ? `<picture><source media="(min-width:641px)" srcset="${c.imgWide}" width="1700" height="800"><img src="${c.img}" alt="${c.alt}" width="1080" height="1480"></picture>`
+        : `<img src="${c.img}" alt="${c.alt}" width="1200" height="800" loading="lazy">`}
     </button>
     <button type="button" class="cpUse" data-cp="${idx}">このクーポンを使う</button>
   </article>
 `;
-const cpRow = (c, idx) => `
-  <li class="cpRow" data-coupon="${c.id}">
-    <div class="cpVal">${c.value}</div>
-    <div>
-      <div class="cpWhen">${c.when}</div>
-      <div class="cpCond">${c.cond}</div>
-    </div>
-    <button type="button" class="cpUse" data-cp="${idx}" aria-label="${c.when} ${c.value}のクーポンを使う">使う</button>
-  </li>
-`;
 $("cpLimited").innerHTML = COUPONS.map((c, i) => c.limited ? cpCard(c, i) : "").join("");
-$("cpList").innerHTML = COUPONS.map((c, i) => c.limited ? "" : cpRow(c, i)).join("");
+$("cpList").innerHTML = COUPONS.map((c, i) => c.limited ? "" : cpCard(c, i)).join("");
 
 function selectShop(shopKey) {
   const s = SHOPS[shopKey] || SHOPS.minoh;
@@ -938,7 +933,7 @@ function selectShop(shopKey) {
             ${it.img ? `<span class="shItemMedia"><img src="${it.img}" alt="${escAttr(it.name)}" loading="lazy"></span>` : ""}
             <span class="b">
               <span class="n">${it.name}${it.pop ? `<span class="shPop">${it.pop}</span>` : ""}</span>
-              ${it.desc ? `<span class="d">${it.desc}</span>` : ""}
+              ${it.desc ? `<span class="d">${byDot(it.desc)}</span>` : ""}
               ${(it.price || it.menuPrice) ? `<span class="p">${it.price || it.menuPrice}</span>` : ""}
             </span>
           </button>
@@ -1080,7 +1075,7 @@ function renderRecommend() {
           <span class="shRecPrice">${it.price}</span>
           <span class="shRecArrow" aria-hidden="true">›</span>
         </span>
-        ${it.img ? "" : `<span class="shRecDesc">${it.desc}</span>`}
+        ${it.img ? "" : `<span class="shRecDesc">${byDot(it.desc)}</span>`}
       </button>
     `).join("");
     renderedPeriod = period;
