@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--
+  DIP RASNA クーポン画像の型。render.py が headless Chrome で #<カードid> を開いて撮る。
+  文言を変えたいときは下の CARDS だけを直して `python3 tools/gourmet_coupons/render.py`。
+  色はラクハンの tokens（--brand #DB6209 単色・グラデーション禁止）。
+-->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:"Num";src:local("HelveticaNeue-CondensedBlack"),local("Helvetica Neue Condensed Black");font-weight:900}
+:root{
+  --ink:#1b1917; --muted:#6b655d; --ground:#1A1A1A; --cream:#FAF6EF; --rule:#d8d4cc;
+  --brand:#DB6209; --brand-text:#a34706; --on-dark:#fff; --on-dark-mid:rgba(255,255,255,.78); --on-dark-weak:rgba(255,255,255,.6);
+  --body:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--cream)}
+body{font-family:var(--body);color:var(--ink);font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased}
+.num{font-family:"Num","Helvetica Neue",sans-serif;font-weight:900;letter-spacing:-.01em;line-height:.9}
+
+/* ───── お店のクーポン（1200×800） ───── */
+.tk{display:flex;width:1200px;height:800px}
+.stub{position:relative;flex:none;width:290px;background:var(--ground);color:var(--on-dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+/* 切り取り線の穴（画像の中で完結させる＝ページの明暗に左右されない） */
+.stub::after{content:"";position:absolute;top:22px;bottom:22px;right:-9px;width:18px;
+  background:radial-gradient(circle,var(--cream) 0 7px,transparent 7.5px) 0 0/18px 36px repeat-y}
+.logo{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;color:#e0392b;
+  font-size:74px;line-height:.92;text-align:center;letter-spacing:.02em;-webkit-text-stroke:1.5px #c49a35;paint-order:stroke fill}
+.coupon{font-family:"Helvetica Neue",sans-serif;font-weight:700;font-size:30px;letter-spacing:.32em;
+  color:var(--on-dark-mid);padding-left:.32em;border-top:2px solid rgba(255,255,255,.3);padding-top:22px}
+.body{flex:1;display:flex;flex-direction:column;padding:70px 74px 62px 92px;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:22px;font-size:62px;font-weight:800;line-height:1.15;letter-spacing:.01em}
+.chip{font-size:42px;font-weight:800;background:var(--brand);color:var(--ground);padding:8px 20px 9px;border-radius:6px;white-space:nowrap}
+.lead{font-size:58px;font-weight:800;line-height:1.2;margin-top:6px}
+.value{flex:1;display:flex;align-items:center;color:var(--brand);white-space:nowrap}
+.value .big{font-size:310px}
+.value .off{font-size:170px;margin-left:22px}
+.value .jp{font-size:170px;font-weight:900;letter-spacing:.01em;line-height:1}
+.sub{font-size:42px;font-weight:700;line-height:1.35;color:var(--ink);white-space:nowrap}
+.cond{margin-top:22px;padding-top:22px;border-top:3px solid var(--rule);font-size:38px;font-weight:600;color:var(--muted);line-height:1.4}
+.cond span{display:inline-block;white-space:nowrap;margin-right:1.1em}
+
+/* ───── ラクハン限定（写真つき） ───── */
+.lim{display:flex;background:var(--ground);color:var(--on-dark)}
+.lim .photo{background:#222 no-repeat;background-size:cover}
+.wide .photo{background-image:url("src/special_set_wide.jpg")}
+.tall .photo{background-image:url("src/special_set_tall.jpg")}
+.lim .panel{display:flex;flex-direction:column}
+.badge{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;background:var(--brand);color:var(--ground);
+  font-weight:900;border-radius:8px;letter-spacing:.02em}
+.badge svg{flex:none}
+.title{font-weight:900;letter-spacing:.01em;line-height:1.15}
+.items{list-style:none;color:var(--on-dark-mid);font-weight:600}
+.items li{display:flex;gap:.5em;align-items:baseline}
+.items li::before{content:"";flex:none;width:.42em;height:.42em;border-radius:50%;background:var(--brand);transform:translateY(-.12em)}
+.items small{font-size:.8em;color:var(--on-dark-weak)}
+.price .was{color:var(--on-dark-weak);font-weight:600}
+.price .was s{text-decoration-thickness:3px}
+.price .now{display:flex;align-items:flex-end;gap:14px;color:var(--brand)}
+.price .tax{color:var(--on-dark-mid);font-weight:700;white-space:nowrap}
+
+/* 横長（PC の 2 列ぶち抜き用）1700×800。写真枠 1000×800 */
+.lim.wide{width:1700px;height:800px}
+.wide .panel{flex:none;width:700px;padding:62px 60px 58px 64px}
+.wide .photo{flex:1}
+.wide .badge{font-size:40px;padding:10px 24px 11px 18px}
+.wide .title{font-size:56px;margin-top:28px;white-space:nowrap}
+.wide .items{font-size:32px;line-height:1.5;margin-top:22px}
+.wide .price{margin-top:auto}
+.wide .price .was{font-size:34px}
+.wide .price .now .num{font-size:172px}
+.wide .price .tax{font-size:32px;padding-bottom:12px}
+
+/* 縦長（スマホ・提示画面用）1080×1480。写真枠 1080×720 */
+.lim.tall{width:1080px;height:1480px;flex-direction:column}
+.tall .photo{flex:none;height:720px}
+.tall .panel{flex:1;padding:50px 64px 54px}
+.tall .badge{font-size:42px;padding:10px 24px 11px 18px}
+.tall .title{font-size:76px;margin-top:24px;white-space:nowrap}
+.tall .row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:auto}
+.tall .items{font-size:37px;line-height:1.55;margin-top:22px}
+.tall .price .was{font-size:38px;padding-bottom:22px}
+
+.tall .price .now .num{font-size:180px}
+.tall .price .tax{font-size:34px;padding-bottom:14px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const MARK = (s) => `<svg width="${s*0.91}" height="${s}" viewBox="11 10 41 45" fill="none" aria-hidden="true"><g stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14H48"/><path d="M15 29H45c5 0 6.5 4 3 7L30 51"/></g></svg>`;
+
+const CASH = "※お支払いは現金のみ";
+// お店のクーポン（チラシ 2026年版の黄色い帯を 4 枚に分けたもの。「チラシご持参」は画面の提示に置き換え、有効期限は載せない）
+const CARDS = {
+  "100off": {
+    eyebrow: "食べ飲み放題コース",
+    value: `<span class="num big">¥100</span><span class="num off">OFF</span>`,
+    sub: "120分・全43種 ／ お1人様 ¥3,900",
+    cond: [CASH, "※他サービスとの併用不可"]
+  },
+  "10off": {
+    chip: "学生限定", eyebrow: "オールタイム",
+    value: `<span class="num big">10%</span><span class="num off">OFF</span>`,
+    sub: "グループでのご利用 OK",
+    cond: [CASH]
+  },
+  "50off": {
+    eyebrow: "ランチタイム",
+    value: `<span class="num big">¥50</span><span class="num off">OFF</span>`,
+    sub: "グループでのご利用 OK",
+    cond: [CASH]
+  },
+  "oneservice": {
+    eyebrow: "ディナータイム",
+    lead: "ソフトドリンク or デザート",
+    value: `<span class="jp">1個サービス</span>`,
+    sub: "グループでのご利用 OK",
+    cond: [CASH]
+  }
+};
+
+const LIMITED = {
+  title: "学生スペシャルセット",
+  items: ["ナン 1枚", "カレー 1品 <small>（チキン or 日替わり）</small>", "サラダ <small>（タンドリーチキン 2pcs）</small>", "スープ 1杯", "ドリンク 1杯"],
+  was: "¥1,250", now: "¥990"
+};
+
+function storeCard(c) {
+  return `<div class="tk">
+    <div class="stub"><div class="logo">Dip<br>RASNA</div><div class="coupon">COUPON</div></div>
+    <div class="body">
+      <div class="eyebrow">${c.chip ? `<span class="chip">${c.chip}</span>` : ""}<span>${c.eyebrow}</span></div>
+      ${c.lead ? `<div class="lead">${c.lead}</div>` : ""}
+      <div class="value">${c.value}</div>
+      <div class="sub">${c.sub}</div>
+      <div class="cond">${c.cond.map(t => `<span>${t}</span>`).join("")}</div>
+    </div>
+  </div>`;
+}
+
+function limitedCard(kind) {
+  const L = LIMITED;
+  // ヘッダと同じ組み方：マークが「ラ」を兼ねる（マーク＋「クハン」）
+  const badge = `<span class="badge" aria-label="ラクハン限定">${MARK(kind === "wide" ? 40 : 42)}クハン限定</span>`;
+  const items = `<ul class="items">${L.items.map(t => `<li><span>${t}</span></li>`).join("")}</ul>`;
+  const price = `<div class="price"><div class="was">通常価格 <s>${L.was}</s></div>
+    <div class="now"><span class="num">${L.now}</span><span class="tax">（税込）</span></div></div>`;
+  if (kind === "wide") {
+    return `<div class="lim wide"><div class="panel">${badge}<div class="title">${L.title}</div>${items}${price}</div><div class="photo"></div></div>`;
+  }
+  return `<div class="lim tall"><div class="photo"></div><div class="panel">${badge}<div class="title">${L.title}</div>${items}
+    <div class="row price"><div class="was">通常価格 <s>${L.was}</s></div>
+      <div class="now"><span class="num">${L.now}</span><span class="tax">（税込）</span></div></div></div></div>`;
+}
+
+// 文字が枠からはみ出す場合は縮める（値の行だけ）
+function fit() {
+  document.querySelectorAll(".value").forEach(v => {
+    const max = v.clientWidth;
+    let s = 1;
+    while (v.scrollWidth > max && s > 0.4) {
+      s -= 0.02;
+      v.querySelectorAll("span").forEach(sp => {
+        sp.dataset.fs ??= parseFloat(getComputedStyle(sp).fontSize);
+        sp.style.fontSize = (sp.dataset.fs * s) + "px";
+      });
+    }
+  });
+}
+
+const id = location.hash.slice(1);
+document.getElementById("root").innerHTML =
+  id === "limited_wide" ? limitedCard("wide") :
+  id === "limited_tall" ? limitedCard("tall") :
+  storeCard(CARDS[id] || CARDS["100off"]);
+document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
