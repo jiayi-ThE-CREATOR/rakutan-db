@@ -612,15 +612,26 @@ const byDot = t => t.replace(/[^・]+・?/g, w => `<span class="nb">${w}</span>`
 // 店舗情報で、語の途中で折れると読みにくい所（word-break:auto-phrase が効かない iPhone 用）
 const keepWords = t => t.replace(/徒歩約?\d+分|（L\.O\. [\d:]+）|[^ <>]+ \dF|英語メニューあり|すぐ近く/g, '<span class="nb">$&</span>');
 
+// ── GAS連携・ログイン情報（試作用） ──
+// デプロイしたウェブアプリの URL（/exec で終わる URL）を下に貼り付けてください
+const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyIqAFNlnUl4kzgbTcHs2bngoRRkPlsOuXgOnyuoQIAETJkQAirJSAjXA3rwlCHlCwF0g/exec";
+
+// 試作用の仮ログイン情報（本番ではサイト側のログイン情報に差し替え）
+const CURRENT_USER = {
+  isLoggedIn: true,
+  id: "test-user-001",
+  name: "テストユーザー"
+};
+
 // クーポン（画像の元は tools/gourmet_coupons/。提示画面は常に img を出す）
 // limited: true は店名直下の「ラクハン限定」へ（imgWide は 641px〜 の横長）、それ以外は「お店のクーポン」へ
 const COUPONS = [
-  { id: "limited", limited: true, img: "images/coupon_limited_tall.jpg", imgWide: "images/coupon_limited_wide.jpg",
+  { id: "limited", limited: true, type: "限定セット", amount: "990円（通常1,250円）", img: "images/coupon_limited_tall.jpg", imgWide: "images/coupon_limited_wide.jpg",
     alt: "ラクハン限定 学生スペシャルセット 990円（税込・通常1,250円）：ナン1枚、カレー1品（チキンまたは日替わり）、サラダ（タンドリーチキン2pcs）、スープ1杯、ドリンク1杯" },
-  { id: "oneservice", img: "images/coupon_oneservice.jpg", alt: "ディナータイム ソフトドリンクまたはデザート1個サービス（グループ利用OK・現金のみ）" },
-  { id: "50off", img: "images/coupon_50off.jpg", alt: "ランチタイム 50円OFF（グループ利用OK・現金のみ）" },
-  { id: "10off", img: "images/coupon_10off.jpg", alt: "学生限定 オールタイム10%OFF（グループ利用OK・現金のみ）" },
-  { id: "100off", img: "images/coupon_100off.jpg", alt: "食べ飲み放題コース 100円OFF（現金のみ・他サービスとの併用不可）" }
+  { id: "oneservice", type: "サービス", amount: "1品無料", img: "images/coupon_oneservice.jpg", alt: "ディナータイム ソフトドリンクまたはデザート1個サービス（グループ利用OK・現金のみ）" },
+  { id: "50off", type: "定額割引", amount: "50円OFF", img: "images/coupon_50off.jpg", alt: "ランチタイム 50円OFF（グループ利用OK・現金のみ）" },
+  { id: "10off", type: "定率割引", amount: "10%OFF", img: "images/coupon_10off.jpg", alt: "学生限定 オールタイム10%OFF（グループ利用OK・現金のみ）" },
+  { id: "100off", type: "定額割引", amount: "100円OFF", img: "images/coupon_100off.jpg", alt: "食べ飲み放題コース 100円OFF（現金のみ・他サービスとの併用不可）" }
 ];
 
 // 3店舗データ
@@ -994,11 +1005,18 @@ const closeModal = el => {
 
 // クーポンモーダル
 const modal = $("modal"), tk = $("tk");
+let activeCoupon = null;
+
 document.addEventListener("click", e => {
   const btn = e.target.closest("button[data-cp]");
   if (!btn) return;
+  if (!CURRENT_USER.isLoggedIn) {
+    alert("クーポンの利用にはログインが必要です。");
+    return;
+  }
   const c = COUPONS[Number(btn.dataset.cp)];
   if (!c) return;
+  activeCoupon = c;
   opened += 1;
   $("cntOpen").textContent = opened;
   $("tImg").src = c.img;
@@ -1015,15 +1033,33 @@ document.addEventListener("click", e => {
 });
 
 $("confirm").addEventListener("click", () => {
+  if (tk.classList.contains("used")) return;
   clearInterval(timer);
   n += 1;
   $("cnt").textContent = n;
   $("tLbl").textContent = "使用時刻";
   $("tDone").textContent = "使用済みになりました";
   tk.classList.add("used");
+
+  if (activeCoupon && GAS_WEBHOOK_URL.startsWith("https://") && !GAS_WEBHOOK_URL.includes("ここにコピーしたURL")) {
+    fetch(GAS_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors", // GASのCORSリダイレクト回避
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        shopName: activeShop.name,
+        userId: CURRENT_USER.id,
+        userName: CURRENT_USER.name,
+        couponId: activeCoupon.id,
+        couponType: activeCoupon.type || "",
+        couponAmount: activeCoupon.amount || "",
+        couponTitle: activeCoupon.alt || ""
+      })
+    }).catch(err => console.error("送信エラー:", err));
+  }
 });
 
-const close = () => { closeModal(modal); clearInterval(timer); };
+const close = () => { closeModal(modal); clearInterval(timer); activeCoupon = null; };
 $("close").addEventListener("click", close);
 modal.addEventListener("click", e => { if (e.target === modal) close(); });
 
